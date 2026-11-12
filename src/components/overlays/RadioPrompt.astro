@@ -1,0 +1,11 @@
+---
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+---
+<div id="radio-bubble" class="speech" role="dialog" aria-labelledby="radio-q" hidden>
+  <p id="radio-q"><T v={ui.musicPrompt} /></p>
+  <div class="speech-actions">
+    <button id="radio-yes" type="button"><T v={ui.yes} /></button>
+    <button id="radio-no" type="button"><T v={ui.no} /></button>
+  </div>
+</div>

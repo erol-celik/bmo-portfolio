@@ -3,6 +3,7 @@ import type { BoardItem } from '../lib/scene-state';
 import { createController, instantAnimator } from './controller';
 import { createNpc } from './npc';
 import { createGsapAnimator } from './timelines';
+import { setupRadio } from './audio';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -58,4 +59,5 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') scene.close();
 });
 
+setupRadio();
 scene.start();

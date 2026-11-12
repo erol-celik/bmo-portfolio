@@ -65,3 +65,49 @@ html.intro-pending #bmo,
 html.intro-pending .bmo-cable,
 html.intro-pending #tv-insert,
 html.intro-pending #tv-glow { opacity: 0; }
+
+/* radio */
+#radio[data-on='true'] #radio-led { fill: #7fe08a; }
+#radio[data-on='true'] #radio-notes { animation: notes 1.6s ease-in-out infinite; }
+@keyframes notes {
+  0% { opacity: 0; transform: translateY(8px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #radio[data-on='true'] #radio-notes { animation: none; opacity: 1; }
+}
+
+.speech {
+  position: fixed;
+  z-index: 20;
+  padding: 12px 16px 14px;
+  background: var(--paper);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--ink);
+}
+.speech::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 8px);
+  bottom: -14px;
+  border: 8px solid transparent;
+  border-top-color: var(--ink);
+}
+.speech p { margin: 0 0 10px; text-align: center; }
+.speech-actions { display: flex; gap: 8px; }
+.speech-actions button {
+  min-width: 64px;
+  min-height: 40px;
+  font-family: var(--font-pixel);
+  font-size: 11px;
+  background: #f4e6c8;
+  border: 2px solid var(--ink);
+  box-shadow: 0 3px 0 var(--ink);
+  cursor: pointer;
+}
+.speech-actions button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.speech-actions button:focus-visible { outline: 3px dashed var(--focus); outline-offset: 2px; }

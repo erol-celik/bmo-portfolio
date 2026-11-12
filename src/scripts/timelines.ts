@@ -4,6 +4,7 @@ import type { BoardItem } from '../lib/scene-state';
 import { fromTo, set, timeline, to } from './anim';
 import type { Animator } from './controller';
 import type { Npc } from './npc';
+import { sfx } from './audio';
 import { el, setBoard, setBoardItem, setHologram, setInserted, setTv, tapeTitle } from './views';
 
 const VISITS_KEY = 'portfolio.visits';
@@ -73,8 +74,11 @@ export function createGsapAnimator(npc: Npc): Animator {
     blink = null;
   };
 
-  const staticFlash = (target: gsap.TweenTarget, peak = 0.9) =>
-    rollStatic(Math.random) ? fromTo(target, { opacity: peak }, { opacity: 0, duration: 0.3, ease: 'steps(4)' }) : null;
+  const staticFlash = (target: gsap.TweenTarget, peak = 0.9) => {
+    if (!rollStatic(Math.random)) return null;
+    sfx('static');
+    return fromTo(target, { opacity: peak }, { opacity: 0, duration: 0.3, ease: 'steps(4)' });
+  };
 
   const stand = (t: ReturnType<typeof timeline>, pos?: gsap.Position, d = 0.25) =>
     t
@@ -150,7 +154,8 @@ export function createGsapAnimator(npc: Npc): Animator {
       t.to(armR, { rotation: -55, svgOrigin: SHOULDER_R, duration: 0.12 })
         .to(cables, { opacity: 1, duration: 0.18 }, '<')
         .to(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R, duration: 0.12 })
-        .to(tvGlow, { opacity: 1, duration: 0.2 }, '<');
+        .to(tvGlow, { opacity: 1, duration: 0.2 }, '<')
+        .call(() => sfx('tvOn'), '<');
       if (first) {
         t.to(tvBoot, { opacity: 1, duration: 0.05 }).to(tvBoot, { opacity: 0, duration: 0.08 }, '+=0.5');
       }
@@ -203,11 +208,15 @@ export function createGsapAnimator(npc: Npc): Animator {
         .to(clone, { y: peak, duration: 0.27, ease: 'power2.out' }, '<')
         .to(clone, { y: target.y, duration: 0.28, ease: 'power2.in' }, '>')
         .to(clone, { y: target.y + 6, opacity: 0, duration: 0.12 })
-        .call(() => npc.setMood('happy'))
+        .call(() => {
+          sfx('click');
+          npc.setMood('happy');
+        })
         .to(body, { y: -6, duration: 0.08, repeat: 1, yoyo: true })
         .to(tvInsert, { opacity: 0, duration: 0.08 }, '<')
         .call(() => {
           tvTitle.textContent = tapeTitle(slug);
+          sfx('beep');
           staticFlash(tvStatic);
         })
         .fromTo(tvTitle, { opacity: 0 }, { opacity: 1, duration: 0.15 });
@@ -224,6 +233,7 @@ export function createGsapAnimator(npc: Npc): Animator {
       const t = timeline();
       t.to(tvTitle, { opacity: 0, duration: 0.1 })
         .set(clone, { x: from.x, y: from.y + 6, rotation: 0, scale: 0.55, opacity: 0 })
+        .call(() => sfx('click'))
         .to(clone, { y: from.y, opacity: 1, duration: 0.12 })
         .to(clone, { x: Number(home.x), rotation: Number(home.rotation), scale: Number(home.scale), duration: 0.5, ease: 'power1.inOut' })
         .to(clone, { y: Math.min(from.y, Number(home.y)) - 70, duration: 0.24, ease: 'power2.out' }, '<')
