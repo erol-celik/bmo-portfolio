@@ -32,13 +32,13 @@ html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
 
 /* interactive objects */
 .cassette, #corkboard, #radio, #lang-switch { cursor: pointer; outline: none; }
-/* a tape slides a little out of the pile under the pointer or keyboard focus */
+/* a tape lifts a little off the rug under the pointer or keyboard focus */
 .cassette { transition: transform 0.15s ease-out; }
-.cassette:focus-visible { transform: translateX(12px); }
+.cassette:focus-visible { transform: translateY(-7px); }
 @media (prefers-reduced-motion: reduce) { .cassette { transition-duration: 0s; } }
 /* The glow switches instantly: animating filter would repaint every frame. */
 @media (hover: hover) {
-  .cassette:hover { transform: translateX(12px); }
+  .cassette:hover { transform: translateY(-7px); }
   .cassette:hover, #corkboard:hover, #radio:hover, #lang-switch:hover { filter: drop-shadow(0 0 6px var(--glow)); }
 }
 .cassette:focus-visible, #corkboard:focus-visible, #radio:focus-visible, #lang-switch:focus-visible {

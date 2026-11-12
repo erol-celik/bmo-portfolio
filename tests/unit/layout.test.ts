@@ -1,53 +1,62 @@
 import { describe, expect, test } from 'vitest';
-import { colorDistance, MAX_ROT, MIN_COLOR_DIST, pileOrder, SPINE_H, stackCassettes } from '../../src/lib/layout';
-import { mulberry32, rollStatic, STATIC_CHANCE } from '../../src/lib/rng';
 import fs from 'node:fs';
+import {
+  AREA_DESKTOP as DESKTOP, AREA_MOBILE as MOBILE, CASSETTE_W, colorDistance, FLOOR_SQUASH, MAX_ROT, MIN_COLOR_DIST, MIN_GAP, NEIGHBOUR,
+  SCALE_DESKTOP, SCALE_MOBILE, assignColors, scatterCassettes,
+} from '../../src/lib/layout';
+import { mulberry32, rollStatic, STATIC_CHANCE } from '../../src/lib/rng';
 
-const BASE = { x: 800, y: 790, scale: 1 };
+const floorDist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, (a.y - b.y) / FLOOR_SQUASH);
 
-describe('stackCassettes', () => {
-  test('same seed gives the same pile', () => {
-    expect(stackCassettes(11, BASE, 2026)).toEqual(stackCassettes(11, BASE, 2026));
+describe('scatterCassettes', () => {
+  test('same seed gives the same scatter', () => {
+    expect(scatterCassettes(11, DESKTOP, SCALE_DESKTOP, 2026)).toEqual(scatterCassettes(11, DESKTOP, SCALE_DESKTOP, 2026));
   });
 
-  test('tapes sit exactly on top of each other, the last one resting on the floor', () => {
-    for (const s of [1, 1.3]) {
-      const slots = stackCassettes(11, { ...BASE, scale: s }, 2026);
-      expect(slots).toHaveLength(11);
-      expect(slots[10].y + (SPINE_H * s) / 2).toBeCloseTo(BASE.y);
-      for (let i = 1; i < slots.length; i++) expect(slots[i].y - slots[i - 1].y).toBeCloseTo(SPINE_H * s);
+  test.each([
+    ['desktop', DESKTOP, SCALE_DESKTOP],
+    ['mobile', MOBILE, SCALE_MOBILE],
+  ] as const)('%s: 1 to 12 tapes stay on the rug area, apart enough to click, tilted naturally', (_n, area, scale) => {
+    for (let count = 1; count <= 12; count++) {
+      const slots = scatterCassettes(count, area, scale, 2026);
+      expect(slots).toHaveLength(count);
+      for (const s of slots) {
+        expect(s.x).toBeGreaterThanOrEqual(area.x);
+        expect(s.x).toBeLessThanOrEqual(area.x + area.w);
+        expect(s.y).toBeGreaterThanOrEqual(area.y);
+        expect(s.y).toBeLessThanOrEqual(area.y + area.h);
+        expect(Math.abs(s.rot)).toBeLessThanOrEqual(MAX_ROT);
+        if (area.avoid) {
+          const a = area.avoid;
+          expect(s.x > a.x && s.x < a.x + a.w && s.y > a.y && s.y < a.y + a.h, `count ${count}`).toBe(false);
+        }
+      }
+      for (let i = 0; i < count; i++)
+        for (let j = i + 1; j < count; j++)
+          expect(floorDist(slots[i], slots[j]), `count ${count}: ${i}-${j}`).toBeGreaterThanOrEqual(MIN_GAP * CASSETTE_W * scale);
     }
   });
 
-  test('the pile is a little untidy, never toppling', () => {
-    const slots = stackCassettes(24, BASE, 2026);
-    expect(new Set(slots.map((s) => s.x)).size).toBeGreaterThan(1);
-    for (const s of slots) {
-      expect(Math.abs(s.rot)).toBeLessThanOrEqual(MAX_ROT);
-      expect(Math.abs(s.x - BASE.x)).toBeLessThanOrEqual(10);
-    }
+  test('gaps between neighbours vary: some tapes lie close, others further apart', () => {
+    const slots = scatterCassettes(11, DESKTOP, SCALE_DESKTOP, 2026);
+    const nearest = slots.map((a, i) => Math.min(...slots.filter((_, j) => j !== i).map((b) => floorDist(a, b))));
+    expect(Math.max(...nearest) - Math.min(...nearest)).toBeGreaterThan(0.2 * CASSETTE_W);
   });
 });
 
-describe('pileOrder', () => {
-  test('keeps the given order when neighbours already contrast', () => {
-    expect(pileOrder(['#c8553d', '#3d5a80', '#f2c14e'])).toEqual([0, 1, 2]);
-  });
-
-  test('moves a look-alike colour away from its neighbour', () => {
-    const order = pileOrder(['#c8553d', '#d0603f', '#3d5a80']);
-    expect(order).toEqual([0, 2, 1]);
-  });
-
-  test('the real tapes: a permutation with no similar colours touching', () => {
+describe('assignColors', () => {
+  test('look-alike colours never lie next to each other on the rug', () => {
     const dir = 'src/content/cassettes';
-    const tapes = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')));
-    tapes.sort((a, b) => a.order - b.order);
-    const colors = tapes.map((t) => t.color as string);
-    const order = pileOrder(colors);
-    expect([...order].sort((a, b) => a - b)).toEqual(colors.map((_, i) => i));
-    for (let i = 1; i < order.length; i++) {
-      expect(colorDistance(colors[order[i - 1]], colors[order[i]]), `${colors[order[i - 1]]} / ${colors[order[i]]}`).toBeGreaterThanOrEqual(MIN_COLOR_DIST);
+    const colors = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')))
+      .sort((a, b) => a.order - b.order).map((t) => t.color as string);
+    for (const [area, scale] of [[DESKTOP, SCALE_DESKTOP], [MOBILE, SCALE_MOBILE]] as const) {
+      const slots = scatterCassettes(colors.length, area, scale, 2026);
+      const tapeAt = assignColors(colors, slots, NEIGHBOUR * CASSETTE_W * scale);
+      expect([...tapeAt].sort((a, b) => a - b)).toEqual(colors.map((_, i) => i));
+      for (let i = 0; i < slots.length; i++)
+        for (let j = i + 1; j < slots.length; j++)
+          if (floorDist(slots[i], slots[j]) < NEIGHBOUR * CASSETTE_W * scale)
+            expect(colorDistance(colors[tapeAt[i]], colors[tapeAt[j]])).toBeGreaterThanOrEqual(MIN_COLOR_DIST);
     }
   });
 });

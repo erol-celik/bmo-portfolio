@@ -4,7 +4,7 @@
 // interactive / animated object exists once inside a `[data-place]` group
 // whose transform the inline script sets for the current layout.
 import { getCollection } from 'astro:content';
-import { LAYOUT_SEED, pileOrder, stackCassettes } from '../../lib/layout';
+import { AREA_DESKTOP as AREA_D, AREA_MOBILE as AREA_M, assignColors, CASSETTE_W, LAYOUT_SEED, NEIGHBOUR, SCALE_DESKTOP as SCALE_D, SCALE_MOBILE as SCALE_M, scatterCassettes } from '../../lib/layout';
 import { mulberry32 } from '../../lib/rng';
 import Bmo from './Bmo.astro';
 import Tv from './Tv.astro';
@@ -16,27 +16,31 @@ import Cassette from './Cassette.astro';
 
 const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
 
-// One loose pile on the rug, standing on its bottom-centre point. Content order runs top to bottom,
-// with look-alike colours kept apart (pileOrder).
-const PILE_D = { x: 846, y: 792, scale: 1 };
-const PILE_M = { x: 600, y: 1470, scale: 1.15 };
-const pile = pileOrder(tapes.map((t) => t.data.color)).map((i) => tapes[i]);
-const d = stackCassettes(pile.length, PILE_D, LAYOUT_SEED);
-const m = stackCassettes(pile.length, PILE_M, LAYOUT_SEED);
-const tapePlace = (s: { x: number; y: number; rot: number }, scale: number) =>
-  `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.rot}) scale(${scale.toFixed(3)})`;
+// Tapes lie scattered on the rug: desktop on the strip right of the console, mobile on the rug
+// around it. Look-alike colours never land next to each other (assignColors). A tape keeps one
+// turn on the floor in both layouts (its desktop one), because the turn is drawn into the tape.
+const colors = tapes.map((t) => t.data.color);
+const slotsD = scatterCassettes(tapes.length, AREA_D, SCALE_D, LAYOUT_SEED);
+const slotsM = scatterCassettes(tapes.length, AREA_M, SCALE_M, LAYOUT_SEED);
+const tapeAtD = assignColors(colors, slotsD, NEIGHBOUR * CASSETTE_W * SCALE_D);
+const tapeAtM = assignColors(colors, slotsM, NEIGHBOUR * CASSETTE_W * SCALE_M);
+const slotOf = (tapeAt: number[], slots: typeof slotsD, i: number) => slots[tapeAt.indexOf(i)];
+const turn = tapes.map((_, i) => slotOf(tapeAtD, slotsD, i).rot);
+// nearer tapes (lower on screen) are drawn last, over the ones behind them
+const drawOrder = tapes.map((t, i) => ({ t, i })).sort((a, b) => slotOf(tapeAtD, slotsD, a.i).y - slotOf(tapeAtD, slotsD, b.i).y);
+const tapePlace = (s: { x: number; y: number }, scale: number) => `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) scale(${scale})`;
 
 const layouts = {
   desktop: {
-    viewBox: '170 90 1260 710',
+    viewBox: '170 90 1260 740',
     places: {
       board: 'translate(290 196)',
       lang: 'translate(1336 100)',
       tv: 'translate(690 228)',
       radio: 'translate(1146 456)',
-      bmo: 'translate(285 392) scale(1.78)',
-      hint: 'translate(640 440)',
-      ...Object.fromEntries(pile.map((t, p) => [`tape:${t.id}`, tapePlace(d[p], PILE_D.scale)])),
+      bmo: 'translate(250 455) scale(1.6)',
+      hint: 'translate(620 598)',
+      ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(slotOf(tapeAtD, slotsD, i), SCALE_D)])),
     },
   },
   mobile: {
@@ -46,9 +50,9 @@ const layouts = {
       lang: 'translate(404 208)',
       tv: 'translate(480 608)',
       radio: 'translate(118 768)',
-      bmo: 'translate(50 1060) scale(1.75)',
-      hint: 'translate(600 1020)',
-      ...Object.fromEntries(pile.map((t, p) => [`tape:${t.id}`, tapePlace(m[p], PILE_M.scale)])),
+      bmo: 'translate(90 1000) scale(1.6)',
+      hint: 'translate(640 1030)',
+      ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(slotOf(tapeAtM, slotsM, i), SCALE_M)])),
     },
   },
 };
@@ -87,42 +91,51 @@ const rugMotifs = (cx: number, cy: number, rx: number, ry: number, n: number) =>
   });
 const fringe = (x: number, cy: number, dir: number) =>
   Array.from({ length: 9 }, (_, i) => `M${x} ${cy - 40 + i * 10} l${dir * 18} ${(i - 4) * 2}`);
-// Ivy: a stem along a cubic curve with leaves on alternating sides (seeded, so every build matches).
+// Ivy: one unbroken stem along the ceiling arch with leaves on alternating sides (thinner over the
+// middle), and branches that grow out of that stem and hang down the walls. Seeded, so every build matches.
 type Pt = [number, number];
-const vine = (a: Pt, b: Pt, c: Pt, e: Pt, seed: number) => {
+const leavesAlong = (at: (t: number) => number[], n: number, seed: number, keep: (t: number, r: number) => boolean = () => true) => {
   const r = mulberry32(seed);
-  const at = (t: number) => [0, 1].map((k) => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * e[k]);
-  const len = Math.hypot(e[0] - a[0], e[1] - a[1]) + Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.5;
-  const n = Math.max(6, Math.round(len / 17));
-  const leaves = Array.from({ length: n }, (_, i) => {
+  return Array.from({ length: n }, (_, i) => {
     const t = (i + 0.4 + r() * 0.3) / n;
     const [x, y] = at(t);
     const [x2, y2] = at(Math.min(1, t + 0.01));
     const ang = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 90;
     const side = i % 2 ? 1 : -1;
     return {
-      t: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + side * (55 + r() * 35)).toFixed(0)}) scale(${(0.75 + r() * 0.5 - t * 0.2).toFixed(2)})`,
+      show: keep(t, r()),
+      t: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + side * (55 + r() * 35)).toFixed(0)}) scale(${(0.8 + r() * 0.45).toFixed(2)})`,
       c: ['#5f8f4e', '#4f7d43', '#78a35c', '#5a8a52'][Math.floor(r() * 4)],
     };
-  });
-  return { d: `M${a} C ${b} ${c} ${e}`, leaves };
+  }).filter((l) => l.show);
 };
+const vine = (a: Pt, b: Pt, c: Pt, e: Pt, seed: number) => {
+  const at = (t: number) => [0, 1].map((k) => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * e[k]);
+  const n = Math.max(6, Math.round(Math.hypot(e[0] - a[0], e[1] - a[1]) / 17));
+  return { d: `M${a} C ${b} ${c} ${e}`, w: 2.2, leaves: leavesAlong(at, n, seed) };
+};
+const archVine = (c: Arch, drop: number, seed: number) => {
+  const at = (t: number) => { const p = onArch(c, t, drop); return [p.x, p.y]; };
+  const n = Math.round((c.x1 - c.x0) / 15);
+  // full at the corners, a few leaves over the middle
+  const keep = (t: number, r: number) => Math.abs(t - 0.5) > 0.2 || r < 0.3;
+  return { d: `M${c.x0} ${c.y + drop} Q ${c.cx} ${c.cy + drop} ${c.x1} ${c.y + drop}`, w: 3, leaves: leavesAlong(at, n, seed, keep) };
+};
+const fromArch = (c: Arch, t: number, drop: number): Pt => { const p = onArch(c, t, drop); return [Math.round(p.x), Math.round(p.y)]; };
 const ivyD = [
-  vine([172, 236], [260, 175], [420, 135], [610, 118], 11),
-  vine([250, 186], [196, 262], [272, 362], [222, 476], 12),
-  vine([1428, 234], [1350, 170], [1250, 140], [1140, 122], 13),
-  vine([1430, 236], [1378, 302], [1446, 384], [1404, 470], 14),
+  archVine(C_D, 6, 11),
+  vine(fromArch(C_D, 0.05, 6), [196, 262], [272, 362], [222, 476], 12),
+  vine(fromArch(C_D, 0.95, 6), [1378, 302], [1446, 384], [1404, 470], 14),
 ];
 const ivyM = [
-  vine([42, 334], [100, 270], [200, 230], [330, 205], 21),
-  vine([92, 300], [48, 420], [112, 520], [66, 640], 22),
-  vine([858, 334], [800, 270], [720, 232], [620, 210], 23),
+  archVine(C_M, 6, 21),
+  vine(fromArch(C_M, 0.06, 6), [48, 420], [112, 520], [66, 640], 22),
 ];
 const ink = '#5b412e';
 const P = layouts.desktop.places;
 ---
 <svg id="room" viewBox={layouts.desktop.viewBox} data-layout="desktop" data-layouts={JSON.stringify(layouts)}
-  preserveAspectRatio="xMidYMid meet" role="img" aria-label="A cozy room with a little console, a TV and a pile of tapes">
+  preserveAspectRatio="xMidYMid meet" role="img" aria-label="A cozy room with a little console, a TV and tapes on the rug">
   <defs>
     <pattern id="wallpaper" width="48" height="48" patternUnits="userSpaceOnUse">
       <rect width="48" height="48" fill="#efd9b7" />
@@ -253,7 +266,7 @@ const P = layouts.desktop.places;
     <path d={`M${C_D.x0} ${C_D.y} Q ${C_D.cx} ${C_D.cy} ${C_D.x1} ${C_D.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_D.x0 + 8} ${C_D.y + 10} Q ${C_D.cx} ${C_D.cy + 22} ${C_D.x1 - 8} ${C_D.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
     <use href="#ladder-art" x="198" y="160" />
-    {ivyD.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width="2.6" fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
+    {ivyD.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width={v.w} fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
     <rect x="-1600" y="620" width="4800" height="900" fill="url(#planks)" />
     <rect x="-1600" y="606" width="4800" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
     <use href="#window-art" x="1175" y="300" />
@@ -283,7 +296,7 @@ const P = layouts.desktop.places;
     <path d={`M${C_M.x0} ${C_M.y} Q ${C_M.cx} ${C_M.cy} ${C_M.x1} ${C_M.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_M.x0 + 8} ${C_M.y + 10} Q ${C_M.cx} ${C_M.cy + 22} ${C_M.x1 - 8} ${C_M.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
     <use href="#ladder-art" transform="translate(50 300) scale(1 1.48)" />
-    {ivyM.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width="2.6" fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
+    {ivyM.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width={v.w} fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
     <rect x="-900" y="1000" width="2700" height="1000" fill="url(#planks)" />
     <rect x="-900" y="986" width="2700" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
     <use href="#window-art" transform="translate(705 420) scale(0.8)" />
@@ -309,19 +322,17 @@ const P = layouts.desktop.places;
     <g data-place="radio" transform={P.radio}><Radio /></g>
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
-    <path class="bmo-cable bg" data-for="desktop" d="M551 518 C 600 640, 655 640, 668 520 S 676 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
-    <path class="bmo-cable bg" data-for="mobile" d="M312 1184 C 390 1240, 450 1130, 458 1000 S 466 770, 487 757" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="desktop" d="M489 569 C 545 690, 640 660, 662 540 S 672 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="mobile" d="M329 1114 C 390 1160, 450 1110, 458 1000 S 466 770, 487 757" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
 
     <g data-place="bmo" transform={P.bmo}><Bmo /></g>
 
     <g data-place="hint" transform={P.hint}><TapeHint /></g>
 
-    <ellipse class="bg" data-for="desktop" cx="852" cy="790" rx="128" ry="15" fill="url(#soft-shadow)" />
-    <ellipse class="bg" data-for="mobile" cx="606" cy="1468" rx="146" ry="17" fill="url(#soft-shadow)" />
     <g id="tapes">
-      {[...pile].reverse().map((t) => (
+      {drawOrder.map(({ t, i }) => (
         <g data-place={`tape:${t.id}`} transform={P[`tape:${t.id}` as keyof typeof P]}>
-          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} />
+          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} rot={turn[i]} />
         </g>
       ))}
     </g>

@@ -1,30 +1,91 @@
 import { mulberry32 } from './rng';
 
-/** Centre of a tape and its tilt in degrees, in scene units. */
+/** A rectangle of floor in scene units; tapes keep their centres inside it and out of `avoid`. */
+export interface Area { x: number; y: number; w: number; h: number; avoid?: { x: number; y: number; w: number; h: number } }
+/** Centre of a tape and its turn on the floor in degrees, in scene units. */
 export interface Slot { x: number; y: number; rot: number }
-/** Where the pile stands: bottom-centre on the floor, and how big a tape is drawn. */
-export interface PileBase { x: number; y: number; scale: number }
 
-/** A tape seen lying in the pile: its spine, in the cassette's own units. */
-export const SPINE_W = 200;
-export const SPINE_H = 28;
+/** One cassette, flat, in its own units. */
+export const CASSETTE_W = 120;
+export const CASSETTE_H = 76;
+/** Tapes never lie closer than this many tape widths (centre to centre, on the floor). */
+export const MIN_GAP = 0.8;
+/**
+ * Where tapes may lie, in scene units: desktop on the rug right of the console, between the wall
+ * and the bottom of the frame; mobile on the rug around the console.
+ */
+export const AREA_DESKTOP: Area = { x: 585, y: 672, w: 750, h: 108 };
+export const AREA_MOBILE: Area = { x: 140, y: 1090, w: 620, h: 470, avoid: { x: 40, y: 1000, w: 420, h: 400 } };
+export const SCALE_DESKTOP = 1.05;
+export const SCALE_MOBILE = 1.3;
+/** The floor is seen at an angle: depth is drawn this much shorter than width. */
+export const FLOOR_SQUASH = 0.7;
+export const MAX_ROT = 22;
 export const LAYOUT_SEED = 2026;
-export const MAX_ROT = 2;
-const JITTER = 9;
+/** Tapes whose centres lie closer than this many tape widths count as neighbours (for colours). */
+export const NEIGHBOUR = 1.5;
+/** Neighbouring tapes must differ at least this much in colour. */
+export const MIN_COLOR_DIST = 110;
+
+/** Distance on the floor itself (depth unsquashed), so spacing looks even in perspective. */
+const floorDist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, (a.y - b.y) / FLOOR_SQUASH);
 
 /**
- * Stacks tapes into one loose pile standing on `base`: slot 0 is the top of the pile, the last
- * slot rests on the floor. Each tape gets a small seeded sideways nudge and tilt so the pile looks
- * put together by hand.
+ * Scatters tapes over an area of rug the way they'd land if tossed there: each tape wants a
+ * random amount of room around it (so some lie close together and some further apart), and
+ * gets a random turn. Seeded, so every build draws the same floor.
  */
-export function stackCassettes(count: number, base: PileBase, seed: number): Slot[] {
+export function scatterCassettes(count: number, area: Area, scale: number, seed: number): Slot[] {
+  // A toss can leave a crowded corner; toss again (with a derived seed) until every tape has room.
+  const minGap = MIN_GAP * CASSETTE_W * scale;
+  let best: Slot[] = [];
+  let bestGap = -1;
+  for (let k = 0; k < 60; k++) {
+    const slots = toss(count, area, scale, seed + k * 7919);
+    let gap = Infinity;
+    for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) gap = Math.min(gap, floorDist(slots[i], slots[j]));
+    if (gap >= minGap) return slots;
+    if (gap > bestGap) [best, bestGap] = [slots, gap];
+  }
+  return best;
+}
+
+function toss(count: number, area: Area, scale: number, seed: number): Slot[] {
   const rnd = mulberry32(seed);
-  const h = SPINE_H * base.scale;
-  return Array.from({ length: count }, (_, p) => ({
-    x: base.x + (rnd() * 2 - 1) * JITTER * base.scale,
-    y: base.y - (count - 1 - p + 0.5) * h,
-    rot: Math.round((rnd() * 2 - 1) * MAX_ROT * 10) / 10,
-  }));
+  const minGap = MIN_GAP * CASSETTE_W * scale;
+  const inAvoid = (x: number, y: number) => {
+    const a = area.avoid;
+    return !!a && x > a.x && x < a.x + a.w && y > a.y && y < a.y + a.h;
+  };
+  const candidate = () => {
+    for (;;) {
+      const x = area.x + rnd() * area.w;
+      const y = area.y + rnd() * area.h;
+      if (!inAvoid(x, y)) return { x, y };
+    }
+  };
+  const room = (p: { x: number; y: number }, placed: Slot[]) => Math.min(Infinity, ...placed.map((s) => floorDist(p, s)));
+
+  const placed: Slot[] = [];
+  for (let i = 0; i < count; i++) {
+    const want = minGap * (1 + rnd() * 0.55);
+    let pick: { x: number; y: number } | null = null;
+    for (let t = 0; t < 80 && !pick; t++) {
+      const c = candidate();
+      if (room(c, placed) >= want) pick = c;
+    }
+    if (!pick) {
+      // crowded: take the roomiest of many tries
+      let best = candidate();
+      for (let t = 0; t < 400; t++) {
+        const c = candidate();
+        if (room(c, placed) > room(best, placed)) best = c;
+      }
+      pick = best;
+    }
+    placed.push({ x: pick.x, y: pick.y, rot: Math.round((rnd() * 2 - 1) * MAX_ROT) });
+  }
+  return placed;
 }
 
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -38,21 +99,35 @@ export function colorDistance(a: string, b: string): number {
   return Math.sqrt((2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db);
 }
 
-/** Neighbouring tapes in the pile must differ at least this much. */
-export const MIN_COLOR_DIST = 110;
-
 /**
- * Order (top to bottom) for tapes given in their content order: keeps that order, except that a
- * tape whose colour looks like the one above it waits for the next tape that stands out.
+ * Which tape (index into `colors`, given in content order) lies on each slot. Slots are filled
+ * left to right in content order, except that a tape is skipped for now when a neighbour within
+ * `radius` already has a look-alike colour. Backtracks when greedy filling runs into a corner.
  */
-export function pileOrder(colors: string[], minDist = MIN_COLOR_DIST): number[] {
-  const left = colors.map((_, i) => i);
-  const out: number[] = [];
-  while (left.length) {
-    const prev = out.length ? colors[out[out.length - 1]] : null;
-    let k = prev ? left.findIndex((i) => colorDistance(prev, colors[i]) >= minDist) : 0;
-    if (k < 0) k = 0;
-    out.push(left.splice(k, 1)[0]);
+export function assignColors(colors: string[], slots: Slot[], radius: number): number[] {
+  const order = slots.map((_, i) => i).sort((a, b) => slots[a].x - slots[b].x);
+  const near = slots.map((a, i) => slots.map((b, j) => j !== i && floorDist(a, b) < radius));
+  const tapeAt = new Array<number>(slots.length).fill(-1);
+  const used = new Array<boolean>(colors.length).fill(false);
+  const fits = (slot: number, tape: number) =>
+    near[slot].every((n, j) => !n || tapeAt[j] < 0 || colorDistance(colors[tapeAt[j]], colors[tape]) >= MIN_COLOR_DIST);
+
+  const fill = (k: number): boolean => {
+    if (k === order.length) return true;
+    const slot = order[k];
+    for (let tape = 0; tape < colors.length; tape++) {
+      if (used[tape] || !fits(slot, tape)) continue;
+      tapeAt[slot] = tape;
+      used[tape] = true;
+      if (fill(k + 1)) return true;
+      tapeAt[slot] = -1;
+      used[tape] = false;
+    }
+    return false;
+  };
+  if (!fill(0)) {
+    // no arrangement keeps every pair apart: fall back to plain content order
+    order.forEach((slot, k) => (tapeAt[slot] = k));
   }
-  return out;
+  return tapeAt;
 }
