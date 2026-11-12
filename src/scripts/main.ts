@@ -4,6 +4,7 @@ import { createController, instantAnimator } from './controller';
 import { createNpc } from './npc';
 import { createGsapAnimator } from './timelines';
 import { setupRadio } from './audio';
+import { setupPlayables } from './playable';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -60,4 +61,5 @@ document.addEventListener('keydown', (ev) => {
 });
 
 setupRadio();
+setupPlayables();
 scene.start();

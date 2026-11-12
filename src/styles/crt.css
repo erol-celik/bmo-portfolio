@@ -139,6 +139,9 @@ button { font: inherit; color: inherit; }
 .tv-links a:hover, .tv-links a:focus-visible { text-decoration: underline; outline: none; }
 .tv-playable { margin: 14px 0; }
 .tv-play-note { color: #ffd27a; }
+.tv-playable:not(.is-fallback) .tv-play-note { display: none; }
+.tv-game { position: relative; width: 100%; overflow: hidden; border: 3px solid var(--phosphor-dim); background: #000; }
+.tv-game iframe { display: block; }
 .crt-panel {
   width: 96px;
   display: flex;
