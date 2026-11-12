@@ -16,8 +16,8 @@ import Cassette from './Cassette.astro';
 
 const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
 
-const AREA_D: Area = { x: 604, y: 664, w: 790, h: 138 };
-const AREA_M: Area = { x: 70, y: 1232, w: 760, h: 330 };
+const AREA_D: Area = { x: 590, y: 628, w: 810, h: 172 };
+const AREA_M: Area = { x: 70, y: 1262, w: 760, h: 305 };
 const d = layoutCassettes(tapes.length, AREA_D, PER_ROW_DESKTOP, LAYOUT_SEED);
 const m = layoutCassettes(tapes.length, AREA_M, PER_ROW_MOBILE, LAYOUT_SEED);
 const tapePlace = (s: { x: number; y: number; rot: number }, scale: number) =>
@@ -31,8 +31,8 @@ const layouts = {
       lang: 'translate(1336 100)',
       tv: 'translate(690 228)',
       radio: 'translate(1146 456)',
-      bmo: 'translate(400 432) scale(1.15)',
-      hint: 'translate(472 726)',
+      bmo: 'translate(310 440) scale(1.4)',
+      hint: 'translate(452 776)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(d.slots[i], d.scale)])),
     },
   },
@@ -43,8 +43,8 @@ const layouts = {
       lang: 'translate(404 208)',
       tv: 'translate(480 608)',
       radio: 'translate(118 768)',
-      bmo: 'translate(330 958) scale(1.15)',
-      hint: 'translate(660 1150)',
+      bmo: 'translate(345 940) scale(1.42)',
+      hint: 'translate(690 1190)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(m.slots[i], m.scale)])),
     },
   },
@@ -145,6 +145,15 @@ const P = layouts.desktop.places;
       <path d="M6 0 Q 10 20 5 40 M22 0 Q 18 22 24 40 M34 0 Q 37 18 32 40" stroke="#664029" stroke-width="3" fill="none" />
       <path d="M14 8 Q 16 14 13 20" stroke="#8f603f" stroke-width="2" fill="none" />
     </pattern>
+    <pattern id="ht-1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3" cy="3" r="0.7" fill="#4a2c18" />
+    </pattern>
+    <pattern id="ht-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3" cy="3" r="1.3" fill="#4a2c18" />
+    </pattern>
+    <pattern id="ht-3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="3" cy="3" r="1.9" fill="#4a2c18" />
+    </pattern>
     <pattern id="rugweave" width="8" height="8" patternUnits="userSpaceOnUse">
       <path d="M0 2 H8 M0 6 H8" stroke="#7a3d22" stroke-opacity="0.16" stroke-width="1.4" />
       <path d="M2 0 V8 M6 0 V8" stroke="#fff3dc" stroke-opacity="0.14" stroke-width="1" />
@@ -212,9 +221,17 @@ const P = layouts.desktop.places;
     <path d={`M-1600 -1600 H3200 V640 L${C_D.x1} ${C_D.y} Q ${C_D.cx} ${C_D.cy} ${C_D.x0} ${C_D.y} L-1600 640 Z`} fill="url(#bark)" />
     <path d={`M${C_D.x0} ${C_D.y} Q ${C_D.cx} ${C_D.cy} ${C_D.x1} ${C_D.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_D.x0 + 8} ${C_D.y + 10} Q ${C_D.cx} ${C_D.cy + 22} ${C_D.x1 - 8} ${C_D.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
+    <path d={`M${C_D.x0} ${C_D.y + 14} Q ${C_D.cx} ${C_D.cy + 26} ${C_D.x1} ${C_D.y + 14}`} stroke="url(#ht-2)" stroke-width="18" fill="none" opacity="0.3" />
+    <path d={`M${C_D.x0} ${C_D.y + 30} Q ${C_D.cx} ${C_D.cy + 42} ${C_D.x1} ${C_D.y + 30}`} stroke="url(#ht-1)" stroke-width="16" fill="none" opacity="0.3" />
     <use href="#ladder-art" x="198" y="160" />
     <rect x="-1600" y="620" width="4800" height="900" fill="url(#planks)" />
+    <rect x="-1600" y="558" width="4800" height="16" fill="url(#ht-1)" opacity="0.32" />
+    <rect x="-1600" y="574" width="4800" height="16" fill="url(#ht-2)" opacity="0.32" />
+    <rect x="-1600" y="590" width="4800" height="16" fill="url(#ht-3)" opacity="0.32" />
     <rect x="-1600" y="606" width="4800" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
+    <rect x="-1600" y="624" width="4800" height="14" fill="url(#ht-3)" opacity="0.32" />
+    <rect x="-1600" y="638" width="4800" height="14" fill="url(#ht-2)" opacity="0.32" />
+    <rect x="-1600" y="652" width="4800" height="14" fill="url(#ht-1)" opacity="0.32" />
     <use href="#window-art" x="1175" y="300" />
     <use href="#shelf-art" x="1318" y="300" />
     <path d="M1000 112 V172" stroke="#5b412e" stroke-width="2" />
@@ -228,9 +245,9 @@ const P = layouts.desktop.places;
     {rugMotifs(900, 735, 591, 81, 46).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
     <ellipse cx="900" cy="735" rx="650" ry="104" fill="url(#rugweave)" />
     {fringe(250, 735, -1).concat(fringe(1550, 735, 1)).map((f) => <path d={f} stroke="#e8c79a" stroke-width="3" stroke-linecap="round" />)}
-    <ellipse cx="840" cy="622" rx="190" ry="14" fill="#5b412e" opacity="0.18" />
+    <ellipse cx="840" cy="622" rx="190" ry="14" fill="url(#ht-3)" opacity="0.5" />
     <use href="#table-art" x="1120" y="548" />
-    <ellipse cx="1210" cy="642" rx="100" ry="10" fill="#5b412e" opacity="0.16" />
+    <ellipse cx="1210" cy="642" rx="100" ry="10" fill="url(#ht-3)" opacity="0.5" />
     <use href="#plant-art" x="1334" y="512" />
   </g>
 
@@ -241,9 +258,17 @@ const P = layouts.desktop.places;
     <path d={`M-900 -1600 H1800 V700 L${C_M.x1} ${C_M.y} Q ${C_M.cx} ${C_M.cy} ${C_M.x0} ${C_M.y} L-900 700 Z`} fill="url(#bark)" />
     <path d={`M${C_M.x0} ${C_M.y} Q ${C_M.cx} ${C_M.cy} ${C_M.x1} ${C_M.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_M.x0 + 8} ${C_M.y + 10} Q ${C_M.cx} ${C_M.cy + 22} ${C_M.x1 - 8} ${C_M.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
+    <path d={`M${C_M.x0} ${C_M.y + 14} Q ${C_M.cx} ${C_M.cy + 26} ${C_M.x1} ${C_M.y + 14}`} stroke="url(#ht-2)" stroke-width="18" fill="none" opacity="0.3" />
+    <path d={`M${C_M.x0} ${C_M.y + 30} Q ${C_M.cx} ${C_M.cy + 42} ${C_M.x1} ${C_M.y + 30}`} stroke="url(#ht-1)" stroke-width="16" fill="none" opacity="0.3" />
     <use href="#ladder-art" transform="translate(50 300) scale(1 1.48)" />
     <rect x="-900" y="1000" width="2700" height="1000" fill="url(#planks)" />
+    <rect x="-900" y="938" width="2700" height="16" fill="url(#ht-1)" opacity="0.32" />
+    <rect x="-900" y="954" width="2700" height="16" fill="url(#ht-2)" opacity="0.32" />
+    <rect x="-900" y="970" width="2700" height="16" fill="url(#ht-3)" opacity="0.32" />
     <rect x="-900" y="986" width="2700" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
+    <rect x="-900" y="1004" width="2700" height="14" fill="url(#ht-3)" opacity="0.32" />
+    <rect x="-900" y="1018" width="2700" height="14" fill="url(#ht-2)" opacity="0.32" />
+    <rect x="-900" y="1032" width="2700" height="14" fill="url(#ht-1)" opacity="0.32" />
     <use href="#window-art" transform="translate(705 420) scale(0.8)" />
     <path d="M548 196 V302" stroke="#5b412e" stroke-width="2" />
     <use href="#lantern-art" x="548" y="300" />
@@ -255,9 +280,9 @@ const P = layouts.desktop.places;
     <ellipse cx="450" cy="1395" rx="336" ry="140" fill="#e6b27c" />
     {rugMotifs(450, 1395, 389, 173, 36).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
     <ellipse cx="450" cy="1395" rx="440" ry="205" fill="url(#rugweave)" />
-    <ellipse cx="630" cy="1002" rx="190" ry="14" fill="#5b412e" opacity="0.18" />
+    <ellipse cx="630" cy="1002" rx="190" ry="14" fill="url(#ht-3)" opacity="0.5" />
     <use href="#table-art" x="96" y="860" />
-    <ellipse cx="186" cy="1006" rx="100" ry="10" fill="#5b412e" opacity="0.16" />
+    <ellipse cx="186" cy="1006" rx="100" ry="10" fill="url(#ht-3)" opacity="0.5" />
     <use href="#plant-art" transform="translate(768 908) scale(0.8)" />
   </g>
 
@@ -267,8 +292,8 @@ const P = layouts.desktop.places;
     <g data-place="radio" transform={P.radio}><Radio /></g>
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
-    <path class="bmo-cable bg" data-for="desktop" d="M565 516 C 610 560, 600 640, 652 640 S 700 612, 712 600" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
-    <path class="bmo-cable bg" data-for="mobile" d="M495 1042 C 540 1046, 520 1010, 502 994" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="desktop" d="M519 539 C 576 580, 590 652, 652 646 S 700 612, 712 600" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="mobile" d="M557 1041 C 604 1030, 548 988, 502 994" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
 
     <g data-place="bmo" transform={P.bmo}><Bmo /></g>
 

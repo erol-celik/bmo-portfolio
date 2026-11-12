@@ -1,31 +1,69 @@
 ---
-// One tape, 120×76, centred on (0,0). Wrapped by a `.place` group that sets
-// its position and tilt for the current layout.
+// One compact cassette, 120×76, centred on (0,0). Wrapped by a `[data-place]` group that sets
+// its position and tilt for the current layout. The tape's colour tints the plastic shell and
+// the label band; the title is hand-written on a paper label like an old mixtape.
 interface Props { slug: string; title: string; color: string; inProgress: boolean }
 const { slug, title, color, inProgress } = Astro.props;
-const ink = '#5b412e';
-const long = title.length > 11;
+const ink = '#4a3426';
+
+const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+const mix = (a: string, b: string, t: number) =>
+  '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
+const shell = mix(color, '#e6d8bd', 0.32);
+const shellDark = mix(color, '#2a1d15', 0.32);
+const band = mix(color, '#2a1d15', 0.08);
+const long = title.length > 13;
 ---
 <g class="cassette" data-slug={slug} role="button" tabindex="0" aria-label={title}>
+  <!-- contact shadow on the rug -->
   <rect x="-58" y="-30" width="124" height="74" rx="10" fill="#4a2a16" opacity="0.12" />
   <rect x="-60" y="-33" width="124" height="76" rx="9" fill="#4a2a16" opacity="0.16" />
-  <rect x="-60" y="-38" width="120" height="76" rx="7" fill={color} stroke={ink} stroke-width="2.6" />
-  <rect x="-60" y="-38" width="120" height="76" rx="7" fill="url(#tape-sheen)" />
-  <rect x="-50" y="-31" width="100" height="36" rx="3" fill="#fbf3dc" stroke={ink} stroke-width="1.2" />
-  <line x1="-46" y1="-25" x2="46" y2="-25" stroke={color} stroke-width="2" />
-  <line x1="-46" y1="0" x2="46" y2="0" stroke={color} stroke-width="1.4" />
-  <text x="0" y="-8" font-family="VT323, monospace" font-size="15" fill={ink} text-anchor="middle"
+
+  <!-- plastic shell -->
+  <rect x="-60" y="-38" width="120" height="76" rx="6" fill={shell} stroke={ink} stroke-width="1.6" />
+  <rect x="-60" y="-38" width="120" height="76" rx="6" fill="url(#tape-sheen)" />
+  <rect x="-56.5" y="-34.5" width="113" height="69" rx="4" fill="none" stroke="#fff" stroke-opacity="0.22" stroke-width="1" />
+
+  <!-- paper label with a coloured band and a hand-written title -->
+  <rect x="-51" y="-32" width="102" height="44" rx="2.5" fill="#f3e8cf" stroke={ink} stroke-width="0.8" />
+  <rect x="-51" y="-32" width="102" height="8" rx="2.5" fill={band} />
+  <rect x="-51" y="-26" width="102" height="2" fill={band} />
+  <path d="M-46 -6.5 H46" stroke={band} stroke-width="0.8" opacity="0.6" />
+  <text x="0" y="-10" font-family="Caveat, cursive" font-weight="700" font-size="16" fill="#3a2a22" text-anchor="middle"
     textLength={long ? 92 : undefined} lengthAdjust={long ? 'spacingAndGlyphs' : undefined}>{title}</text>
-  <rect x="-30" y="9" width="60" height="18" rx="9" fill="#2b2420" />
-  <circle cx="-17" cy="18" r="7" fill="#efe6d2" /><circle cx="-17" cy="18" r="2.6" fill="#2b2420" />
-  <circle cx="17" cy="18" r="7" fill="#efe6d2" /><circle cx="17" cy="18" r="2.6" fill="#2b2420" />
-  <path d="M-38 38 L-31 29 H31 L38 38 Z" fill="#000" opacity="0.16" />
-  <g fill={ink} opacity="0.55">
-    <circle cx="-54" cy="-32" r="1.6" /><circle cx="54" cy="-32" r="1.6" /><circle cx="-54" cy="32" r="1.6" /><circle cx="54" cy="32" r="1.6" />
+  <text x="-46" y="-26.5" font-family="VT323, monospace" font-size="7" fill="#f3e8cf" opacity="0.9">A</text>
+  <text x="46" y="-26.5" font-family="VT323, monospace" font-size="7" fill="#f3e8cf" opacity="0.9" text-anchor="end">C-60</text>
+
+  <!-- reel window: brown tape wound on two hubs -->
+  <rect x="-29" y="-4" width="58" height="15" rx="7.5" fill="#2e2622" stroke={ink} stroke-width="0.8" />
+  <circle cx="-16" cy="3.5" r="6.4" fill="#7a4d33" />
+  <circle cx="16" cy="3.5" r="4.6" fill="#7a4d33" />
+  <path d="M-16 9.9 H16" stroke="#7a4d33" stroke-width="1.4" />
+  <g fill="#efe4cc">
+    <circle cx="-16" cy="3.5" r="3" /><circle cx="16" cy="3.5" r="3" />
   </g>
+  <g fill="#2e2622">
+    <rect x="-16.6" y="1" width="1.2" height="5" /><rect x="-18.5" y="2.9" width="5" height="1.2" />
+    <rect x="15.4" y="1" width="1.2" height="5" /><rect x="13.5" y="2.9" width="5" height="1.2" />
+  </g>
+  <path d="M-25 -1.5 H6" stroke="#fff" stroke-opacity="0.28" stroke-width="1.2" stroke-linecap="round" />
+
+  <!-- head opening along the bottom edge -->
+  <path d="M-38 38 L-31 24 H31 L38 38 Z" fill={shellDark} stroke={ink} stroke-width="1" />
+  <g fill="#2e2622">
+    <rect x="-4" y="30" width="8" height="5" rx="1" />
+    <circle cx="-20" cy="32" r="2.2" /><circle cx="20" cy="32" r="2.2" />
+  </g>
+
+  <!-- screws -->
+  <g fill={shellDark} stroke={ink} stroke-width="0.5">
+    <circle cx="-55" cy="-33" r="1.9" /><circle cx="55" cy="-33" r="1.9" />
+    <circle cx="-55" cy="33" r="1.9" /><circle cx="55" cy="33" r="1.9" />
+  </g>
+
   {inProgress && (
-    <g class="rec-sticker">
-      <circle cx="44" cy="-30" r="9" fill="#e2574c" stroke={ink} stroke-width="1.5" />
+    <g class="rec-sticker" transform="rotate(8 44 -30)">
+      <circle cx="44" cy="-30" r="9" fill="#d9574c" stroke={ink} stroke-width="1.2" />
       <text x="44" y="-27" font-family="VT323, monospace" font-size="8" fill="#fff" text-anchor="middle">REC</text>
     </g>
   )}
