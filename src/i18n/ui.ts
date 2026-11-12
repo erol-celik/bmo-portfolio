@@ -30,6 +30,7 @@ export const ui = {
   learned: { tr: 'Ne öğrendim', en: 'What I learned' },
   role: { tr: 'Rolüm', en: 'My role' },
   tech: { tr: 'Teknolojiler', en: 'Tech' },
+  date: { tr: 'Tarih', en: 'Date' },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof ui;

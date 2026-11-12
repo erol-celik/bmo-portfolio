@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <div class="tv-desc">{c.description.tr.split('\n\n').map((p) => <p class="l-tr" lang="tr">{p}</p>)}{c.description.en.split('\n\n').map((p) => <p class="l-en" lang="en">{p}</p>)}</div>
       <dl class="tv-meta">
         <dt><T v={ui.role} /></dt><dd><T v={c.role} /></dd>
-        <dt>📅</dt><dd>{c.date.replace('/', ' – ')}</dd>
+        <dt><T v={ui.date} /></dt><dd>{c.date.replace('/', ' – ')}</dd>
         <dt><T v={ui.tech} /></dt><dd><ul class="tv-tech">{c.tech.map((x) => <li>{x}</li>)}</ul></dd>
       </dl>
       {c.media?.gallery && (

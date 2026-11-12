@@ -4,7 +4,11 @@ import '@fontsource/press-start-2p';
 import '@fontsource/courier-prime';
 import '@fontsource/courier-prime/700.css';
 import '../styles/room.css';
+import '../styles/crt.css';
 import Room from '../components/scene/Room.astro';
+import Hologram from '../components/overlays/Hologram.astro';
+import TvScreen from '../components/overlays/TvScreen.astro';
+import BoardView from '../components/overlays/BoardView.astro';
 import T from '../components/T.astro';
 import { ui } from '../i18n/ui';
 import { LANG_KEY } from '../lib/i18n';
@@ -33,5 +37,11 @@ import { LANG_KEY } from '../lib/i18n';
       <Room />
     </main>
     <footer class="fan-note"><T v={ui.fanNote} /></footer>
+    <Hologram />
+    <TvScreen />
+    <BoardView />
+    <script>
+      import '../scripts/main';
+    </script>
   </body>
 </html>

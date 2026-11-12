@@ -6,10 +6,10 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   use: { baseURL: 'http://localhost:4321/bmo-portfolio/' },
   webServer: {
-    command: 'npm run build && npm run preview',
+    command: 'npx astro preview',
     url: 'http://localhost:4321/bmo-portfolio/',
-    reuseExistingServer: !process.env.CI,
-    timeout: 180_000,
+    reuseExistingServer: false,
+    timeout: 60_000,
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
