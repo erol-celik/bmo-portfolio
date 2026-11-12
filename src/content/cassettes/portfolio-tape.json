@@ -6,13 +6,18 @@
     "en": "The site you are standing in: a small, updatable room that keeps my projects on tapes."
   },
   "description": {
-    "tr": "Bu kaset kendini oynatıyor. Odayı, karakteri, TV'yi ve kasetleri elle yazılmış SVG olarak çizdim; animasyonlar GSAP zaman çizelgeleriyle çalışıyor ve yalnızca GPU dostu özellikleri oynatıyor. Her kaset tek bir veri dosyası, yani yeni bir proje eklemek sahne koduna hiç dokunmuyor. Bir şema iki dili de denetliyor; eksik bir çeviri ya da alan varsa site yayına çıkmıyor.",
-    "en": "This tape plays itself. I drew the room, the character, the TV and the tapes as hand-written SVG; the animations run on GSAP timelines and only move GPU-friendly properties. Every tape is a single data file, so adding a project never touches the scene code. A schema checks both languages, and the site refuses to build if a translation or a field is missing."
+    "tr": "Bu kaset kendini oynatıyor. Odayı, karakteri, TV'yi ve kasetleri elle yazılmış SVG olarak çizdim; animasyonlar GSAP zaman çizelgeleriyle çalışıyor ve yalnızca GPU dostu özellikleri oynatıyor, bu yüzden telefonda da akıcı kalıyor. Bütün sesler dosya yerine Web Audio ile anında üretiliyor ve sen radyoyu açmadıkça hiçbiri çalmıyor.\n\nHer kaset tek bir veri dosyası, yani yeni bir proje eklemek sahne koduna hiç dokunmuyor. Bir şema iki dili de denetliyor; eksik bir çeviri ya da alan varsa site yayına çıkmıyor. Birim ve tarayıcı testleri her değişiklikte çalışıyor.",
+    "en": "This tape plays itself. I drew the room, the character, the TV and the tapes as hand-written SVG; the animations run on GSAP timelines and only move GPU-friendly properties, so they stay smooth on a phone too. Every sound is synthesised on the fly with Web Audio instead of loaded from files, and none of it plays until you switch the radio on.\n\nEvery tape is a single data file, so adding a project never touches the scene code. A schema checks both languages, and the site refuses to build if a translation or a field is missing. Unit and browser tests run on every change."
   },
   "tech": ["Astro", "TypeScript", "GSAP", "SVG", "Web Audio", "Vitest", "Playwright", "GitHub Actions"],
-  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "role": {
+    "tr": "Tek başıma",
+    "en": "Solo"
+  },
   "date": "2026-11",
   "status": "done",
-  "links": { "github": "https://github.com/erol-celik/bmo-portfolio" },
+  "links": {
+    "github": "https://github.com/erol-celik/bmo-portfolio"
+  },
   "color": "#7fc8c0"
 }

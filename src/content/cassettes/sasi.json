@@ -1,0 +1,21 @@
+{
+  "order": 6,
+  "title": "Şaşı (CrossEyed)",
+  "summary": {
+    "tr": "Renkli bölgelerden ve engellerden oluşan bir parkuru kendi başına geçen, Arduino tabanlı otonom bir robot araba.",
+    "en": "An Arduino-based autonomous robot car that finds its own way through a track of coloured zones and obstacles."
+  },
+  "description": {
+    "tr": "Şaşı, Dokuz Eylül Üniversitesi'ndeki robotik dersi için grup olarak yaptığımız otonom bir araç. Parkur kırmızı, yeşil ve mavi bölgelerden, bir rampadan, dönüşlerden ve engellerden oluşuyor; robot çalıştırıldıktan sonra hiçbir müdahale olmadan sonuna kadar gidiyor.\n\nAdını iki sabit ultrasonik sensörünün yerleşiminden alıyor: biri öne, biri sola bakıyor, bu yüzden robot biraz şaşı görünüyor. Bir renk sensörü zemindeki bölgeyi oranlara dayanan bir yöntemle sınıflandırıyor. Yazılım tarafında döngünün içinde hafif bir görev zamanlayıcı sensörleri belirli aralıklarla okuyor ve bir sonlu durum makinesi aracı rampa tırmanışından bitişe kadar görev aşamalarında ilerletiyor. İlk planımız farklı bir sensör düzenine dayanıyordu; denemelerde ortaya çıkan sorunlar yüzünden tasarımı değiştirdik ve daha basit, daha hızlı bir çözüme geçtik.",
+    "en": "Şaşı (Turkish for cross-eyed) is an autonomous vehicle my group built for the robotics course at Dokuz Eylül University. The track is made of red, green and blue zones, a ramp, turns and obstacles, and once the robot is switched on it runs to the finish with no help at all.\n\nIt is named after the layout of its two fixed ultrasonic sensors: one looks ahead and one looks left, which makes the robot look a little cross-eyed. A colour sensor classifies the zone underneath it with a ratio-based method. On the software side, a lightweight task scheduler inside the main loop polls the sensors at fixed intervals, and a finite state machine moves the car through the mission phases, from the ramp climb to the finish. Our first plan relied on a different sensor setup; problems we hit in testing made us change the design and switch to a simpler, faster solution."
+  },
+  "tech": ["C++", "Arduino", "NewPing", "Ultrasonic sensors", "Colour sensor", "Finite state machine"],
+  "role": { "tr": "Grup projesi", "en": "Group project" },
+  "date": "2026",
+  "status": "done",
+  "color": "#e07a3f",
+  "highlight": {
+    "tr": "DEÜ Robotic Challenge 2025/2026 bahar döneminin en hızlı arabası",
+    "en": "Fastest car of the DEÜ Robotic Challenge, spring 2025/2026"
+  }
+}

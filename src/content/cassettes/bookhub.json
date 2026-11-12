@@ -1,0 +1,18 @@
+{
+  "order": 2,
+  "title": "BookHub",
+  "summary": {
+    "tr": "Kitap kiralama, satın alma, satma ve bağışlamayı tek yerde toplayan, cüzdanlı ve rol tabanlı bir kütüphane platformu.",
+    "en": "A library platform with a wallet and roles, where people rent, buy, sell and donate books in one place."
+  },
+  "description": {
+    "tr": "BookHub bir kütüphaneyi küçük bir pazar yerine çeviriyor. Okuyucular kitap kiralayabiliyor, satın alabiliyor, kendi kitaplarını satışa koyabiliyor ya da bağışlayabiliyor; bütün ödemeler uygulama içindeki bir cüzdandan geçiyor. Kütüphaneci ve yönetici için ayrı paneller var: stok, talepler, kullanıcılar ve hareketler oradan yönetiliyor.\n\nArka ucu Spring Boot ile yazdık; kimlik doğrulama JWT ile, veriler MySQL'de duruyor. Ön yüz React, TypeScript ve Vite ile kuruldu, arayüz bileşenlerinde Radix ve Tailwind kullandık. Bütün sistem Docker Compose ile tek komutla ayağa kalkıyor. Projeyi bir arkadaşımla birlikte geliştirdim; rol ve yetki akışları, cüzdan mantığı ve uçtan uca bağlantı en çok uğraştığım kısımlardı.",
+    "en": "BookHub turns a library into a small marketplace. Readers can rent a book, buy it, list their own books for sale or donate them, and every payment goes through an in-app wallet. Librarians and admins get their own dashboards to manage stock, requests, users and transactions.\n\nWe wrote the back end in Spring Boot, with JWT authentication and data in MySQL. The front end is React, TypeScript and Vite, with Radix and Tailwind for the interface. The whole system comes up with a single Docker Compose command. I built it together with a friend; the role and permission flows, the wallet logic and wiring everything end to end were the parts I spent the most time on."
+  },
+  "tech": ["Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "React", "TypeScript", "Vite", "Tailwind CSS", "Docker Compose"],
+  "role": { "tr": "İki kişilik ekip", "en": "Team of two" },
+  "date": "2025-11/2026-09",
+  "status": "done",
+  "links": { "github": "https://github.com/erol-celik/TheLibrarySystem" },
+  "color": "#c8553d"
+}

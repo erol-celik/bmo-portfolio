@@ -1,0 +1,18 @@
+{
+  "order": 10,
+  "title": "Carbon Emission",
+  "summary": {
+    "tr": "Gemilerin denizdeki yakıt ve karbon yoğunluğunu yalnızca açık veriyle tahmin etmeye çalışan, devam eden bitirme tezim.",
+    "en": "My ongoing graduation thesis: estimating how much fuel and carbon ships burn at sea using open data alone."
+  },
+  "description": {
+    "tr": "Gemilerin ne kadar yakıt yaktığını bilmek, denizcilikte emisyonu azaltmanın ilk adımı; ama bu bilgi çoğu zaman pahalı ya da kapalı verilerin arkasında duruyor. Tezimde şu soruyu soruyorum: yalnızca ücretsiz ve açık veriyle bir geminin yıllık deniz yakıt yoğunluğu ne kadar iyi tahmin edilebilir?\n\nBunun için gemi konum verisini, hava ve akıntı verisini ve kamuya açık emisyon raporlarını bir araya getiriyorum. Ardından üç yaklaşımı karşılaştırıyorum: gemi direncine dayanan fizik tabanlı bir model, saf makine öğrenmesi ve fiziğin çıktısını öğrenen modele katan hibrit modeller. Asıl merak ettiğim, fizik bilgisinin makine öğrenmesine hangi koşullarda gerçekten katkı verdiği. Değerlendirmeyi baştan dürüst kurmaya çalışıyorum: şirket düzeyinde ayrılmış ve sona kadar kilitli tutulan bir test kümesi kullanıyorum. Çalışma sürüyor; sonuçları tez ve makale olarak yayımlayacağım.",
+    "en": "Knowing how much fuel a ship burns is the first step to cutting emissions at sea, but that knowledge usually sits behind expensive or closed data. My thesis asks a simple question: how well can a ship's yearly fuel intensity at sea be estimated from free and open data alone?\n\nTo answer it, I bring together vessel position data, weather and ocean current data, and public emission reports. Then I compare three approaches: a physics-based model built on ship resistance, pure machine learning, and hybrid models that feed the physics into the learner. What I really want to know is under which conditions physics actually helps machine learning. I am trying to keep the evaluation honest from the start, with a test set split by company and locked away until the very end. The work is still in progress; I will publish the results as a thesis and a paper."
+  },
+  "tech": ["Python", "DuckDB", "pandas", "scikit-learn", "NumPy", "AIS data", "ERA5", "Copernicus Marine"],
+  "role": { "tr": "Bitirme tezi, tek başıma", "en": "Graduation thesis, solo" },
+  "date": "2026",
+  "status": "in-progress",
+  "noResults": true,
+  "color": "#9aa66b"
+}

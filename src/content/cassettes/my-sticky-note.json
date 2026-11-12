@@ -1,0 +1,18 @@
+{
+  "order": 8,
+  "title": "my_sticky_note",
+  "summary": {
+    "tr": "Tek kısayolla açılıp kapanan, her zaman üstte duran ve notlarını asla sessizce kaybetmeyen bir Windows yapışkan not uygulaması.",
+    "en": "An always-on-top sticky notes app for Windows that pops up with one hotkey and never silently loses a note."
+  },
+  "description": {
+    "tr": "Her gün kullandığım küçük bir araç: bir kısayola basınca not penceresi her yerden açılıyor, tekrar basınca sistem tepsisine saklanıyor. Python ve Tkinter ile yazdım, PyInstaller ile kurulum gerektirmeyen tek bir exe hâline getirdim.\n\nKüçük bir uygulama olsa da notlarıma güvenebilmek istedim. Kayıt yalnızca metin gerçekten değişince ve atomik yazmayla yapılıyor, düzenli yedek alınıyor, eski sürümlere dönülebiliyor ve silinen notlar geri getirilebiliyor. Bir not başka bir programda değiştirilirse uygulama bunu fark edip üstüne yazmıyor; ikinci kez açılırsa yeni pencere açmak yerine çalışanı öne getiriyor. Notlara resim yapıştırma, tüm notlarda arama ve notu resimleriyle birlikte başka bir bilgisayara taşıma da var. Arayüz testleri gerçek uygulamayı geçici bir klasörde çalıştırıyor.",
+    "en": "A small tool I use every day: press a hotkey and the note window opens from anywhere, press it again and it hides in the system tray. I wrote it in Python with Tkinter and packaged it with PyInstaller as a single exe that needs no install.\n\nSmall as it is, I wanted to trust it with my notes. It saves only when the text really changes and uses atomic writes, keeps regular backups, can restore older versions and brings deleted notes back. If a note is changed by another program, the app notices and refuses to overwrite it; launching it a second time brings the running window forward instead of opening another one. You can paste images into notes, search across all of them and move a note with its images to another machine. The GUI tests run the real app in a temporary folder."
+  },
+  "tech": ["Python", "Tkinter", "Pillow", "pystray", "pytest", "PyInstaller"],
+  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "date": "2026-09/2026-10",
+  "status": "done",
+  "links": { "github": "https://github.com/erol-celik/my_sticky_note" },
+  "color": "#d4a373"
+}

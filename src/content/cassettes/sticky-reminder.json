@@ -1,0 +1,18 @@
+{
+  "order": 3,
+  "title": "sticky-reminder",
+  "summary": {
+    "tr": "Windows masaüstü ve Android'de aynı notları gösteren, çevrimdışı çalışıp Google Drive üzerinden eşitlenen bir hatırlatıcı.",
+    "en": "A reminder app for the Windows desktop and Android that works offline and keeps both sides in sync through Google Drive."
+  },
+  "description": {
+    "tr": "Bilgisayarda yazdığım bir hatırlatmanın telefonda da karşıma çıkmasını istedim, ama bunun için bir sunucu kurmak istemedim. sticky-reminder iki ayrı uygulamadan oluşuyor: Tauri ve Rust ile yazılmış bir Windows uygulaması, Kotlin ve Jetpack Compose ile yazılmış, ana ekran widget'ı olan bir Android uygulaması.\n\nİkisi de önce yerel SQLite veritabanına yazıyor, internet olmasa da çalışıyor. Eşitleme, kullanıcının kendi Google Drive'ındaki gizli uygulama klasörü üzerinden yapılıyor; yani veriler başka bir yere gitmiyor. En zor kısım iki cihazda aynı anda yapılan değişiklikleri birleştirmekti. Birleştirme senaryolarını ortak bir listede tanımladım ve hem Rust hem Kotlin tarafında aynı senaryoları test ederek iki uygulamanın aynı sonuca varmasını garantiledim.",
+    "en": "I wanted a reminder I write on my computer to show up on my phone too, without running a server for it. sticky-reminder is two apps: a Windows app written with Tauri and Rust, and an Android app written in Kotlin with Jetpack Compose, including a home-screen widget.\n\nBoth write to a local SQLite database first and keep working without a connection. Syncing goes through a hidden app folder in the user's own Google Drive, so the data never goes anywhere else. The hardest part was merging changes made on both devices at the same time. I described the merge scenarios in one shared list and test the very same scenarios on the Rust side and on the Kotlin side, so both apps are guaranteed to reach the same result."
+  },
+  "tech": ["Rust", "Tauri", "Kotlin", "Jetpack Compose", "SQLite", "Google Drive API"],
+  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "date": "2026-10",
+  "status": "done",
+  "links": { "github": "https://github.com/erol-celik/sticky-reminder" },
+  "color": "#e8a0bf"
+}

@@ -1,0 +1,18 @@
+{
+  "order": 7,
+  "title": "plaka",
+  "summary": {
+    "tr": "Canlı kamera görüntüsünde Türk plakalarını bulup okuyan ve sonucu tarayıcıda gösteren gerçek zamanlı bir sistem.",
+    "en": "A real-time system that finds and reads Turkish licence plates in a live camera feed and shows the result in the browser."
+  },
+  "description": {
+    "tr": "plaka, canlı kamera görüntüsünden Türk plakalarını okuyan bir bilgisayarlı görü projesi. Tespit iki aşamada yapılıyor: önce plakanın dış çerçevesi bulunuyor, perspektifi düzeltiliyor, sonra yalnızca karakterlerin olduğu bölge ayrılıyor. OCR'a bu temiz bölge gittiği için okuma çok daha isabetli oluyor. EasyOCR'ın çıkardığı metin Türk plaka biçimine uyuyor mu diye bir düzenli ifadeyle denetleniyor.\n\nHer karede baştan tespit yapmamak için bulunan plakayı hafif bir nesne izleyiciyle kareden kareye takip ediyorum. Kamera okuma, tespit ve OCR ayrı iş parçacıklarında çalışıyor; istenirse her biri ayrı bir işlemci çekirdeğine sabitlenebiliyor. Sonuç Flask üzerinden MJPEG video akışı ve bir durum uç noktası olarak sade bir web sayfasına geliyor. Bütün eşikler tek bir ayar dosyasında.",
+    "en": "plaka is a computer vision project that reads Turkish licence plates from a live camera feed. Detection happens in two stages: first the outer frame of the plate is found and its perspective corrected, then only the region with the characters is cut out. Because OCR gets this clean region, reading is much more accurate. The text EasyOCR returns is checked against the Turkish plate format with a regular expression.\n\nTo avoid running detection on every frame, I follow a found plate from frame to frame with a lightweight object tracker. Camera capture, detection and OCR run on separate threads, and each can be pinned to its own CPU core. The result reaches a simple web page through Flask, as an MJPEG video stream plus a status endpoint. Every threshold lives in a single config file."
+  },
+  "tech": ["Python", "OpenCV", "EasyOCR", "PyTorch", "Flask", "NumPy"],
+  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "date": "2026-09",
+  "status": "done",
+  "links": { "github": "https://github.com/erol-celik/plaka" },
+  "color": "#4f9d69"
+}
