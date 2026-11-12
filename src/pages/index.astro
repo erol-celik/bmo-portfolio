@@ -13,17 +13,37 @@ import RadioPrompt from '../components/overlays/RadioPrompt.astro';
 import T from '../components/T.astro';
 import { ui } from '../i18n/ui';
 import { LANG_KEY } from '../lib/i18n';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const siteUrl = new URL(base, Astro.site).href;
+const description =
+  'Erol Çelik, computer engineering student. A hand-drawn retro room where every project is a cassette tape: Android, Spring Boot, Rust, computer vision, local RAG and a playable browser game.';
+const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
 ---
 <!doctype html>
 <html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="Erol Çelik — a cozy, retro portfolio where every project is a tape." />
+    <meta name="description" content={description} />
     <title>Erol Çelik · Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href={base + 'favicon.svg'} />
+    <link rel="canonical" href={siteUrl} />
+    <meta name="theme-color" content="#3b2a20" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content="Erol Çelik · Portfolio" />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={siteUrl + 'og.png'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <noscript><style>#project-index { position: static; width: auto; height: auto; clip: auto; margin: 24px; padding: 16px; background: #fbf3cf; overflow: visible; }</style></noscript>
     <script is:inline define:vars={{ LANG_KEY }}>
       // Mirrors pickLang() in src/lib/i18n.ts; runs before first paint so the right language shows immediately.
       (() => {
+        try { if (localStorage.getItem('portfolio.hinted')) document.documentElement.classList.add('hinted'); } catch {}
         let stored = null;
         try { stored = localStorage.getItem(LANG_KEY); } catch {}
         const lang = stored === 'tr' || stored === 'en' ? stored
@@ -39,7 +59,17 @@ import { LANG_KEY } from '../lib/i18n';
   </head>
   <body>
     <main>
+      <h1 class="sr">Erol Çelik · Portfolio</h1>
       <Room />
+      <nav id="project-index" class="sr" aria-label="Projects">
+        <ul>
+          {tapes.map((t) => (
+            <li>
+              <a href={`${base}?tape=${t.id}`} tabindex="-1">{t.data.title}</a>: <T v={t.data.summary} /> ({t.data.tech.join(', ')})
+            </li>
+          ))}
+        </ul>
+      </nav>
     </main>
     <footer class="fan-note"><T v={ui.fanNote} /></footer>
     <Hologram />

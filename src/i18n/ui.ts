@@ -4,6 +4,7 @@ const same = (s: string): Localized => ({ tr: s, en: s });
 
 export const ui = {
   insertCassette: same('INSERT CASSETTE_'),
+  pickTape: { tr: 'bir kaset seç', en: 'pick a tape' },
   play: same('▶ PLAY'),
   close: { tr: 'Kapat', en: 'Close' },
   musicPrompt: { tr: 'müzik?', en: 'music?' },

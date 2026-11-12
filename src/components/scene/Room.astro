@@ -10,6 +10,7 @@ import Bmo from './Bmo.astro';
 import Tv from './Tv.astro';
 import Corkboard from './Corkboard.astro';
 import Radio from './Radio.astro';
+import TapeHint from './TapeHint.astro';
 import LangSwitch from './LangSwitch.astro';
 import Cassette from './Cassette.astro';
 
@@ -31,6 +32,7 @@ const layouts = {
       tv: 'translate(690 228)',
       radio: 'translate(1146 456)',
       bmo: 'translate(400 432) scale(1.15)',
+      hint: 'translate(690 770)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(d.slots[i], d.scale)])),
     },
   },
@@ -42,6 +44,7 @@ const layouts = {
       tv: 'translate(480 608)',
       radio: 'translate(118 768)',
       bmo: 'translate(330 958) scale(1.15)',
+      hint: 'translate(660 1150)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(m.slots[i], m.scale)])),
     },
   },
@@ -178,6 +181,8 @@ const P = layouts.desktop.places;
     <path class="bmo-cable bg" data-for="mobile" d="M495 1042 C 540 1046, 520 1010, 502 994" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
 
     <g data-place="bmo" transform={P.bmo}><Bmo /></g>
+
+    <g data-place="hint" transform={P.hint}><TapeHint /></g>
 
     <g id="tapes">
       {tapes.map((t) => (

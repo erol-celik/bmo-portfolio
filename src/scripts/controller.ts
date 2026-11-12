@@ -132,6 +132,8 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
     backPending = false;
     if (isBusy(state)) pendingClose = state.mode !== 'intro';
     else if (state.mode !== 'idle') dispatch({ type: 'close' });
+    // Forward into an entry the room already closed: keep the URL honest about the scene.
+    else if (location.search) history.replaceState(null, '', url(''));
   });
 
   function start() {

@@ -17,11 +17,21 @@ if (reducedMotion.matches) npc.start();
 const slugs = [...document.querySelectorAll<SVGGElement>('.cassette')].map((c) => c.dataset.slug!);
 const scene = createController({ slugs, animate });
 
+/** Image alt text can't be swapped by CSS like the text spans, so follow the language here. */
+function syncAlts() {
+  const tr = root.dataset.lang === 'tr';
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-alt-tr]')) {
+    img.alt = (tr ? img.dataset.altTr : img.dataset.altEn) ?? img.alt;
+  }
+}
+document.addEventListener('tv:content', syncAlts);
+
 function toggleLang() {
   const next = root.dataset.lang === 'tr' ? 'en' : 'tr';
   root.dataset.lang = next;
   root.lang = next;
   storeLang(next);
+  syncAlts();
 }
 
 const activate = (sel: string, fn: (el: Element, ev: Event) => void) => {
@@ -63,3 +73,11 @@ document.addEventListener('keydown', (ev) => {
 setupRadio();
 setupPlayables();
 scene.start();
+
+// The "pick a tape" hint goes away for good once any tape has been opened.
+document.addEventListener('scene:state', (e) => {
+  const mode = (e as CustomEvent<{ mode: string }>).detail?.mode ?? root.dataset.scene;
+  if (mode !== 'preview' && mode !== 'tv' && mode !== 'inserting') return;
+  root.classList.add('hinted');
+  try { localStorage.setItem('portfolio.hinted', '1'); } catch {}
+});

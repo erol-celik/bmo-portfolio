@@ -1,0 +1,14 @@
+---
+// First-visit nudge towards the tapes; hidden for good once a tape has been opened (main.ts).
+import { ui } from '../../i18n/ui';
+const ink = '#3b2a20';
+---
+<g id="tape-hint" aria-hidden="true">
+  <g class="hint-bob">
+    <text x="0" y="0" text-anchor="middle" font-family="Courier Prime, monospace" font-weight="700" font-size="26" fill={ink} transform="rotate(-6)">
+      <tspan class="l-tr">{ui.pickTape.tr}</tspan><tspan class="l-en">{ui.pickTape.en}</tspan>
+    </text>
+    <path data-for="desktop" d="M88 -6 C 118 -14, 140 -2, 150 18 M138 10 L150 18 L156 4" fill="none" stroke={ink} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <path data-for="mobile" d="M10 14 C 4 40, 10 62, 26 76 M12 68 L26 76 L28 60" fill="none" stroke={ink} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</g>

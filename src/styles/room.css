@@ -32,7 +32,7 @@ html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
 
 /* interactive objects */
 .cassette, #corkboard, #radio, #lang-switch { cursor: pointer; outline: none; }
-.cassette { transition: filter 0.15s; }
+/* The glow switches instantly: animating filter would repaint every frame. */
 @media (hover: hover) {
   .cassette:hover, #corkboard:hover, #radio:hover, #lang-switch:hover { filter: drop-shadow(0 0 6px var(--glow)); }
 }
@@ -111,3 +111,11 @@ html.intro-pending #tv-glow { opacity: 0; }
 }
 .speech-actions button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .speech-actions button:focus-visible { outline: 3px dashed var(--focus); outline-offset: 2px; }
+
+/* first-visit hint (TapeHint.astro) */
+#tape-hint { pointer-events: none; transition: opacity 0.3s; }
+html.hinted #tape-hint { display: none; }
+html.intro-pending #tape-hint, html:not([data-scene='idle']) #tape-hint { opacity: 0; }
+.hint-bob { animation: hint-bob 1.6s ease-in-out infinite; }
+@keyframes hint-bob { 50% { transform: translate(4px, -4px); } }
+@media (prefers-reduced-motion: reduce) { .hint-bob { animation: none; } }

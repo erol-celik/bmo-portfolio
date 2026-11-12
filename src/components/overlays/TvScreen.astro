@@ -44,10 +44,10 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       </dl>
       {c.media?.gallery && (
         <div class="tv-gallery">
-          {c.media.gallery.map((g) => <Image src={g.image} alt={g.alt.en} data-alt-tr={g.alt.tr} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 480px" loading="lazy" />)}
+          {c.media.gallery.map((g) => <Image src={g.image} alt={g.alt.en} data-alt-tr={g.alt.tr} data-alt-en={g.alt.en} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 480px" loading="lazy" />)}
         </div>
       )}
-      {c.media?.diagram && <Image class="tv-diagram" src={c.media.diagram.image} alt={c.media.diagram.alt.en} data-alt-tr={c.media.diagram.alt.tr} loading="lazy" />}
+      {c.media?.diagram && <Image class="tv-diagram" src={c.media.diagram.image} alt={c.media.diagram.alt.en} data-alt-tr={c.media.diagram.alt.tr} data-alt-en={c.media.diagram.alt.en} loading="lazy" />}
       {c.media?.video && <video class="tv-video" src={c.media.video.src} controls preload="none" playsinline />}
       {c.media?.learned && <section class="tv-learned"><h3><T v={ui.learned} /></h3><p><T v={c.media.learned} /></p></section>}
       {c.links && (

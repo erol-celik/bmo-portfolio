@@ -239,7 +239,7 @@ button { font: inherit; color: inherit; }
 }
 #board-item-view .paper-x { position: fixed; top: 16px; right: 16px; }
 .paper-big { width: min(100%, 560px); font-family: var(--font-type); color: var(--ink); }
-.paper-big .big { position: static; transform: rotate(-1deg); padding: 28px; box-shadow: 4px 8px 24px rgb(0 0 0 / 0.4); font-size: 19px; line-height: 1.45; }
+.paper-big .big { position: static; width: auto; min-height: 0; transform: rotate(-1deg); padding: 28px; box-shadow: 4px 8px 24px rgb(0 0 0 / 0.4); font-size: 19px; line-height: 1.45; }
 .paper-big .big h2 { margin: 0 0 12px; font-family: var(--font-pixel); font-size: 18px; }
 .paper-big .index-card.big { border-top-width: 34px; background: repeating-linear-gradient(#fbf3cf 0 27px, #9fc1d9 27px 28px); }
 .paper-big .biz-card.big ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
