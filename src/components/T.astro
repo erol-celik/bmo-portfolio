@@ -1,0 +1,6 @@
+---
+import type { Localized } from '../content/schema';
+interface Props { v: Localized }
+const { v } = Astro.props;
+---
+<span class="l-tr" lang="tr">{v.tr}</span><span class="l-en" lang="en">{v.en}</span>

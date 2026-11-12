@@ -1,0 +1,73 @@
+import { z, type ZodTypeAny } from 'astro/zod';
+
+export type Lang = 'tr' | 'en';
+export const LANGS: readonly Lang[] = ['tr', 'en'];
+
+export const localized = z.object({
+  tr: z.string().trim().min(1),
+  en: z.string().trim().min(1),
+});
+export type Localized = z.infer<typeof localized>;
+
+const DATE = /^\d{4}(-\d{2})?(\/\d{4}(-\d{2})?)?$/;
+
+/** `img` is Astro's `image()` in content.config.ts and `z.string()` in tests. */
+export function makeCassetteSchema<I extends ZodTypeAny>(img: I) {
+  const alted = z.object({ image: img, alt: localized });
+  return z
+    .object({
+      order: z.number().int(),
+      title: z.string().min(1),
+      summary: localized,
+      description: localized,
+      tech: z.array(z.string().min(1)).min(1),
+      role: localized,
+      date: z.string().regex(DATE, 'date must be YYYY, YYYY-MM or a range A/B'),
+      status: z.enum(['done', 'in-progress']),
+      links: z
+        .object({
+          github: z.string().url().optional(),
+          demo: z.string().url().optional(),
+          download: z.string().url().optional(),
+        })
+        .optional(),
+      color: z.string().regex(/^#[0-9a-f]{6}$/i, 'color must be #rrggbb'),
+      highlight: localized.optional(),
+      noResults: z.boolean().optional(),
+      media: z
+        .object({
+          playable: z.object({ src: z.string().min(1), desktopOnly: z.boolean() }).optional(),
+          gallery: z.array(alted).min(1).optional(),
+          video: z.object({ src: z.string().min(1), poster: img.optional() }).optional(),
+          diagram: alted.optional(),
+          learned: localized.optional(),
+        })
+        .optional(),
+    })
+    .superRefine((c, ctx) => {
+      if (!c.noResults) return;
+      for (const key of ['gallery', 'video', 'diagram'] as const) {
+        if (c.media?.[key]) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['media', key],
+            message: `noResults cassettes must not show ${key} (unpublished thesis results)`,
+          });
+        }
+      }
+    });
+}
+
+export function makeProfileSchema<I extends ZodTypeAny>(img: I) {
+  return z.object({
+    name: z.string().min(1),
+    about: localized,
+    contacts: z.object({
+      email: z.string().email().optional(),
+      github: z.string().url(),
+      linkedin: z.string().url().optional(),
+    }),
+    cv: z.object({ tr: z.string().optional(), en: z.string().optional() }).optional(),
+    photo: img.optional(),
+  });
+}

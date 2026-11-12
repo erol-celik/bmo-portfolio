@@ -1,0 +1,11 @@
+[
+  {
+    "id": "me",
+    "name": "Erol Çelik",
+    "about": {
+      "tr": "Dokuz Eylül Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim. (Taslak metin, onaylanınca güncellenecek.)",
+      "en": "Computer engineering student at Dokuz Eylül University. (Draft text, to be updated once approved.)"
+    },
+    "contacts": { "github": "https://github.com/erol-celik" }
+  }
+]

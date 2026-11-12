@@ -1,0 +1,35 @@
+import type { Localized } from '../content/schema';
+
+const same = (s: string): Localized => ({ tr: s, en: s });
+
+export const ui = {
+  insertCassette: same('INSERT CASSETTE_'),
+  play: same('▶ PLAY'),
+  close: { tr: 'Kapat', en: 'Close' },
+  musicPrompt: { tr: 'müzik?', en: 'music?' },
+  yes: { tr: 'evet', en: 'yes' },
+  no: { tr: 'hayır', en: 'no' },
+  inProgress: { tr: 'kayıt devam ediyor', en: 'still recording' },
+  playOnDesktop: {
+    tr: 'Bu kaseti oynatmak için masaüstünden aç (klavye gerekir).',
+    en: 'Open on a desktop to play this tape (needs a keyboard).',
+  },
+  github: same('GitHub'),
+  demo: same('Demo'),
+  download: { tr: 'İndir', en: 'Download' },
+  // Remove this line (and its use in timelines) to drop the boot-screen wink.
+  bootLine: same('B-MO OS v1.0'),
+  fanNote: {
+    tr: 'Hayran yapımıdır, Cartoon Network ile bağlantısı yoktur.',
+    en: 'Fan-made, not affiliated with Cartoon Network.',
+  },
+  about: { tr: 'Hakkımda', en: 'About' },
+  contact: { tr: 'İletişim', en: 'Contact' },
+  cv: same('CV'),
+  cvSoon: { tr: 'yakında', en: 'coming soon' },
+  learned: { tr: 'Ne öğrendim', en: 'What I learned' },
+  role: { tr: 'Rolüm', en: 'My role' },
+  tech: { tr: 'Teknolojiler', en: 'Tech' },
+} satisfies Record<string, Localized>;
+
+export type UiKey = keyof typeof ui;
