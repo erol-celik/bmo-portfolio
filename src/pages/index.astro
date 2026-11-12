@@ -29,6 +29,10 @@ import { LANG_KEY } from '../lib/i18n';
           : (navigator.languages?.[0] || navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
         document.documentElement.dataset.lang = lang;
         document.documentElement.lang = lang;
+        // Hide the resting pose until the intro animation takes over (no flash of the end state).
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !new URLSearchParams(location.search).has('tape')) {
+          document.documentElement.classList.add('intro-pending');
+        }
       })();
     </script>
   </head>

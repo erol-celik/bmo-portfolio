@@ -1,16 +1,16 @@
 import { storeLang } from '../lib/i18n';
 import type { BoardItem } from '../lib/scene-state';
-import { createController, instantAnimator, type Animator } from './controller';
+import { createController, instantAnimator } from './controller';
+import { createNpc } from './npc';
+import { createGsapAnimator } from './timelines';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-/** Task 6 replaces this with the GSAP animator; reduced motion keeps the instant one. */
-let motionAnimator: Animator = instantAnimator;
-export function useAnimator(a: Animator) {
-  motionAnimator = a;
-}
+const npc = createNpc(document.getElementById('bmo') as unknown as SVGElement);
+const motionAnimator = createGsapAnimator(npc);
 const animate = () => (reducedMotion.matches ? instantAnimator : motionAnimator);
+if (reducedMotion.matches) npc.start();
 
 const slugs = [...document.querySelectorAll<SVGGElement>('.cassette')].map((c) => c.dataset.slug!);
 const scene = createController({ slugs, animate });

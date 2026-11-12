@@ -59,3 +59,9 @@ footer.fan-note {
   color: var(--ink-soft);
   pointer-events: none;
 }
+
+/* before the intro timeline takes over */
+html.intro-pending #bmo,
+html.intro-pending .bmo-cable,
+html.intro-pending #tv-insert,
+html.intro-pending #tv-glow { opacity: 0; }

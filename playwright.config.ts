@@ -4,6 +4,7 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
+  expect: { timeout: 8000 },
   use: { baseURL: 'http://localhost:4321/bmo-portfolio/' },
   webServer: {
     command: 'npx astro preview',
