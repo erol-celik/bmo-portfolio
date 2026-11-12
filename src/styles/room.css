@@ -41,12 +41,16 @@ html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
 }
 .cassette:active { filter: brightness(1.12) drop-shadow(0 0 6px var(--glow)); }
 
+/* Faded-print grade without a CSS filter (a filter on #room repaints every zoom frame): warm tint + grain + vignette, all static. */
 main::after {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(58 38 24 / 0.3) 100%);
+  background:
+    url('../assets/grain.png'),
+    radial-gradient(ellipse at 50% 45%, transparent 50%, rgb(58 38 24 / 0.36) 100%),
+    linear-gradient(rgb(255 205 140 / 0.12), rgb(140 80 35 / 0.1));
 }
 
 footer.fan-note {

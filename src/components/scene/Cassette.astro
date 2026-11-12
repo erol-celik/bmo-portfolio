@@ -3,10 +3,12 @@
 // its position and tilt for the current layout.
 interface Props { slug: string; title: string; color: string; inProgress: boolean }
 const { slug, title, color, inProgress } = Astro.props;
-const ink = '#3a2618';
+const ink = '#5b412e';
 const long = title.length > 11;
 ---
 <g class="cassette" data-slug={slug} role="button" tabindex="0" aria-label={title}>
+  <rect x="-58" y="-30" width="124" height="74" rx="10" fill="#4a2a16" opacity="0.12" />
+  <rect x="-60" y="-33" width="124" height="76" rx="9" fill="#4a2a16" opacity="0.16" />
   <rect x="-60" y="-38" width="120" height="76" rx="7" fill={color} stroke={ink} stroke-width="2.6" />
   <rect x="-60" y="-38" width="120" height="76" rx="7" fill="url(#tape-sheen)" />
   <rect x="-50" y="-31" width="100" height="36" rx="3" fill="#fbf3dc" stroke={ink} stroke-width="1.2" />
