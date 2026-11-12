@@ -1,0 +1,61 @@
+@import './tokens.css';
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-letterbox);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#room {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  user-select: none;
+}
+
+#room[data-layout='desktop'] [data-for='mobile'],
+#room[data-layout='mobile'] [data-for='desktop'] { display: none; }
+
+/* language: both strings are in the DOM, CSS shows one */
+html[data-lang='tr'] .l-en,
+html[data-lang='en'] .l-tr { display: none; }
+
+#lang-lever { transition: transform 0.18s ease-out; }
+html[data-lang='en'] #lang-lever { transform: translateX(26px); }
+.lang-label { opacity: 0.45; }
+html[data-lang='tr'] [data-lang-label='tr'],
+html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
+
+/* interactive objects */
+.cassette, #corkboard, #radio, #lang-switch { cursor: pointer; outline: none; }
+.cassette { transition: filter 0.15s; }
+@media (hover: hover) {
+  .cassette:hover, #corkboard:hover, #radio:hover, #lang-switch:hover { filter: drop-shadow(0 0 6px var(--glow)); }
+}
+.cassette:focus-visible, #corkboard:focus-visible, #radio:focus-visible, #lang-switch:focus-visible {
+  filter: drop-shadow(0 0 4px var(--focus)) drop-shadow(0 0 2px var(--focus));
+}
+.cassette:active { filter: brightness(1.12) drop-shadow(0 0 6px var(--glow)); }
+
+main::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgb(58 38 24 / 0.3) 100%);
+}
+
+footer.fan-note {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}

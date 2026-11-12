@@ -1,0 +1,63 @@
+---
+// Old CRT on a wooden dresser. Local coordinates: dresser 300×180 at y 210–390,
+// TV 260×210 above it, antennas reach y≈-75. `#tv-screen` is the zoom target.
+import { ui } from '../../i18n/ui';
+const ink = '#3a2618';
+---
+<g id="tv">
+  <!-- dresser -->
+  <g>
+    <rect x="0" y="206" width="300" height="16" rx="4" fill="#9c6a45" stroke={ink} stroke-width="3" />
+    <rect x="8" y="220" width="284" height="150" fill="#8a5a3b" stroke={ink} stroke-width="3" />
+    <rect x="22" y="234" width="256" height="56" rx="4" fill="#9c6a45" stroke={ink} stroke-width="2.5" />
+    <rect x="22" y="300" width="256" height="56" rx="4" fill="#9c6a45" stroke={ink} stroke-width="2.5" />
+    <path d="M30 248 Q 80 244 120 252 M150 318 Q 200 312 260 320" stroke="#b07d55" stroke-width="2" fill="none" />
+    <rect x="132" y="256" width="36" height="9" rx="4.5" fill="#d8b06a" stroke={ink} stroke-width="2" />
+    <rect x="132" y="322" width="36" height="9" rx="4.5" fill="#d8b06a" stroke={ink} stroke-width="2" />
+    <path d="M20 370 L14 392 M280 370 L286 392" stroke={ink} stroke-width="7" stroke-linecap="round" />
+  </g>
+
+  <!-- antennas -->
+  <g stroke="#4a4a4a" stroke-width="3.5" stroke-linecap="round">
+    <line x1="140" y1="6" x2="92" y2="-66" />
+    <line x1="160" y1="6" x2="200" y2="-72" />
+  </g>
+  <circle cx="92" cy="-68" r="5" fill="#c9b37e" stroke={ink} stroke-width="2" />
+  <circle cx="200" cy="-74" r="5" fill="#c9b37e" stroke={ink} stroke-width="2" />
+  <ellipse cx="150" cy="8" rx="26" ry="9" fill="#5b4433" stroke={ink} stroke-width="2.5" />
+
+  <!-- cabinet -->
+  <rect x="20" y="4" width="260" height="206" rx="22" fill="#6e4a32" stroke={ink} stroke-width="3.5" />
+  <path d="M34 14 Q 34 12 44 12 H160" stroke="#916447" stroke-width="4" stroke-linecap="round" fill="none" />
+  <rect x="34" y="20" width="186" height="174" rx="22" fill="#3a2a20" />
+
+  <!-- screen -->
+  <g id="tv-screen-wrap">
+    <rect id="tv-screen" x="42" y="28" width="170" height="158" rx="20" fill="#1f2b2b" />
+    <rect id="tv-glow" x="42" y="28" width="170" height="158" rx="20" fill="url(#tv-glow-grad)" />
+    <rect x="42" y="28" width="170" height="158" rx="20" fill="url(#scanlines)" opacity="0.35" />
+    <g id="tv-static" opacity="0">
+      <rect x="42" y="28" width="170" height="158" rx="20" fill="url(#static-noise)" />
+    </g>
+    <g id="tv-text" font-family="VT323, monospace" fill="#9fe8c9" text-anchor="middle">
+      <text id="tv-boot" x="127" y="98" font-size="18" opacity="0">{ui.bootLine.en}</text>
+      <text id="tv-insert" x="127" y="112" font-size="19">{ui.insertCassette.en}</text>
+      <text id="tv-title" x="127" y="112" font-size="22" opacity="0"></text>
+    </g>
+    <path d="M56 40 Q 58 34 70 34 H112" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.12" fill="none" />
+  </g>
+
+  <!-- side panel -->
+  <circle cx="250" cy="52" r="13" fill="#d6b48a" stroke={ink} stroke-width="2.5" />
+  <path d="M250 42 V50" stroke={ink} stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="250" cy="90" r="13" fill="#d6b48a" stroke={ink} stroke-width="2.5" />
+  <path d="M258 84 L252 89" stroke={ink} stroke-width="2.5" stroke-linecap="round" />
+  <g stroke="#3a2a20" stroke-width="3" stroke-linecap="round">
+    <line x1="238" y1="124" x2="262" y2="124" />
+    <line x1="238" y1="134" x2="262" y2="134" />
+    <line x1="238" y1="144" x2="262" y2="144" />
+    <line x1="238" y1="154" x2="262" y2="154" />
+    <line x1="238" y1="164" x2="262" y2="164" />
+  </g>
+  <circle id="tv-led" cx="250" cy="184" r="3.5" fill="#e2574c" />
+</g>

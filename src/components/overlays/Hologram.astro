@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+const tapes = await getCollection('cassettes');
+---
+<div id="holo-backdrop" class="overlay" hidden>
+  <section id="hologram" role="dialog" aria-modal="true" aria-labelledby="holo-title">
+    <div class="holo-beam" aria-hidden="true"></div>
+    <button id="holo-close" class="holo-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+    <div id="holo-body"></div>
+    <button id="holo-play" class="holo-play" type="button"><T v={ui.play} /></button>
+  </section>
+</div>
+
+{tapes.map((t) => (
+  <template data-holo={t.id}>
+    <h2 id="holo-title" class="holo-title">{t.data.title}</h2>
+    {t.data.status === 'in-progress' && <p class="tag-rec">● <T v={ui.inProgress} /></p>}
+    <p class="holo-summary"><T v={t.data.summary} /></p>
+    <ul class="holo-tech">{t.data.tech.slice(0, 6).map((x) => <li>{x}</li>)}</ul>
+  </template>
+))}

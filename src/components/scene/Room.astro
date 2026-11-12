@@ -1,0 +1,218 @@
+---
+// The whole room as one SVG. Background art is drawn once per layout
+// (desktop 1600×900, mobile 900×1600) and toggled with [data-layout]; every
+// interactive / animated object exists once inside a `[data-place]` group
+// whose transform the inline script sets for the current layout.
+import { getCollection } from 'astro:content';
+import { layoutCassettes, LAYOUT_SEED, PER_ROW_DESKTOP, PER_ROW_MOBILE, type Area } from '../../lib/layout';
+import { mulberry32 } from '../../lib/rng';
+import Bmo from './Bmo.astro';
+import Tv from './Tv.astro';
+import Corkboard from './Corkboard.astro';
+import Radio from './Radio.astro';
+import LangSwitch from './LangSwitch.astro';
+import Cassette from './Cassette.astro';
+
+const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
+
+const AREA_D: Area = { x: 830, y: 652, w: 730, h: 236 };
+const AREA_M: Area = { x: 50, y: 1222, w: 800, h: 360 };
+const d = layoutCassettes(tapes.length, AREA_D, PER_ROW_DESKTOP, LAYOUT_SEED);
+const m = layoutCassettes(tapes.length, AREA_M, PER_ROW_MOBILE, LAYOUT_SEED);
+const tapePlace = (s: { x: number; y: number; rot: number }, scale: number) =>
+  `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.rot}) scale(${scale.toFixed(3)})`;
+
+const layouts = {
+  desktop: {
+    viewBox: '0 0 1600 900',
+    places: {
+      board: 'translate(150 110)',
+      lang: 'translate(1468 24)',
+      tv: 'translate(690 228)',
+      radio: 'translate(1146 456)',
+      bmo: 'translate(400 432) scale(1.15)',
+      ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(d.slots[i], d.scale)])),
+    },
+  },
+  mobile: {
+    viewBox: '0 0 900 1600',
+    places: {
+      board: 'translate(40 230)',
+      lang: 'translate(398 100)',
+      tv: 'translate(480 608)',
+      radio: 'translate(118 768)',
+      bmo: 'translate(330 958) scale(1.15)',
+      ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(m.slots[i], m.scale)])),
+    },
+  },
+};
+
+// Precomputed TV static (opacity-only animation later).
+const rnd = mulberry32(99);
+const noise = Array.from({ length: 70 }, () => ({
+  x: Math.floor(rnd() * 24), y: Math.floor(rnd() * 24), w: 1 + Math.floor(rnd() * 3), g: Math.floor(120 + rnd() * 135),
+}));
+
+// Fairy lights along a sagging string.
+const lights = (w: number, y: number, sag: number, n: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.5) / n;
+    return { x: t * w, y: y + 4 * sag * t * (1 - t), c: ['#ffd27a', '#ff9f7a', '#9fe8c9', '#ffd27a', '#f4a3b4'][i % 5] };
+  });
+const lightsD = lights(1600, 18, 46, 22);
+const lightsM = lights(900, 60, 38, 13);
+const ink = '#3a2618';
+const P = layouts.desktop.places;
+---
+<svg id="room" viewBox={layouts.desktop.viewBox} data-layout="desktop" data-layouts={JSON.stringify(layouts)}
+  preserveAspectRatio="xMidYMid meet" role="img" aria-label="A cozy room with a little console, a TV and a pile of tapes">
+  <defs>
+    <pattern id="wallpaper" width="48" height="48" patternUnits="userSpaceOnUse">
+      <rect width="48" height="48" fill="#efd9b7" />
+      <rect x="0" width="14" height="48" fill="#ead0aa" />
+      <circle cx="31" cy="12" r="2" fill="#e3c497" /><circle cx="31" cy="36" r="2" fill="#e3c497" />
+    </pattern>
+    <pattern id="planks" width="220" height="44" patternUnits="userSpaceOnUse">
+      <rect width="220" height="44" fill="#b98559" />
+      <rect y="42" width="220" height="2" fill="#9a6a45" />
+      <rect x="150" width="2" height="44" fill="#9a6a45" />
+      <path d="M10 14 Q 60 10 120 16 M40 30 Q 90 26 140 31 M160 20 Q 190 17 214 22" stroke="#a8754d" stroke-width="2" fill="none" />
+    </pattern>
+    <pattern id="cork" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="4" r="1.3" fill="#b5864f" /><circle cx="10" cy="9" r="1" fill="#dcb07a" /><circle cx="7" cy="12" r="0.8" fill="#a97a45" />
+    </pattern>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 3 H6 M3 0 V6" stroke="#cdb487" stroke-width="1" />
+    </pattern>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" />
+    </pattern>
+    <pattern id="static-noise" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#2a2a2a" />
+      {noise.map((n) => <rect x={n.x} y={n.y} width={n.w} height="1" fill={`rgb(${n.g},${n.g},${n.g})`} />)}
+    </pattern>
+    <linearGradient id="tape-sheen" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28" /><stop offset="0.5" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="tv-glow-grad" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#5fd3a8" stop-opacity="0.32" /><stop offset="1" stop-color="#5fd3a8" stop-opacity="0.04" />
+    </radialGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7b980" /><stop offset="0.55" stop-color="#f19173" /><stop offset="1" stop-color="#b9708c" />
+    </linearGradient>
+    <radialGradient id="warm-light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd08a" stop-opacity="0.38" /><stop offset="1" stop-color="#ffd08a" stop-opacity="0" />
+    </radialGradient>
+    <g id="window-art">
+      <rect x="-6" y="-6" width="272" height="232" rx="6" fill="#8a5a3b" stroke={ink} stroke-width="3" />
+      <rect x="8" y="8" width="244" height="204" fill="url(#sky)" />
+      <circle cx="170" cy="150" r="34" fill="#ffe2a6" opacity="0.9" />
+      <path d="M8 170 Q 70 130 130 160 T 252 150 V212 H8 Z" fill="#8f5a74" />
+      <path d="M8 190 Q 90 165 160 188 T 252 182 V212 H8 Z" fill="#6e4660" />
+      <path d="M130 8 V212 M8 110 H252" stroke="#8a5a3b" stroke-width="9" />
+      <rect x="-18" y="212" width="296" height="16" rx="4" fill="#9c6a45" stroke={ink} stroke-width="3" />
+      <path d="M-30 -14 H40 Q 30 100 46 214 H-30 Z" fill="#d98467" stroke={ink} stroke-width="2.5" />
+      <path d="M220 -14 H290 V214 H214 Q 230 100 220 -14 Z" fill="#d98467" stroke={ink} stroke-width="2.5" />
+      <path d="M0 0 Q 4 100 6 210 M20 0 Q 16 100 28 210 M246 0 Q 242 100 236 210 M266 0 Q 262 100 258 210" stroke="#c46f53" stroke-width="2" fill="none" />
+      <rect x="-36" y="-22" width="332" height="10" rx="5" fill="#5a4030" />
+    </g>
+    <g id="plant-art">
+      <path d="M40 60 Q 10 20 24 -10 Q 44 20 46 58 Z" fill="#6f9a5d" stroke={ink} stroke-width="2" />
+      <path d="M50 60 Q 70 10 96 0 Q 84 36 56 62 Z" fill="#7fae69" stroke={ink} stroke-width="2" />
+      <path d="M44 62 Q 30 30 0 26 Q 14 56 42 66 Z" fill="#5f8a4f" stroke={ink} stroke-width="2" />
+      <path d="M18 58 H82 L74 110 H26 Z" fill="#c9714f" stroke={ink} stroke-width="2.5" />
+      <rect x="14" y="54" width="72" height="12" rx="3" fill="#d9845f" stroke={ink} stroke-width="2.5" />
+    </g>
+    <g id="table-art">
+      <rect x="0" y="0" width="180" height="14" rx="4" fill="#9c6a45" stroke={ink} stroke-width="3" />
+      <path d="M18 14 L24 92 M162 14 L156 92" stroke="#7a4e2d" stroke-width="9" stroke-linecap="round" />
+      <path d="M22 56 H158" stroke="#7a4e2d" stroke-width="6" />
+    </g>
+  </defs>
+
+  <!-- background: desktop -->
+  <g class="bg" data-for="desktop">
+    <rect x="-1600" y="-1600" width="4800" height="2220" fill="url(#wallpaper)" />
+    <ellipse cx="1310" cy="200" rx="420" ry="320" fill="url(#warm-light)" />
+    <rect x="-1600" y="620" width="4800" height="900" fill="url(#planks)" />
+    <rect x="-1600" y="606" width="4800" height="18" fill="#8a5a3b" stroke={ink} stroke-width="2" />
+    <use href="#window-art" x="1180" y="84" />
+    <path d={`M0 18 Q 800 110 1600 18`} stroke="#5a4030" stroke-width="2" fill="none" />
+    {lightsD.map((l) => <g><circle cx={l.x} cy={l.y} r="11" fill={l.c} opacity="0.25" /><circle cx={l.x} cy={l.y} r="5" fill={l.c} stroke={ink} stroke-width="1.2" /></g>)}
+    <ellipse cx="840" cy="768" rx="720" ry="118" fill="#c96f53" />
+    <ellipse cx="840" cy="768" rx="690" ry="102" fill="#e3a46f" />
+    <ellipse cx="840" cy="768" rx="640" ry="84" fill="#d8875e" />
+    <ellipse cx="840" cy="768" rx="600" ry="70" fill="#e9b47e" />
+    <ellipse cx="840" cy="622" rx="190" ry="14" fill="#3a2618" opacity="0.18" />
+    <use href="#table-art" x="1120" y="548" />
+    <ellipse cx="1210" cy="642" rx="100" ry="10" fill="#3a2618" opacity="0.16" />
+    <use href="#plant-art" x="44" y="512" />
+  </g>
+
+  <!-- background: mobile -->
+  <g class="bg" data-for="mobile">
+    <rect x="-900" y="-1600" width="2700" height="2600" fill="url(#wallpaper)" />
+    <ellipse cx="690" cy="240" rx="320" ry="300" fill="url(#warm-light)" />
+    <rect x="-900" y="1000" width="2700" height="1000" fill="url(#planks)" />
+    <rect x="-900" y="986" width="2700" height="18" fill="#8a5a3b" stroke={ink} stroke-width="2" />
+    <use href="#window-art" transform="translate(560 250) scale(0.88)" />
+    <path d={`M0 60 Q 450 136 900 60`} stroke="#5a4030" stroke-width="2" fill="none" />
+    {lightsM.map((l) => <g><circle cx={l.x} cy={l.y} r="11" fill={l.c} opacity="0.25" /><circle cx={l.x} cy={l.y} r="5" fill={l.c} stroke={ink} stroke-width="1.2" /></g>)}
+    <ellipse cx="450" cy="1380" rx="440" ry="215" fill="#c96f53" />
+    <ellipse cx="450" cy="1380" rx="414" ry="196" fill="#e3a46f" />
+    <ellipse cx="450" cy="1380" rx="370" ry="168" fill="#d8875e" />
+    <ellipse cx="450" cy="1380" rx="340" ry="148" fill="#e9b47e" />
+    <ellipse cx="630" cy="1002" rx="190" ry="14" fill="#3a2618" opacity="0.18" />
+    <use href="#table-art" x="96" y="860" />
+    <ellipse cx="186" cy="1006" rx="100" ry="10" fill="#3a2618" opacity="0.16" />
+    <use href="#plant-art" transform="translate(790 900) scale(0.85)" />
+  </g>
+
+  <g id="camera">
+    <g data-place="board" transform={P.board}><Corkboard /></g>
+    <g data-place="tv" transform={P.tv}><Tv /></g>
+    <g data-place="radio" transform={P.radio}><Radio /></g>
+    <g data-place="lang" transform={P.lang}><LangSwitch /></g>
+
+    <path class="bmo-cable bg" data-for="desktop" d="M565 516 C 610 560, 600 640, 652 640 S 700 612, 712 600" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="mobile" d="M495 1042 C 540 1046, 520 1010, 502 994" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+
+    <g data-place="bmo" transform={P.bmo}><Bmo /></g>
+
+    <g id="tapes">
+      {tapes.map((t) => (
+        <g data-place={`tape:${t.id}`} transform={P[`tape:${t.id}` as keyof typeof P]}>
+          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} />
+        </g>
+      ))}
+    </g>
+  </g>
+
+</svg>
+<script is:inline>
+  (() => {
+    const svg = document.getElementById('room');
+    const layouts = JSON.parse(svg.dataset.layouts);
+    const mq = matchMedia('(max-aspect-ratio: 1/1)');
+    const apply = () => {
+      const key = mq.matches ? 'mobile' : 'desktop';
+      const l = layouts[key];
+      // Grow the base box to the screen's aspect so there is no letterbox:
+      // wider screens extend sideways, taller screens extend the wall and floor evenly.
+      const [, , w, h] = l.viewBox.split(' ').map(Number);
+      const a = innerWidth / innerHeight;
+      const vb = a > w / h ? [-(h * a - w) / 2, 0, h * a, h] : [0, -(w / a - h) / 2, w, w / a];
+      svg.setAttribute('viewBox', vb.map((n) => n.toFixed(1)).join(' '));
+      svg.dataset.layout = key;
+      for (const [id, t] of Object.entries(l.places)) {
+        const el = svg.querySelector(`[data-place="${CSS.escape(id)}"]`);
+        if (el) el.setAttribute('transform', t);
+      }
+      document.dispatchEvent(new CustomEvent('room:layout', { detail: key }));
+    };
+    apply();
+    mq.addEventListener('change', apply);
+    let raf = 0;
+    addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(apply); });
+  })();
+</script>

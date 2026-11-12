@@ -1,0 +1,58 @@
+---
+// Cork board, 360×250 local. Each pinned paper is a `.board-item[data-item]`.
+import { ui } from '../../i18n/ui';
+const ink = '#3a2618';
+const pin = (x: number, y: number, c: string) => ({ x, y, c });
+const pins = [pin(75, 30, '#e2574c'), pin(205, 30, '#3a86c8'), pin(210, 146, '#7fb069'), pin(316, 124, '#f2c14e')];
+---
+<g id="corkboard" role="button" tabindex="0" aria-label="About · Hakkımda">
+  <rect x="0" y="0" width="360" height="250" rx="8" fill="#7a4e2d" stroke={ink} stroke-width="3" />
+  <rect x="12" y="12" width="336" height="226" rx="3" fill="#c99a63" />
+  <rect x="12" y="12" width="336" height="226" rx="3" fill="url(#cork)" />
+
+  <g class="board-item" data-item="photo" transform="rotate(-5 76 86)">
+    <rect x="30" y="30" width="92" height="110" fill="#fbfaf5" stroke="#d9d2c0" stroke-width="1.5" />
+    <rect x="38" y="38" width="76" height="74" fill="#cfd8d3" />
+    <rect x="44" y="44" width="64" height="62" fill="none" stroke="#9aa8a1" stroke-width="2" stroke-dasharray="5 4" />
+    <path d="M76 66 q0 -8 7 -8 q7 0 7 7 q0 5 -7 8 v4" fill="none" stroke="#9aa8a1" stroke-width="3" stroke-linecap="round" transform="translate(-7 0)" />
+    <circle cx="76" cy="90" r="2" fill="#9aa8a1" />
+    <path d="M44 128 Q 70 124 104 128" stroke="#b9b2a2" stroke-width="2" fill="none" />
+  </g>
+
+  <g class="board-item" data-item="about" transform="rotate(2 205 70)">
+    <rect x="138" y="30" width="136" height="88" fill="#fbf3cf" stroke="#e1d6a8" stroke-width="1.5" />
+    <line x1="138" y1="52" x2="274" y2="52" stroke="#e2574c" stroke-width="1.5" />
+    <g stroke="#9fc1d9" stroke-width="1"><line x1="138" y1="68" x2="274" y2="68" /><line x1="138" y1="84" x2="274" y2="84" /><line x1="138" y1="100" x2="274" y2="100" /></g>
+    <text x="148" y="47" font-family="'Courier Prime', monospace" font-weight="700" font-size="13" fill="#3a2618">
+      <tspan class="l-tr">{ui.about.tr.toUpperCase()}</tspan><tspan class="l-en">{ui.about.en.toUpperCase()}</tspan>
+    </text>
+    <path d="M148 64 Q 190 61 240 64 M148 80 Q 200 77 258 80 M148 96 Q 180 94 214 96" stroke="#6b5a4a" stroke-width="2" fill="none" stroke-linecap="round" />
+  </g>
+
+  <g class="board-item" data-item="contact" transform="rotate(-3 210 182)">
+    <rect x="148" y="146" width="126" height="72" rx="2" fill="#d9eefc" stroke="#b5d3e8" stroke-width="1.5" />
+    <text x="158" y="166" font-family="'Courier Prime', monospace" font-weight="700" font-size="12" fill="#3a2618">
+      <tspan class="l-tr">{ui.contact.tr.toUpperCase()}</tspan><tspan class="l-en">{ui.contact.en.toUpperCase()}</tspan>
+    </text>
+    <g fill="#3a2618" font-family="'Courier Prime', monospace" font-size="11">
+      <text x="158" y="184">✉ ·······</text>
+      <text x="158" y="198">⌂ github</text>
+      <text x="158" y="212">in ······</text>
+    </g>
+  </g>
+
+  <g class="board-item" data-item="cv" transform="rotate(6 316 166)">
+    <path d="M284 122 H334 L350 138 V210 H284 Z" fill="#fffdf6" stroke="#d9d2c0" stroke-width="1.5" />
+    <path d="M334 122 V138 H350" fill="#ece5d3" stroke="#d9d2c0" stroke-width="1.5" />
+    <text x="317" y="164" font-family="'Press Start 2P', monospace" font-size="14" fill="#3a2618" text-anchor="middle">CV</text>
+    <path d="M294 178 H340 M294 188 H334 M294 198 H338" stroke="#b9b2a2" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  {pins.map((p) => (
+    <g>
+      <circle cx={p.x + 1.5} cy={p.y + 2} r="6" fill="#000" opacity="0.18" />
+      <circle cx={p.x} cy={p.y} r="6" fill={p.c} stroke={ink} stroke-width="1.5" />
+      <circle cx={p.x - 2} cy={p.y - 2} r="1.8" fill="#fff" opacity="0.7" />
+    </g>
+  ))}
+</g>

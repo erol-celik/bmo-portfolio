@@ -1,0 +1,66 @@
+---
+import { getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+const entry = await getEntry('profile', 'me');
+if (!entry) throw new Error('src/content/profile/profile.json must contain an entry with id "me"');
+const p = entry.data;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const cvTr = p.cv?.tr ? base + p.cv.tr : undefined;
+const cvEn = p.cv?.en ? base + p.cv.en : undefined;
+---
+<div id="board-view" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Cork board">
+  <div class="cork">
+    <button class="paper polaroid" data-board-item="photo" type="button">
+      <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={240} /> : <span class="polaroid-empty">?</span>}</span>
+      <span class="polaroid-cap">{p.name}</span>
+    </button>
+    <button class="paper index-card" data-board-item="about" type="button">
+      <strong><T v={ui.about} /></strong>
+      <span class="clamp"><T v={p.about} /></span>
+    </button>
+    <button class="paper biz-card" data-board-item="contact" type="button">
+      <strong><T v={ui.contact} /></strong>
+      <span>{p.contacts.email ? '✉ ' + p.contacts.email : '⌂ github'}</span>
+    </button>
+    <button class="paper cv-paper" data-board-item="cv" type="button"><strong>CV</strong></button>
+    <button id="board-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+  </div>
+</div>
+
+<div id="board-item-view" class="overlay" hidden role="dialog" aria-modal="true">
+  <div id="board-item-body" class="paper-big"></div>
+  <button id="board-item-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
+</div>
+
+<template data-board-content="photo">
+  <div class="polaroid big">
+    <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={480} /> : <span class="polaroid-empty">?</span>}</span>
+    <span class="polaroid-cap">{p.name}</span>
+  </div>
+</template>
+<template data-board-content="about">
+  <article class="index-card big"><h2><T v={ui.about} /></h2><p><T v={p.about} /></p></article>
+</template>
+<template data-board-content="contact">
+  <article class="biz-card big">
+    <h2>{p.name}</h2>
+    <ul>
+      {p.contacts.email && <li><a href={`mailto:${p.contacts.email}`}>✉ {p.contacts.email}</a></li>}
+      <li><a href={p.contacts.github} target="_blank" rel="noopener">⌂ {p.contacts.github.replace(/^https?:\/\//, '')}</a></li>
+      {p.contacts.linkedin && <li><a href={p.contacts.linkedin} target="_blank" rel="noopener">in {p.contacts.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>}
+    </ul>
+  </article>
+</template>
+<template data-board-content="cv">
+  <article class="cv-paper big">
+    <h2>CV</h2>
+    {cvTr || cvEn ? (
+      <p>
+        {cvTr && <a href={cvTr} download>↓ CV (Türkçe)</a>}
+        {cvEn && <a href={cvEn} download>↓ CV (English)</a>}
+      </p>
+    ) : <p class="soon"><T v={ui.cvSoon} /></p>}
+  </article>
+</template>

@@ -1,0 +1,18 @@
+:root {
+  --ink: #3a2618;
+  --ink-soft: #6b4f3a;
+  --paper: #fbf3dc;
+  --wall: #efd9b7;
+  --wood: #8a5a3b;
+  --floor: #b98559;
+  --phosphor: #9fe8c9;
+  --phosphor-dim: #5fae90;
+  --crt-bg: #16201f;
+  --holo: #7ff3ff;
+  --glow: #ffe2a6;
+  --focus: #f2c14e;
+  --bg-letterbox: linear-gradient(#e3c9a2 0 62%, #a8754d 62% 100%);
+  --font-crt: 'VT323', monospace;
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-type: 'Courier Prime', monospace;
+}

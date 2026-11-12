@@ -1,0 +1,62 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+const tapes = await getCollection('cassettes');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<div id="tv-view" class="overlay crt" hidden role="dialog" aria-modal="true" aria-labelledby="tv-heading">
+  <div class="crt-bezel">
+    <div class="crt-screen">
+      <div id="tv-body" class="crt-scroll" tabindex="0"></div>
+      <div class="crt-lines" aria-hidden="true"></div>
+      <div class="crt-static" aria-hidden="true"></div>
+    </div>
+    <div class="crt-panel">
+      <button id="tv-close" class="knob" type="button"><span aria-hidden="true">✕</span><span class="knob-label"><T v={ui.close} /></span></button>
+      <button id="tv-lang" class="knob" type="button" aria-label="Dil / Language"><span aria-hidden="true">◐</span><span class="knob-label"><span class="l-tr">EN</span><span class="l-en">TR</span></span></button>
+      <div class="crt-grille" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+
+{tapes.map((t) => {
+  const c = t.data;
+  return (
+    <template data-tv={t.id}>
+      <header class="tv-head">
+        <h2 id="tv-heading">{c.title}</h2>
+        {c.status === 'in-progress' && <p class="tag-rec">● <T v={ui.inProgress} /></p>}
+      </header>
+      {c.highlight && <p class="tv-highlight">★ <T v={c.highlight} /></p>}
+      <p class="tv-summary"><T v={c.summary} /></p>
+      {c.media?.playable && (
+        <div class="tv-playable" data-src={base + c.media.playable.src} data-desktop-only={String(c.media.playable.desktopOnly)}>
+          <p class="tv-play-note"><T v={ui.playOnDesktop} /></p>
+        </div>
+      )}
+      <div class="tv-desc">{c.description.tr.split('\n\n').map((p) => <p class="l-tr" lang="tr">{p}</p>)}{c.description.en.split('\n\n').map((p) => <p class="l-en" lang="en">{p}</p>)}</div>
+      <dl class="tv-meta">
+        <dt><T v={ui.role} /></dt><dd><T v={c.role} /></dd>
+        <dt>📅</dt><dd>{c.date.replace('/', ' – ')}</dd>
+        <dt><T v={ui.tech} /></dt><dd><ul class="tv-tech">{c.tech.map((x) => <li>{x}</li>)}</ul></dd>
+      </dl>
+      {c.media?.gallery && (
+        <div class="tv-gallery">
+          {c.media.gallery.map((g) => <Image src={g.image} alt={g.alt.en} data-alt-tr={g.alt.tr} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 480px" loading="lazy" />)}
+        </div>
+      )}
+      {c.media?.diagram && <Image class="tv-diagram" src={c.media.diagram.image} alt={c.media.diagram.alt.en} data-alt-tr={c.media.diagram.alt.tr} loading="lazy" />}
+      {c.media?.video && <video class="tv-video" src={c.media.video.src} controls preload="none" playsinline />}
+      {c.media?.learned && <section class="tv-learned"><h3><T v={ui.learned} /></h3><p><T v={c.media.learned} /></p></section>}
+      {c.links && (
+        <nav class="tv-links">
+          {c.links.github && <a href={c.links.github} target="_blank" rel="noopener">► <T v={ui.github} /></a>}
+          {c.links.demo && <a href={c.links.demo} target="_blank" rel="noopener">► <T v={ui.demo} /></a>}
+          {c.links.download && <a href={c.links.download} target="_blank" rel="noopener">► <T v={ui.download} /></a>}
+        </nav>
+      )}
+    </template>
+  );
+})}

@@ -1,11 +1,37 @@
 ---
+import '@fontsource/vt323';
+import '@fontsource/press-start-2p';
+import '@fontsource/courier-prime';
+import '@fontsource/courier-prime/700.css';
+import '../styles/room.css';
+import Room from '../components/scene/Room.astro';
+import T from '../components/T.astro';
+import { ui } from '../i18n/ui';
+import { LANG_KEY } from '../lib/i18n';
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Erol Çelik — a cozy, retro portfolio where every project is a tape." />
     <title>Erol Çelik · Portfolio</title>
+    <script is:inline define:vars={{ LANG_KEY }}>
+      // Mirrors pickLang() in src/lib/i18n.ts; runs before first paint so the right language shows immediately.
+      (() => {
+        let stored = null;
+        try { stored = localStorage.getItem(LANG_KEY); } catch {}
+        const lang = stored === 'tr' || stored === 'en' ? stored
+          : (navigator.languages?.[0] || navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+        document.documentElement.dataset.lang = lang;
+        document.documentElement.lang = lang;
+      })();
+    </script>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <Room />
+    </main>
+    <footer class="fan-note"><T v={ui.fanNote} /></footer>
+  </body>
 </html>

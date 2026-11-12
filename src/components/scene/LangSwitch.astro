@@ -1,0 +1,14 @@
+---
+// Wall switch plate, 104×56 local. The lever slides left (TR) / right (EN).
+const ink = '#3a2618';
+---
+<g id="lang-switch" role="button" tabindex="0" aria-label="Dil / Language">
+  <rect x="0" y="0" width="104" height="56" rx="10" fill="#f4e6c8" stroke={ink} stroke-width="3" />
+  <circle cx="10" cy="28" r="2.5" fill="#b9a27c" /><circle cx="94" cy="28" r="2.5" fill="#b9a27c" />
+  <rect x="22" y="16" width="60" height="24" rx="12" fill="#5a4030" />
+  <g id="lang-lever"><rect x="24" y="18" width="28" height="20" rx="10" fill="#e9c98f" stroke={ink} stroke-width="2" /></g>
+  <g font-family="'Press Start 2P', monospace" font-size="8" fill={ink} text-anchor="middle">
+    <text x="38" y="12" class="lang-label" data-lang-label="tr">TR</text>
+    <text x="68" y="12" class="lang-label" data-lang-label="en">EN</text>
+  </g>
+</g>
