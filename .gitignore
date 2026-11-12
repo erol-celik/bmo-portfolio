@@ -1,5 +1,26 @@
+# Bağımlılıklar (Node'un "venv"i) — package-lock.json commit edilir
 node_modules/
+
+# Build çıktıları
 dist/
 .astro/
+
+# Test çıktıları
 test-results/
 playwright-report/
+blob-report/
+coverage/
+
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
