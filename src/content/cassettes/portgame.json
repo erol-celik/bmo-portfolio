@@ -2,25 +2,55 @@
   "order": 1,
   "title": "PortGame",
   "summary": {
-    "tr": "Tarayıcıda oynanan, iş güvenliği kurallarıyla puanlanan bir liman ve konteyner sahası sürüş simülasyonu.",
-    "en": "A browser driving sim set in a container port, scored on safety rules as much as on speed."
+    "tr": "Konteyner terminalinde geçen, sürüşü hız ve iş güvenliği kurallarına göre puanlayan tarayıcı tabanlı bir simülasyon oyunu.",
+    "en": "A browser-based driving simulation set in a container terminal that scores each shift on speed and workplace safety."
   },
   "description": {
-    "tr": "Bir konteyner terminalinde araç kullanıyorsun: verilen konteyneri al, doğru bölgeye bırak ve vardiya süresi bitmeden işi tamamla. Oyun sadece hıza bakmıyor; hız sınırına uyup uymadığını ve işçilerin yanından geçerken korna çalıp çalmadığını da takip ediyor, her ihlal verimlilik puanından düşüyor.\n\nHer şeyi çerçeve ya da derleme adımı olmadan, düz HTML5 Canvas ve JavaScript ile yazdım: dünyayı çizen döngü, görev sistemi, güvenlik kuralları, mini harita, araç durumu paneli ve korna ile geri vites sesleri. Masaüstündeysen bu kaseti şu an bu TV'de oynayabilirsin.",
-    "en": "You drive a vehicle around a container terminal: pick up the assigned box, drop it in the right zone and finish before the shift clock runs out. The game does not only reward speed; it tracks whether you keep to the speed limit and sound the horn near workers, and every violation costs you efficiency points.\n\nI wrote it all in plain HTML5 Canvas and JavaScript, with no framework and no build step: the render loop, the task system, the safety rules, a mini-map, a vehicle status panel and horn and reverse-alarm sounds. On a desktop you can play this tape right here on the TV."
+    "tr": "PortGame'de oyuncu bir konteyner terminalinde araç kullanıyor. Her vardiya bir dizi görevle başlıyor: atanan konteyneri al, doğru bölgeye teslim et ve işi vardiya süresi dolmadan tamamla. Puanlama hızla güvenli sürüşü birlikte değerlendiriyor; oyun hız sınırına uyumu ve işçilerin yakınında korna kullanımını takip ediyor, her ihlal verimlilik puanını düşürüyor.\n\nOyunu düz HTML Canvas ve JavaScript ile geliştirdim. Kod tabanı çizim döngüsünü, görev sistemini, güvenlik kurallarını, mini haritayı, araç durum panelini ve korna ile geri vites uyarı seslerini kapsıyor. Masaüstü tarayıcıda bu kaset doğrudan TV üzerinde oynanabiliyor.",
+    "en": "PortGame puts the player behind the wheel in a container terminal. Each shift brings a series of tasks: collect the assigned container, deliver it to the correct zone and complete the work before the shift timer ends. Scoring combines speed with safe driving; the game tracks speed-limit compliance and horn use around workers, and each violation reduces the efficiency score.\n\nI built the game in plain HTML Canvas and JavaScript. The codebase covers the render loop, the task system, the safety rules, a mini-map, a vehicle status panel and audio cues for the horn and reverse alarm. On a desktop browser, this tape is playable directly on the TV."
   },
-  "tech": ["JavaScript", "HTML5 Canvas", "CSS"],
-  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "tech": [
+    "JavaScript",
+    "HTML5 Canvas",
+    "CSS"
+  ],
+  "role": {
+    "tr": "Tek başıma",
+    "en": "Solo"
+  },
   "date": "2026",
   "status": "done",
-  "links": { "github": "https://github.com/erol-celik/PortGame" },
+  "links": {
+    "github": "https://github.com/erol-celik/PortGame"
+  },
   "color": "#f2c14e",
   "media": {
-    "playable": { "src": "games/portgame/index.html", "desktopOnly": true },
+    "playable": {
+      "src": "games/portgame/index.html",
+      "desktopOnly": true
+    },
     "gallery": [
-      { "image": "../../assets/cassettes/portgame/driving.png", "alt": { "tr": "Konteyner sahası, gemi ve görev panelleri", "en": "The container yard, the ship and the task panels" } },
-      { "image": "../../assets/cassettes/portgame/yard.png", "alt": { "tr": "Vardiya başlangıcında liman", "en": "The port at the start of a shift" } },
-      { "image": "../../assets/cassettes/portgame/panels.png", "alt": { "tr": "Güvenlik kuralları ve araç durumu panelleri", "en": "Safety rules and vehicle status panels" } }
+      {
+        "image": "../../assets/cassettes/portgame/driving.png",
+        "alt": {
+          "tr": "Konteyner sahası, gemi ve görev panelleri",
+          "en": "The container yard, the ship and the task panels"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/portgame/yard.png",
+        "alt": {
+          "tr": "Vardiya başlangıcında liman",
+          "en": "The port at the start of a shift"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/portgame/panels.png",
+        "alt": {
+          "tr": "Güvenlik kuralları ve araç durumu panelleri",
+          "en": "Safety rules and vehicle status panels"
+        }
+      }
     ]
   }
 }

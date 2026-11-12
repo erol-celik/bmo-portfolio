@@ -2,17 +2,29 @@
   "order": 4,
   "title": "my_all-reader",
   "summary": {
-    "tr": "PDF'ten e-kitaba, Office belgelerine kadar her şeyi açan ve internet izni bile istemeyen çevrimdışı bir Android okuyucu.",
-    "en": "An offline Android reader that opens everything from PDFs to e-books and Office files, and does not even ask for internet access."
+    "tr": "PDF, e-kitap ve Office belgelerini tek uygulamada açan, tüm dosyaları cihazda tutan çevrimdışı bir Android okuyucu.",
+    "en": "An offline Android reader for PDFs, e-books and Office documents that keeps every file on the device."
   },
   "description": {
-    "tr": "Telefonumda farklı dosya türleri için ayrı ayrı uygulama tutmaktan sıkıldım, üstelik çoğu reklam ya da hesap istiyordu. my_all-reader tek uygulamada okuyor ve hiçbir şey göndermiyor: uygulamanın internet izni yok.\n\nİçeride iki motor var. Sayfa düzeni sabit dosyalar MuPDF ile sayfa sayfa çiziliyor; akan metinler ise HTML'e çevrilip WebView içinde gösteriliyor. Word, Excel ve PowerPoint dosyaları aslında sıkıştırılmış XML olduğu için onları kendim ayrıştırdım: dosyayı ZipInputStream ile açıp XmlPullParser ile okuyorum, ağır bir kütüphane eklemeden. Dosyalara erişim Android'in Storage Access Framework'ü üzerinden, yani yalnızca kullanıcının seçtiği dosyalara dokunuluyor. Arayüz Kotlin ve Jetpack Compose ile yazıldı, proje AGPL lisanslı.",
-    "en": "I got tired of keeping a separate app for each file type on my phone, and most of them wanted ads or an account. my_all-reader reads them all in one app and sends nothing anywhere: it has no internet permission at all.\n\nThere are two engines inside. Fixed-layout files are drawn page by page with MuPDF, while flowing text is converted to HTML and shown in a WebView. Word, Excel and PowerPoint files are really zipped XML, so I parse them myself, opening the file with ZipInputStream and reading it with XmlPullParser, without pulling in a heavy library. File access goes through Android's Storage Access Framework, so the app only touches files the user picks. The interface is Kotlin and Jetpack Compose, and the project is AGPL licensed."
+    "tr": "my_all-reader, PDF'leri, e-kitapları ve Office belgelerini tek bir Android uygulamasında topluyor. Gizlilik tasarımın parçası: uygulama tamamen çevrimdışı çalışıyor ve tüm dosyalar cihazda kalıyor.\n\nUygulamanın içinde iki görüntüleme motoru iş bölümü yapıyor. Sabit sayfa düzenli biçimler MuPDF ile sayfa sayfa çiziliyor; akışkan metinler HTML'e dönüştürülüp WebView içinde gösteriliyor. Word, Excel ve PowerPoint dosyaları sıkıştırılmış XML olduğu için ZipInputStream ve XmlPullParser ile hafif bir ayrıştırıcı yazdım; bu da uygulamayı küçük tutuyor. Dosya erişimi Android'in Storage Access Framework'ü üzerinden sağlanıyor ve uygulama yalnızca kullanıcının seçtiği dosyalara erişiyor. Arayüz Kotlin ve Jetpack Compose ile geliştirildi; proje AGPL lisansıyla yayımlanıyor.",
+    "en": "my_all-reader brings PDFs, e-books and Office documents together in one Android app. Privacy is part of the design: the app is fully offline and every file stays on the device.\n\nInside, two rendering engines share the work. Fixed-layout formats are rendered page by page with MuPDF, while reflowable text is converted to HTML and displayed in a WebView. Word, Excel and PowerPoint files are zipped XML, so I wrote a lightweight parser for them with ZipInputStream and XmlPullParser, which keeps the app small. File access goes through Android's Storage Access Framework, so the app reaches only the files the user selects. The interface is built with Kotlin and Jetpack Compose, and the project is released under the AGPL licence."
   },
-  "tech": ["Kotlin", "Jetpack Compose", "MuPDF", "WebView", "XmlPullParser", "Storage Access Framework"],
-  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "tech": [
+    "Kotlin",
+    "Jetpack Compose",
+    "MuPDF",
+    "WebView",
+    "XmlPullParser",
+    "Storage Access Framework"
+  ],
+  "role": {
+    "tr": "Tek başıma",
+    "en": "Solo"
+  },
   "date": "2026-10",
   "status": "done",
-  "links": { "github": "https://github.com/erol-celik/all-reader" },
+  "links": {
+    "github": "https://github.com/erol-celik/all-reader"
+  },
   "color": "#6a8caf"
 }

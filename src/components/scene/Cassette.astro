@@ -1,101 +1,42 @@
 ---
-// One compact cassette lying on the rug, centred on (0,0), about 120 wide. The face is seen from
-// above at an angle (squashed vertically) and the front edge shows its thickness, so the tape sits
-// in the room instead of facing the viewer like a sticker. Wrapped by a `[data-place]` group that
-// sets its position and tilt for the current layout.
+// One tape in the pile, seen from its spine: a clear plastic case lying flat with a coloured
+// J-card whose cream strip carries the title. Centred on (0,0), SPINE_W × SPINE_H (200 × 28) plus a
+// thin sliver of the case top. Wrapped by a `[data-place]` group that sets position and tilt.
 interface Props { slug: string; title: string; color: string; inProgress: boolean }
 const { slug, title, color, inProgress } = Astro.props;
 
 const hex = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
 const mix = (a: string, b: string, t: number) =>
   '#' + hex(a).map((v, i) => Math.round(v + (hex(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
-const light = mix(color, '#fff6e6', 0.38);
-const base = mix(color, '#efe4d0', 0.12);
-const shade = mix(color, '#2a1d15', 0.22);
-const edge = mix(color, '#2a1d15', 0.42);
-const line = mix(color, '#1c130d', 0.55);
-const long = title.length > 13;
-const g = `tape-${slug}`;
-const SQ = 0.78; // foreshortening of the face
-const FRONT = 38 * SQ; // y of the face's front edge after the squash
+const dark = mix(color, '#1c130d', 0.45);
+const long = title.length > 15;
 ---
 <g class="cassette" data-slug={slug} role="button" tabindex="0" aria-label={title}>
-  <defs>
-    <linearGradient id={`${g}-shell`} x1="0" y1="0" x2="0.25" y2="1">
-      <stop offset="0" stop-color={light} /><stop offset="0.45" stop-color={base} /><stop offset="1" stop-color={shade} />
-    </linearGradient>
-    <linearGradient id={`${g}-edge`} x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color={shade} /><stop offset="1" stop-color={edge} />
-    </linearGradient>
-  </defs>
+  <!-- top of the case, mostly hidden under the tape above -->
+  <path d="M-97 -14 L-94 -18 H98 L100 -14 Z" fill="#efece6" stroke="#3b2c22" stroke-opacity="0.5" stroke-width="1" />
 
-  <!-- soft contact shadow on the rug -->
-  <ellipse cx="4" cy={FRONT - 6} rx="74" ry="30" fill="url(#soft-shadow)" />
-
-  <!-- front edge: the tape's thickness, with the head openings -->
-  <path d={`M-60 ${FRONT - 5} V${FRONT + 5} Q -60 ${FRONT + 10} -55 ${FRONT + 10} H55 Q 60 ${FRONT + 10} 60 ${FRONT + 5} V${FRONT - 5} Z`}
-    fill={`url(#${g}-edge)`} stroke={line} stroke-width="1" />
-  <g fill="#1f1814" opacity="0.85">
-    <rect x="-34" y={FRONT + 1.5} width="9" height="5" rx="1" />
-    <rect x="-13" y={FRONT + 1.5} width="7" height="5" rx="1" />
-    <rect x="6" y={FRONT + 1.5} width="7" height="5" rx="1" />
-    <rect x="25" y={FRONT + 1.5} width="9" height="5" rx="1" />
+  <!-- case body -->
+  <rect x="-100" y="-14" width="200" height="28" rx="3" fill="#e4e0d8" stroke="#3b2c22" stroke-opacity="0.75" stroke-width="1.2" />
+  <!-- the cassette inside, seen through the clear ends -->
+  <rect x="-97" y="-10" width="11" height="20" rx="1.5" fill="#7d776e" />
+  <rect x="86" y="-10" width="11" height="20" rx="1.5" fill="#7d776e" />
+  <!-- J-card spine -->
+  <rect x="-85" y="-12" width="170" height="24" fill={color} />
+  <rect x="-70" y="-9" width="140" height="18" rx="1.5" fill="#fbf6ea" />
+  <text x="0" y="5" font-family="Courier Prime, monospace" font-weight="700" font-size="14" fill="#231a14" text-anchor="middle"
+    textLength={long ? 132 : undefined} lengthAdjust={long ? 'spacingAndGlyphs' : undefined}>{title}</text>
+  <g stroke={dark} stroke-width="1.4" stroke-linecap="round">
+    <path d="M-80 -6 V6 M-76 -6 V6" />
+    <path d="M76 -6 V6 M80 -6 V6" />
   </g>
+  <!-- light from above: glossy top edge, darker underside -->
+  <rect x="-100" y="-14" width="200" height="28" rx="3" fill="url(#spine-shade)" />
+  <path d="M-97 -12.5 H97" stroke="#fff" stroke-opacity="0.7" stroke-width="1.2" stroke-linecap="round" />
 
-  <g transform={`scale(1 ${SQ})`}>
-    <!-- plastic face -->
-    <rect x="-60" y="-38" width="120" height="76" rx="6" fill={`url(#${g}-shell)`} stroke={line} stroke-width="1.2" />
-    <path d="M-54 -36.5 H54" stroke="#fff" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
-    <path d="M-58.5 -32 V30" stroke="#fff" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round" />
-
-    <!-- paper label -->
-    <rect x="-50" y="-31" width="102" height="45" rx="2" fill="#2a1d15" opacity="0.12" />
-    <rect x="-51" y="-32" width="102" height="45" rx="2" fill="#f4ecd9" />
-    <rect x="-51" y="-32" width="102" height="9" rx="2" fill={color} />
-    <rect x="-51" y="-26" width="102" height="3" fill={color} />
-    <path d="M-46 -4.5 H46" stroke="#b9ab90" stroke-width="0.7" />
-    <text x="0" y="-8.5" font-family="Caveat, cursive" font-weight="700" font-size="16" fill="#2f2722" text-anchor="middle"
-      textLength={long ? 92 : undefined} lengthAdjust={long ? 'spacingAndGlyphs' : undefined}>{title}</text>
-    <text x="-46" y="-25.5" font-family="Courier Prime, monospace" font-weight="700" font-size="6.5" fill="#fff" opacity="0.9">A</text>
-    <text x="46" y="-25.5" font-family="Courier Prime, monospace" font-weight="700" font-size="6.5" fill="#fff" opacity="0.9" text-anchor="end">C60</text>
-
-    <!-- smoked window with the two reels -->
-    <rect x="-30" y="-1" width="60" height="16" rx="3" fill="#2b2420" />
-    <circle cx="-16" cy="7" r="7.6" fill="#5a3826" />
-    <circle cx="16" cy="7" r="5.2" fill="#5a3826" />
-    <circle cx="-16" cy="7" r="7.6" fill="none" stroke="#7b5236" stroke-width="0.8" />
-    <g fill="#f2ead8">
-      <circle cx="-16" cy="7" r="3.4" /><circle cx="16" cy="7" r="3.4" />
+  {inProgress && (
+    <g class="rec-sticker" transform="rotate(10 92 -12)">
+      <circle cx="92" cy="-12" r="8.5" fill="#d9574c" stroke="#7a2a22" stroke-width="1" />
+      <text x="92" y="-9.3" font-family="VT323, monospace" font-size="8" fill="#fff" text-anchor="middle">REC</text>
     </g>
-    <g fill="#2b2420">
-      <circle cx="-16" cy="7" r="1.4" /><circle cx="16" cy="7" r="1.4" />
-      {[0, 60, 120, 180, 240, 300].map((a) => <rect x="-0.6" y="-3.6" width="1.2" height="1.6" transform={`translate(-16 7) rotate(${a})`} />)}
-      {[0, 60, 120, 180, 240, 300].map((a) => <rect x="-0.6" y="-3.6" width="1.2" height="1.6" transform={`translate(16 7) rotate(${a})`} />)}
-    </g>
-    <path d="M-28 1 L-14 1 L-24 14 L-29 14 Z" fill="#fff" opacity="0.12" />
-    <rect x="-30" y="-1" width="60" height="16" rx="3" fill="none" stroke="#000" stroke-opacity="0.35" stroke-width="0.8" />
-
-    <!-- raised trapezoid along the front, with its guide holes -->
-    <path d="M-40 38 L-33 22 H33 L40 38 Z" fill={shade} stroke={line} stroke-width="0.8" />
-    <path d="M-32.5 23 H32.5" stroke="#fff" stroke-opacity="0.3" stroke-width="1" />
-    <g fill="#1f1814">
-      <circle cx="-22" cy="30" r="2.3" /><circle cx="22" cy="30" r="2.3" />
-      <rect x="-4" y="27" width="8" height="6" rx="1" />
-    </g>
-
-    <!-- screws -->
-    {[[-54.5, -32.5], [54.5, -32.5], [-54.5, 32.5], [54.5, 32.5], [0, 18.5]].map(([x, y]) => (
-      <g>
-        <circle cx={x} cy={y} r="2.2" fill="#d8d2c4" stroke={line} stroke-width="0.6" />
-        <path d={`M${x - 1.3} ${y} H${x + 1.3} M${x} ${y - 1.3} V${y + 1.3}`} stroke="#6d665a" stroke-width="0.6" />
-      </g>
-    ))}
-
-    {inProgress && (
-      <g class="rec-sticker" transform="rotate(8 44 -30)">
-        <circle cx="44" cy="-30" r="9" fill="#d9574c" stroke="#7a2a22" stroke-width="1" />
-        <text x="44" y="-27" font-family="VT323, monospace" font-size="8" fill="#fff" text-anchor="middle">REC</text>
-      </g>
-    )}
-  </g>
+  )}
 </g>

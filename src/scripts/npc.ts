@@ -1,24 +1,14 @@
 import { set, timeline, to } from './anim';
 import type { SceneState } from '../lib/scene-state';
 
-export type Mood = 'idle' | 'happy' | 'bored' | 'surprised' | 'sad';
+export type Mood = 'idle' | 'happy' | 'bored' | 'surprised';
 export type LookTarget = 'cassettes' | 'board' | 'tv' | 'viewer';
 
 const BORED_AFTER_MS = 20_000;
-/** Pointer this far (px) from the pile of tapes makes the console sad; back within NEAR cheers it up. */
-const FAR_PX = 260;
-const NEAR_PX = 160;
 /** How far the pupils may travel inside the screen, in the console's local units. */
 const EYE_X = 6;
 const EYE_Y = 4.5;
 const DANCE_ORIGIN = '70 205';
-
-/** Distance from (x, y) to a rectangle (0 inside it). */
-export function distToRect(x: number, y: number, r: { left: number; top: number; right: number; bottom: number }): number {
-  const dx = Math.max(r.left - x, 0, x - r.right);
-  const dy = Math.max(r.top - y, 0, y - r.bottom);
-  return Math.hypot(dx, dy);
-}
 
 /** Pupil offset for a pointer at (dx, dy) px from the eyes: follows the direction, eases off with distance. */
 export function eyeOffset(dx: number, dy: number): [number, number] {
@@ -41,7 +31,6 @@ export function createNpc(root: SVGElement) {
   let glanceTimer = 0;
   let running = false;
   let music = false;
-  let far = false;
   let following = true;
   let frame = 0;
   let pointer: { x: number; y: number } | null = null;
@@ -59,7 +48,7 @@ export function createNpc(root: SVGElement) {
   }
 
   /** The mood the console settles into when nothing is happening. */
-  const restingMood = (): Mood => (music ? 'happy' : far ? 'sad' : 'idle');
+  const restingMood = (): Mood => (music ? 'happy' : 'idle');
 
   function lookAt(target: LookTarget) {
     if (!eyes) return;
@@ -76,7 +65,7 @@ export function createNpc(root: SVGElement) {
     to(eyes, { x, y, duration: 0.2, ease: 'power2.out', overwrite: true });
   }
 
-  /** Eyes follow the pointer anywhere on the page; mood follows its distance from the tapes. */
+  /** Eyes follow the pointer anywhere on the page. */
   function track() {
     frame = 0;
     if (!pointer || !eyes) return;
@@ -88,20 +77,6 @@ export function createNpc(root: SVGElement) {
         to(eyes, { x, y, duration: 0.25, ease: 'power2.out', overwrite: true });
       }
     }
-    if (s !== 'idle') return;
-    const tapes = [...document.querySelectorAll<SVGGElement>('[data-place^="tape:"]')].map((t) => t.getBoundingClientRect()).filter((r) => r.width > 0);
-    if (!tapes.length) return;
-    const box = {
-      left: Math.min(...tapes.map((r) => r.left)),
-      top: Math.min(...tapes.map((r) => r.top)),
-      right: Math.max(...tapes.map((r) => r.right)),
-      bottom: Math.max(...tapes.map((r) => r.bottom)),
-    };
-    const d = distToRect(pointer.x, pointer.y, box);
-    const wasFar = far;
-    if (d > FAR_PX) far = true;
-    else if (d < NEAR_PX) far = false;
-    if (far !== wasFar && (mood === 'idle' || mood === 'sad' || mood === 'bored')) setMood(restingMood());
   }
 
   function onPointer(e: PointerEvent) {

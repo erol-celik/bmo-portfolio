@@ -2,15 +2,26 @@
   "order": 5,
   "title": "uab-chatbot",
   "summary": {
-    "tr": "Ulaştırma mevzuatı hakkındaki soruları yalnızca kaynak belgelere dayanarak yanıtlayan, tamamen yerel çalışan bir RAG asistanı.",
-    "en": "A fully local RAG assistant that answers questions about transport legislation using nothing but the source documents."
+    "tr": "Ulaştırma mevzuatıyla ilgili soruları kaynak belgelere dayanarak yanıtlayan, tamamen yerel çalışan bir RAG asistanı.",
+    "en": "A fully local RAG assistant that answers questions on transport legislation from the source documents."
   },
   "description": {
-    "tr": "Stajım sırasında Ulaştırma Bakanlığı mevzuatı için bir hukuk asistanı geliştirdim. Kanun ve yönetmelik PDF'lerini madde sınırlarına göre parçalara ayırıp bir Chroma vektör veritabanına koyuyorum; soru gelince ilgili maddeler bulunuyor ve model yalnızca onlara dayanarak cevap veriyor. Bütün modeller Ollama ile yerelde çalışıyor, hiçbir veri dışarıdaki bir API'ye gitmiyor.\n\nAsıl emeği güvenilirlik tarafına verdim: bağlam dışına çıkmayan bir sistem istemi, istem enjeksiyonu ve istem sızdırmaya karşı çıktı denetimi, Türkçe karakterleri düşmüş soruları düzelten bir normalleştirme adımı, kısa takip sorularını önceki konuya bağlama ve aramayı iyileştiren sorgu yeniden yazımı. Asistan bir komut satırı, FastAPI ile bir web API'si ve herhangi bir sayfaya gömülebilen tek dosyalık bir sohbet bileşeni olarak çalışıyor; Docker ile paketlendi. Kod gizli bir depoda duruyor.",
-    "en": "During my internship I built a legal assistant for the Turkish Ministry of Transport's legislation. I split the law and regulation PDFs along article boundaries and store them in a Chroma vector database; when a question comes in, the relevant articles are retrieved and the model answers from those alone. Every model runs locally through Ollama, and no data is sent to an outside API.\n\nMost of the work went into making it trustworthy: a system prompt that stays inside the context, output checks against prompt injection and prompt leaking, a normalisation step that repairs questions typed without Turkish characters, linking short follow-up questions to the previous topic, and query rewriting for better retrieval. It runs as a command-line chat, a FastAPI web API and a single-file chat widget that can be embedded in any page, all packaged with Docker. The code lives in a private repository."
+    "tr": "Stajım sırasında Ulaştırma Bakanlığı mevzuatı için bir hukuk asistanı geliştirdim. Kanun ve yönetmelikler madde sınırlarına göre bölünüp bir Chroma vektör veritabanında indeksleniyor; her soruda ilgili maddeler getiriliyor ve model cevabını bu maddelere dayandırıyor. Tüm modeller Ollama ile yerelde çalışıyor, böylece veriler kurum içinde kalıyor.\n\nEmeğin büyük kısmı güvenilirliğe gitti: cevapları getirilen bağlamın içinde tutan bir sistem istemi, istem enjeksiyonu ve istem sızdırmaya karşı çıktı denetimleri, Türkçe karakterler yerine Latin harfleriyle yazılmış soruları düzelten bir normalleştirme adımı, kısa takip sorularını mevcut konuya bağlayan bir yapı ve aramayı iyileştiren sorgu yeniden yazımı. Asistan komut satırı sohbeti, FastAPI web API'si ve sayfalara gömülebilen tek dosyalık bir sohbet bileşeni olarak kullanılabiliyor; hepsi Docker ile paketlendi. Kaynak kod gizli bir depoda tutuluyor.",
+    "en": "During my internship I developed a legal assistant for the Turkish Ministry of Transport's legislation. Laws and regulations are split along article boundaries and indexed in a Chroma vector database; for each question, the relevant articles are retrieved and the model grounds its answer in them. All models run locally through Ollama, so every query stays on local infrastructure.\n\nMost of the effort went into reliability: a system prompt that keeps answers within the retrieved context, output checks against prompt injection and prompt leaking, a normalisation step for questions typed with plain Latin letters in place of Turkish characters, follow-up handling that links short questions to the current topic, and query rewriting for better retrieval. The assistant is available as a command-line chat, a FastAPI web API and an embeddable single-file chat widget, all packaged with Docker. The source code is kept in a private repository."
   },
-  "tech": ["Python", "LangChain", "Ollama", "Chroma", "FastAPI", "JavaScript", "Docker"],
-  "role": { "tr": "Staj projesi, tek başıma", "en": "Internship project, solo" },
+  "tech": [
+    "Python",
+    "LangChain",
+    "Ollama",
+    "Chroma",
+    "FastAPI",
+    "JavaScript",
+    "Docker"
+  ],
+  "role": {
+    "tr": "Staj projesi, tek başıma",
+    "en": "Internship project, solo"
+  },
   "date": "2026",
   "status": "done",
   "color": "#8e7cc3"

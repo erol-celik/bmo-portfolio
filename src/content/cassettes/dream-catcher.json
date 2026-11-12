@@ -2,17 +2,34 @@
   "order": 9,
   "title": "dream-catcher",
   "summary": {
-    "tr": "Karmaşık menüler yerine zamanlanmış bildirimlere dayanan, uyku ve rüya alışkanlığı kazandırmaya odaklı bir mobil uygulama.",
-    "en": "A sleep and dream tracking app that leans on timed notifications instead of complex menus to make the habit stick."
+    "tr": "Doğru zamanda gelen bildirimler ve hızlı kayıtlarla uyku ve rüya günlüğü tutmayı alışkanlığa dönüştüren bir Android uygulaması.",
+    "en": "A sleep and dream journal for Android that builds the habit through well-timed notifications and quick entries."
   },
   "description": {
-    "tr": "Rüyaları unutmadan yazmak için en iyi an uyandıktan hemen sonra, ama o anda kimse uzun bir form doldurmak istemiyor. dream-catcher bu yüzden sürtünmesiz olmaya çalışıyor: doğru zamanda gelen bir bildirim, birkaç dokunuşla kaydedilen bir rüya ve uyku düzenini gösteren sade ekranlar.\n\nÖn yüzü React ve Vite ile yazıp Capacitor ile Android uygulamasına çevirdim; yerel bildirimler cihazda zamanlanıyor ve kayıtlar Dexie ile cihazda saklanıyor, böylece uygulama bağlantı olmadan da çalışıyor. Arka uç Spring Boot ile yazıldı: kimlik doğrulama Spring Security ve JWT ile, veriler MySQL'de, şema değişiklikleri Flyway ile yönetiliyor ve entegrasyon testleri Testcontainers ile gerçek bir veritabanına karşı çalışıyor.",
-    "en": "The best moment to write a dream down is right after waking up, but nobody wants to fill in a long form at that moment. So dream-catcher tries to stay frictionless: a notification that arrives at the right time, a dream saved in a few taps, and plain screens that show your sleep pattern.\n\nI wrote the front end in React with Vite and turned it into an Android app with Capacitor; local notifications are scheduled on the device and entries are stored on the device with Dexie, so the app keeps working offline. The back end is Spring Boot, with Spring Security and JWT for authentication, data in MySQL, schema changes managed by Flyway, and integration tests that run against a real database through Testcontainers."
+    "tr": "Bir rüyayı kaydetmenin en iyi zamanı uyanır uyanmaz geçen dakikalar; o anda hızlı ve sade bir akış her şeyden önemli. dream-catcher bu an etrafında tasarlandı: bildirim doğru zamanda geliyor, rüya birkaç dokunuşla kaydediliyor ve sade ekranlar uyku düzenini özetliyor.\n\nÖn yüzü React ve Vite ile geliştirip Capacitor ile Android uygulamasına dönüştürdüm. Yerel bildirimler cihazda zamanlanıyor, kayıtlar Dexie ile cihazda saklanıyor; böylece uygulama tamamen çevrimdışı çalışabiliyor. Arka uç Spring Boot üzerinde; kimlik doğrulama Spring Security ve JWT ile, veri saklama MySQL ile sağlanıyor. Şema geçişleri Flyway ile yönetiliyor, entegrasyon testleri ise Testcontainers ile gerçek bir veritabanına karşı çalışıyor.",
+    "en": "The best time to record a dream is right after waking up, when a quick and simple flow matters most. dream-catcher is designed around that moment: a notification arrives at the right time, a dream is saved in a few taps, and clean screens summarise the user's sleep pattern.\n\nI built the front end with React and Vite and packaged it as an Android app with Capacitor. Local notifications are scheduled on the device and entries are stored locally with Dexie, so the app works fully offline. The back end runs on Spring Boot, with Spring Security and JWT for authentication and MySQL for storage. Flyway manages schema migrations, and integration tests run against a real database through Testcontainers."
   },
-  "tech": ["React", "Vite", "Capacitor", "Dexie", "Java", "Spring Boot", "Spring Security", "JWT", "MySQL", "Flyway", "Testcontainers"],
-  "role": { "tr": "Tek başıma", "en": "Solo" },
+  "tech": [
+    "React",
+    "Vite",
+    "Capacitor",
+    "Dexie",
+    "Java",
+    "Spring Boot",
+    "Spring Security",
+    "JWT",
+    "MySQL",
+    "Flyway",
+    "Testcontainers"
+  ],
+  "role": {
+    "tr": "Tek başıma",
+    "en": "Solo"
+  },
   "date": "2026-03",
   "status": "done",
-  "links": { "github": "https://github.com/erol-celik/dream-catcher" },
+  "links": {
+    "github": "https://github.com/erol-celik/dream-catcher"
+  },
   "color": "#3d5a80"
 }

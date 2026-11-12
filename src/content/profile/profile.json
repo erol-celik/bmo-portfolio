@@ -1,13 +1,13 @@
 [
-  {
-    "id": "me",
-    "name": "Erol Çelik",
-    "about": {
-      "tr": "Dokuz Eylül Üniversitesi'nde bilgisayar mühendisliği okuyorum. İnsanların gerçekten kullandığı, sağlam çalışan yazılımlar yapmayı seviyorum: internet olmadan çalışan Android uygulamaları, Spring Boot arka uçları, Rust ile masaüstü araçları, bilgisayarlı görü ve tamamen yerelde çalışan dil modeli asistanları. Şu sıralar bitirme tezimde gemilerin karbon salımını yalnızca açık veriyle tahmin etmeye çalışıyorum. Bu odadaki her kaset kendi yaptığım bir proje; birini seçip TV'de izleyebilirsin.",
-      "en": "I study computer engineering at Dokuz Eylül University. I like building software that people actually use and that holds up: Android apps that work offline, Spring Boot back ends, desktop tools in Rust, computer vision, and language-model assistants that run entirely on local hardware. Right now my graduation thesis is about estimating ships' carbon emissions from open data alone. Every tape in this room is a project I built; pick one and watch it on the TV."
-    },
-    "contacts": {
-      "github": "https://github.com/erol-celik"
-    }
+ {
+  "id": "me",
+  "name": "Erol Çelik",
+  "about": {
+   "tr": "Dokuz Eylül Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim. Güvenilir ve pratik yazılımlar geliştirmeye odaklanıyorum: çevrimdışı öncelikli Android uygulamaları, Spring Boot arka uçları, Rust ile masaüstü araçları, bilgisayarlı görü sistemleri ve tamamen yerel donanımda çalışan dil modeli asistanları. Bitirme tezimde gemilerin karbon salımını açık verilerle tahmin etmeye çalışıyorum. Bu odadaki her kaset geliştirdiğim bir proje; birini seçip TV'de izleyebilirsin.",
+   "en": "I am a computer engineering student at Dokuz Eylül University. I focus on building reliable, practical software: offline-first Android apps, Spring Boot back ends, desktop tools in Rust, computer vision systems and language-model assistants that run entirely on local hardware. My graduation thesis focuses on estimating ships' carbon emissions from open data. Each tape in this room is a project I built; choose one to watch it on the TV."
+  },
+  "contacts": {
+   "github": "https://github.com/erol-celik"
   }
+ }
 ]
