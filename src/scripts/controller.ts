@@ -53,6 +53,7 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
   let state: SceneState = { mode: 'intro' };
   /** Back was pressed while an animation owned the scene; honour it once it settles. */
   let pendingClose = false;
+  let backPending = false; // close() already called history.back(); wait for its popstate
   const root = document.documentElement;
   const publish = () => {
     root.dataset.scene = state.mode;
@@ -119,11 +120,16 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
   /** User asked to step back (✕, Esc, tapping outside). */
   function close() {
     if (isBusy(state) || state.mode === 'idle') return;
-    if (isOurs(history.state)) history.back(); // popstate performs the close
+    if (backPending) return; // a history.back() is already on its way
+    if (isOurs(history.state)) {
+      backPending = true;
+      history.back(); // popstate performs the close
+    }
     else dispatch({ type: 'close' });
   }
 
   addEventListener('popstate', () => {
+    backPending = false;
     if (isBusy(state)) pendingClose = state.mode !== 'intro';
     else if (state.mode !== 'idle') dispatch({ type: 'close' });
   });

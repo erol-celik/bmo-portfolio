@@ -56,6 +56,9 @@ export function createGsapAnimator(npc: Npc): Animator {
   const tvStatic = q('#tv-static');
   let blink: gsap.core.Tween | null = null;
   let boardOpen = false;
+  // A later call to preview()/zoomBoard() supersedes an earlier one still awaiting its tween.
+  let holoGen = 0;
+  let boardGen = 0;
 
   // Take ownership of every pose transform (replaces the SVG attributes).
   set(legL, { rotation: SIT_LEG, svgOrigin: HIP_L });
@@ -169,13 +172,17 @@ export function createGsapAnimator(npc: Npc): Animator {
 
     async preview(slug) {
       const holo = el.hologram();
+      const gen = ++holoGen;
+      gsap.killTweensOf(holo);
       if (!slug) {
         if (el.holoBackdrop().hidden) return;
         await new Promise<void>((r) => to(holo, { scale: 0.3, opacity: 0, duration: 0.13, ease: 'power2.in', onComplete: r }));
+        if (gen !== holoGen) return;
         setHologram(null);
         set(holo, { scale: 1, opacity: 1 });
         return;
       }
+      set(holo, { scale: 1, opacity: 1 });
       const wasOpen = !el.holoBackdrop().hidden;
       setHologram(slug);
       npc.lookAt('cassettes');
@@ -265,18 +272,28 @@ export function createGsapAnimator(npc: Npc): Animator {
     async zoomBoard(on, item?: BoardItem) {
       const board = el.boardView();
       const itemView = el.boardItemView();
+      const gen = ++boardGen;
       if (!on) {
+        gsap.killTweensOf(room); // stop a zoom-in that is still running
         await new Promise<void>((r) => to([board, itemView], { opacity: 0, duration: 0.16, onComplete: r }));
         setBoardItem(null);
         setBoard(false);
         set([board, itemView], { opacity: 1 });
+        if (gen !== boardGen) return;
         boardOpen = false;
         await new Promise<void>((r) => cameraHome(0.34).eventCallback('onComplete', r));
         return;
       }
-      if (!boardOpen) {
+      if (boardOpen) {
+        // Reopened while a close was fading out: take the papers back to full opacity.
+        gsap.killTweensOf([board, itemView]);
+        set([board, itemView], { opacity: 1 });
+        setBoard(true);
+      } else {
+        gsap.killTweensOf(room); // a camera-home from an earlier close
         boardOpen = true;
         await new Promise<void>((r) => cameraTo(q('#corkboard'), 0.85, 0.38).eventCallback('onComplete', r));
+        if (gen !== boardGen) return;
         setBoard(true);
         await new Promise<void>((r) => fromTo(board, { opacity: 0 }, { opacity: 1, duration: 0.18, onComplete: r }));
       }

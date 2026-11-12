@@ -70,3 +70,10 @@ describe('cassette content rules', () => {
     }
   });
 });
+
+describe('profile', () => {
+  it('ships no draft or placeholder text', () => {
+    const raw = readFileSync(join(process.cwd(), 'src/content/profile/profile.json'), 'utf8');
+    expect(raw).not.toMatch(/taslak|draft|todo|lorem|placeholder/i);
+  });
+});
