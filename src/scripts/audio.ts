@@ -55,6 +55,7 @@ export function setupRadio() {
 
   sound.onChange((on) => {
     radio.dataset.on = String(on);
+    document.dispatchEvent(new CustomEvent('music', { detail: on }));
     // Embedded games follow the radio (Task 8).
     for (const frame of document.querySelectorAll<HTMLIFrameElement>('iframe[data-follows-radio]')) {
       frame.contentWindow?.postMessage({ type: 'portfolio:sound', on }, location.origin);

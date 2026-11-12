@@ -35,7 +35,6 @@ const ink = '#5b412e';
   <g id="tv-screen-wrap">
     <rect id="tv-screen" x="42" y="28" width="170" height="158" rx="20" fill="#1f2b2b" />
     <rect id="tv-glow" x="42" y="28" width="170" height="158" rx="20" fill="url(#tv-glow-grad)" />
-    <rect x="42" y="28" width="170" height="158" rx="20" fill="url(#scanlines)" opacity="0.35" />
     <g id="tv-static" opacity="0">
       <rect x="42" y="28" width="170" height="158" rx="20" fill="url(#static-noise)" />
     </g>
@@ -45,6 +44,18 @@ const ink = '#5b412e';
       <text id="tv-title" x="127" y="112" font-size="22" opacity="0"></text>
     </g>
     <path d="M56 40 Q 58 34 70 34 H112" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.12" fill="none" />
+  </g>
+
+  <!-- the console's cable plugs into a jack on the cabinet side -->
+  <g class="bg" data-for="desktop">
+    <rect x="15" y="139" width="6" height="22" rx="2" fill="#c9b37e" stroke="#5b412e" stroke-width="2" />
+    <rect x="6" y="144" width="14" height="12" rx="2.5" fill="#3a3a3a" stroke="#1f1f1f" stroke-width="1.5" />
+    <path d="M9 147 H17" stroke="#777" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+  <g class="bg" data-for="mobile">
+    <rect x="279" y="139" width="6" height="22" rx="2" fill="#c9b37e" stroke="#5b412e" stroke-width="2" />
+    <rect x="280" y="144" width="14" height="12" rx="2.5" fill="#3a3a3a" stroke="#1f1f1f" stroke-width="1.5" />
+    <path d="M283 147 H291" stroke="#777" stroke-width="1.2" stroke-linecap="round" />
   </g>
 
   <!-- side panel -->

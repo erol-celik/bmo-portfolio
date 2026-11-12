@@ -26,7 +26,6 @@ button { font: inherit; color: inherit; }
   line-height: 1.15;
   text-shadow: 0 0 6px rgb(127 243 255 / 0.75);
   background:
-    repeating-linear-gradient(rgb(127 243 255 / 0.07) 0 2px, transparent 2px 4px),
     linear-gradient(rgb(30 70 80 / 0.78), rgb(20 40 50 / 0.82));
   border: 2px solid var(--holo);
   box-shadow: 0 0 22px rgb(127 243 255 / 0.45), inset 0 0 26px rgb(127 243 255 / 0.18);
@@ -109,8 +108,7 @@ button { font: inherit; color: inherit; }
 }
 .crt-lines, .crt-static { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; }
 .crt-lines {
-  background: repeating-linear-gradient(rgb(110 70 35 / 0.07) 0 2px, transparent 2px 4px);
-  box-shadow: inset 0 0 90px rgb(110 70 35 / 0.28);
+  box-shadow: inset 0 0 60px rgb(110 70 35 / 0.12);
 }
 .crt-static {
   opacity: 0;

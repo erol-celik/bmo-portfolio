@@ -84,6 +84,37 @@ const rugMotifs = (cx: number, cy: number, rx: number, ry: number, n: number) =>
   });
 const fringe = (x: number, cy: number, dir: number) =>
   Array.from({ length: 9 }, (_, i) => `M${x} ${cy - 40 + i * 10} l${dir * 18} ${(i - 4) * 2}`);
+// Ivy: a stem along a cubic curve with leaves on alternating sides (seeded, so every build matches).
+type Pt = [number, number];
+const vine = (a: Pt, b: Pt, c: Pt, e: Pt, seed: number) => {
+  const r = mulberry32(seed);
+  const at = (t: number) => [0, 1].map((k) => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * b[k] + 3 * (1 - t) * t * t * c[k] + t ** 3 * e[k]);
+  const len = Math.hypot(e[0] - a[0], e[1] - a[1]) + Math.hypot(b[0] - a[0], b[1] - a[1]) * 0.5;
+  const n = Math.max(6, Math.round(len / 17));
+  const leaves = Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.4 + r() * 0.3) / n;
+    const [x, y] = at(t);
+    const [x2, y2] = at(Math.min(1, t + 0.01));
+    const ang = (Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 90;
+    const side = i % 2 ? 1 : -1;
+    return {
+      t: `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(ang + side * (55 + r() * 35)).toFixed(0)}) scale(${(0.75 + r() * 0.5 - t * 0.2).toFixed(2)})`,
+      c: ['#5f8f4e', '#4f7d43', '#78a35c', '#5a8a52'][Math.floor(r() * 4)],
+    };
+  });
+  return { d: `M${a} C ${b} ${c} ${e}`, leaves };
+};
+const ivyD = [
+  vine([172, 236], [260, 175], [420, 135], [610, 118], 11),
+  vine([250, 186], [196, 262], [272, 362], [222, 476], 12),
+  vine([1428, 234], [1350, 170], [1250, 140], [1140, 122], 13),
+  vine([1430, 236], [1378, 302], [1446, 384], [1404, 470], 14),
+];
+const ivyM = [
+  vine([42, 334], [100, 270], [200, 230], [330, 205], 21),
+  vine([92, 300], [48, 420], [112, 520], [66, 640], 22),
+  vine([858, 334], [800, 270], [720, 232], [620, 210], 23),
+];
 const ink = '#5b412e';
 const P = layouts.desktop.places;
 ---
@@ -107,9 +138,6 @@ const P = layouts.desktop.places;
     <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0 3 H6 M3 0 V6" stroke="#cdb487" stroke-width="1" />
     </pattern>
-    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000" />
-    </pattern>
     <pattern id="static-noise" width="24" height="24" patternUnits="userSpaceOnUse">
       <rect width="24" height="24" fill="#2a2a2a" />
       {noise.map((n) => <rect x={n.x} y={n.y} width={n.w} height="1" fill={`rgb(${n.g},${n.g},${n.g})`} />)}
@@ -123,6 +151,12 @@ const P = layouts.desktop.places;
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f7b980" /><stop offset="0.55" stop-color="#f19173" /><stop offset="1" stop-color="#b9708c" />
     </linearGradient>
+    <radialGradient id="soft-shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3b2414" stop-opacity="0.32" /><stop offset="0.6" stop-color="#3b2414" stop-opacity="0.16" /><stop offset="1" stop-color="#3b2414" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="rug-shade" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#fff4e0" stop-opacity="0.16" /><stop offset="0.7" stop-color="#fff4e0" stop-opacity="0" /><stop offset="1" stop-color="#5a2e18" stop-opacity="0.18" />
+    </radialGradient>
     <radialGradient id="warm-light" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#ffd08a" stop-opacity="0.38" /><stop offset="1" stop-color="#ffd08a" stop-opacity="0" />
     </radialGradient>
@@ -144,19 +178,6 @@ const P = layouts.desktop.places;
       <rect width="40" height="40" fill="#7c5134" />
       <path d="M6 0 Q 10 20 5 40 M22 0 Q 18 22 24 40 M34 0 Q 37 18 32 40" stroke="#664029" stroke-width="3" fill="none" />
       <path d="M14 8 Q 16 14 13 20" stroke="#8f603f" stroke-width="2" fill="none" />
-    </pattern>
-    <pattern id="ht-1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-      <circle cx="3" cy="3" r="0.7" fill="#4a2c18" />
-    </pattern>
-    <pattern id="ht-2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-      <circle cx="3" cy="3" r="1.3" fill="#4a2c18" />
-    </pattern>
-    <pattern id="ht-3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-      <circle cx="3" cy="3" r="1.9" fill="#4a2c18" />
-    </pattern>
-    <pattern id="rugweave" width="8" height="8" patternUnits="userSpaceOnUse">
-      <path d="M0 2 H8 M0 6 H8" stroke="#7a3d22" stroke-opacity="0.16" stroke-width="1.4" />
-      <path d="M2 0 V8 M6 0 V8" stroke="#fff3dc" stroke-opacity="0.14" stroke-width="1" />
     </pattern>
     <clipPath id="porthole"><circle r="102" /></clipPath>
     <g id="window-art">
@@ -212,6 +233,10 @@ const P = layouts.desktop.places;
       <path d="M18 14 L24 92 M162 14 L156 92" stroke="#7a4e2d" stroke-width="9" stroke-linecap="round" />
       <path d="M22 56 H158" stroke="#7a4e2d" stroke-width="6" />
     </g>
+    <g id="ivy-leaf">
+      <path d="M0 0 C -3 -4 -11 -4 -12 -10 C -13 -15 -8 -17 -6 -15 C -7 -21 -2 -24 0 -26 C 2 -24 7 -21 6 -15 C 8 -17 13 -15 12 -10 C 11 -4 3 -4 0 0 Z" stroke="#33502c" stroke-width="1.3" stroke-linejoin="round" />
+      <path d="M0 -1 V-20 M0 -8 L-7 -12 M0 -8 L7 -12" stroke="#c9dfa8" stroke-opacity="0.55" stroke-width="1" fill="none" stroke-linecap="round" />
+    </g>
   </defs>
 
   <!-- background: desktop (inside a hollow tree) -->
@@ -221,17 +246,10 @@ const P = layouts.desktop.places;
     <path d={`M-1600 -1600 H3200 V640 L${C_D.x1} ${C_D.y} Q ${C_D.cx} ${C_D.cy} ${C_D.x0} ${C_D.y} L-1600 640 Z`} fill="url(#bark)" />
     <path d={`M${C_D.x0} ${C_D.y} Q ${C_D.cx} ${C_D.cy} ${C_D.x1} ${C_D.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_D.x0 + 8} ${C_D.y + 10} Q ${C_D.cx} ${C_D.cy + 22} ${C_D.x1 - 8} ${C_D.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
-    <path d={`M${C_D.x0} ${C_D.y + 14} Q ${C_D.cx} ${C_D.cy + 26} ${C_D.x1} ${C_D.y + 14}`} stroke="url(#ht-2)" stroke-width="18" fill="none" opacity="0.3" />
-    <path d={`M${C_D.x0} ${C_D.y + 30} Q ${C_D.cx} ${C_D.cy + 42} ${C_D.x1} ${C_D.y + 30}`} stroke="url(#ht-1)" stroke-width="16" fill="none" opacity="0.3" />
     <use href="#ladder-art" x="198" y="160" />
+    {ivyD.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width="2.6" fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
     <rect x="-1600" y="620" width="4800" height="900" fill="url(#planks)" />
-    <rect x="-1600" y="558" width="4800" height="16" fill="url(#ht-1)" opacity="0.32" />
-    <rect x="-1600" y="574" width="4800" height="16" fill="url(#ht-2)" opacity="0.32" />
-    <rect x="-1600" y="590" width="4800" height="16" fill="url(#ht-3)" opacity="0.32" />
     <rect x="-1600" y="606" width="4800" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
-    <rect x="-1600" y="624" width="4800" height="14" fill="url(#ht-3)" opacity="0.32" />
-    <rect x="-1600" y="638" width="4800" height="14" fill="url(#ht-2)" opacity="0.32" />
-    <rect x="-1600" y="652" width="4800" height="14" fill="url(#ht-1)" opacity="0.32" />
     <use href="#window-art" x="1175" y="300" />
     <use href="#shelf-art" x="1318" y="300" />
     <path d="M1000 112 V172" stroke="#5b412e" stroke-width="2" />
@@ -242,12 +260,12 @@ const P = layouts.desktop.places;
     <ellipse cx="900" cy="735" rx="622" ry="90" fill="#dfa06c" />
     <ellipse cx="900" cy="735" rx="560" ry="72" fill="#c9784f" />
     <ellipse cx="900" cy="735" rx="528" ry="60" fill="#e6b27c" />
+    <ellipse cx="900" cy="735" rx="650" ry="104" fill="url(#rug-shade)" />
     {rugMotifs(900, 735, 591, 81, 46).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
-    <ellipse cx="900" cy="735" rx="650" ry="104" fill="url(#rugweave)" />
     {fringe(250, 735, -1).concat(fringe(1550, 735, 1)).map((f) => <path d={f} stroke="#e8c79a" stroke-width="3" stroke-linecap="round" />)}
-    <ellipse cx="840" cy="622" rx="190" ry="14" fill="url(#ht-3)" opacity="0.5" />
+    <ellipse cx="840" cy="622" rx="190" ry="14" fill="url(#soft-shadow)" />
     <use href="#table-art" x="1120" y="548" />
-    <ellipse cx="1210" cy="642" rx="100" ry="10" fill="url(#ht-3)" opacity="0.5" />
+    <ellipse cx="1210" cy="642" rx="100" ry="10" fill="url(#soft-shadow)" />
     <use href="#plant-art" x="1334" y="512" />
   </g>
 
@@ -258,17 +276,10 @@ const P = layouts.desktop.places;
     <path d={`M-900 -1600 H1800 V700 L${C_M.x1} ${C_M.y} Q ${C_M.cx} ${C_M.cy} ${C_M.x0} ${C_M.y} L-900 700 Z`} fill="url(#bark)" />
     <path d={`M${C_M.x0} ${C_M.y} Q ${C_M.cx} ${C_M.cy} ${C_M.x1} ${C_M.y}`} stroke="#5c3a22" stroke-width="7" fill="none" />
     <path d={`M${C_M.x0 + 8} ${C_M.y + 10} Q ${C_M.cx} ${C_M.cy + 22} ${C_M.x1 - 8} ${C_M.y + 10}`} stroke="#a8754d" stroke-width="2" fill="none" opacity="0.6" />
-    <path d={`M${C_M.x0} ${C_M.y + 14} Q ${C_M.cx} ${C_M.cy + 26} ${C_M.x1} ${C_M.y + 14}`} stroke="url(#ht-2)" stroke-width="18" fill="none" opacity="0.3" />
-    <path d={`M${C_M.x0} ${C_M.y + 30} Q ${C_M.cx} ${C_M.cy + 42} ${C_M.x1} ${C_M.y + 30}`} stroke="url(#ht-1)" stroke-width="16" fill="none" opacity="0.3" />
     <use href="#ladder-art" transform="translate(50 300) scale(1 1.48)" />
+    {ivyM.map((v) => <g><path d={v.d} stroke="#4c5f2e" stroke-width="2.6" fill="none" stroke-linecap="round" />{v.leaves.map((l) => <use href="#ivy-leaf" transform={l.t} fill={l.c} />)}</g>)}
     <rect x="-900" y="1000" width="2700" height="1000" fill="url(#planks)" />
-    <rect x="-900" y="938" width="2700" height="16" fill="url(#ht-1)" opacity="0.32" />
-    <rect x="-900" y="954" width="2700" height="16" fill="url(#ht-2)" opacity="0.32" />
-    <rect x="-900" y="970" width="2700" height="16" fill="url(#ht-3)" opacity="0.32" />
     <rect x="-900" y="986" width="2700" height="18" fill="#7c5134" stroke={ink} stroke-width="2" />
-    <rect x="-900" y="1004" width="2700" height="14" fill="url(#ht-3)" opacity="0.32" />
-    <rect x="-900" y="1018" width="2700" height="14" fill="url(#ht-2)" opacity="0.32" />
-    <rect x="-900" y="1032" width="2700" height="14" fill="url(#ht-1)" opacity="0.32" />
     <use href="#window-art" transform="translate(705 420) scale(0.8)" />
     <path d="M548 196 V302" stroke="#5b412e" stroke-width="2" />
     <use href="#lantern-art" x="548" y="300" />
@@ -278,11 +289,11 @@ const P = layouts.desktop.places;
     <ellipse cx="450" cy="1395" rx="414" ry="188" fill="#dfa06c" />
     <ellipse cx="450" cy="1395" rx="364" ry="158" fill="#c9784f" />
     <ellipse cx="450" cy="1395" rx="336" ry="140" fill="#e6b27c" />
+    <ellipse cx="450" cy="1395" rx="440" ry="205" fill="url(#rug-shade)" />
     {rugMotifs(450, 1395, 389, 173, 36).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
-    <ellipse cx="450" cy="1395" rx="440" ry="205" fill="url(#rugweave)" />
-    <ellipse cx="630" cy="1002" rx="190" ry="14" fill="url(#ht-3)" opacity="0.5" />
+    <ellipse cx="630" cy="1002" rx="190" ry="14" fill="url(#soft-shadow)" />
     <use href="#table-art" x="96" y="860" />
-    <ellipse cx="186" cy="1006" rx="100" ry="10" fill="url(#ht-3)" opacity="0.5" />
+    <ellipse cx="186" cy="1006" rx="100" ry="10" fill="url(#soft-shadow)" />
     <use href="#plant-art" transform="translate(768 908) scale(0.8)" />
   </g>
 
@@ -292,8 +303,8 @@ const P = layouts.desktop.places;
     <g data-place="radio" transform={P.radio}><Radio /></g>
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
-    <path class="bmo-cable bg" data-for="desktop" d="M519 539 C 576 580, 590 652, 652 646 S 700 612, 712 600" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
-    <path class="bmo-cable bg" data-for="mobile" d="M557 1041 C 604 1030, 548 988, 502 994" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="desktop" d="M519 539 C 572 640, 650 640, 668 520 S 676 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="mobile" d="M557 1041 C 640 1100, 806 1080, 810 960 S 806 770, 773 758" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
 
     <g data-place="bmo" transform={P.bmo}><Bmo /></g>
 

@@ -14,9 +14,6 @@ const limbDark = '#4f7f72';
     <linearGradient id="bmo-lcd" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#d3ead0" /><stop offset="1" stop-color="#b9d9b5" />
     </linearGradient>
-    <pattern id="bmo-pixels" width="3" height="3" patternUnits="userSpaceOnUse">
-      <path d="M0 0.5 H3 M0.5 0 V3" stroke="#2f4a3f" stroke-opacity="0.07" stroke-width="0.6" />
-    </pattern>
     <radialGradient id="bmo-red" cx="0.35" cy="0.3" r="0.75">
       <stop offset="0" stop-color="#f08a7f" /><stop offset="1" stop-color="#c2473d" />
     </radialGradient>
@@ -29,6 +26,7 @@ const limbDark = '#4f7f72';
   </defs>
 
   <ellipse id="bmo-shadow" cx="74" cy="201" rx="82" ry="11" fill="#4a2a16" opacity="0.2" />
+  <g id="bmo-dance">
   <g id="bmo-legs">
     <g id="bmo-leg-l" transform="rotate(48 42 168)">
       <line x1="42" y1="168" x2="42" y2="201" stroke={ink} stroke-width="12" stroke-linecap="round" />
@@ -71,7 +69,6 @@ const limbDark = '#4f7f72';
     <rect x="11" y="11" width="118" height="82" rx="11" fill="#5e9285" />
     <rect x="13" y="13" width="114" height="78" rx="10" fill="#33534c" />
     <rect id="bmo-screen" x="17" y="16" width="106" height="71" rx="8" fill="url(#bmo-lcd)" />
-    <rect x="17" y="16" width="106" height="71" rx="8" fill="url(#bmo-pixels)" />
     <rect x="17" y="16" width="106" height="71" rx="8" fill="none" stroke="#2f4a3f" stroke-opacity="0.25" stroke-width="2" />
 
     <g id="bmo-face" fill="#2f4a3f" stroke="#2f4a3f" stroke-linecap="round">
@@ -100,6 +97,13 @@ const limbDark = '#4f7f72';
         <ellipse cx="51" cy="49" rx="3.5" ry="2.5" stroke="none" />
         <ellipse cx="89" cy="49" rx="3.5" ry="2.5" stroke="none" />
         <path d="M62 65 H78" stroke-width="2.8" />
+      </g>
+      <g data-face="sad" style="display:none">
+        <path d="M44 44 Q 50 43 56 39 M96 44 Q 90 43 84 39" fill="none" stroke-width="2.6" />
+        <ellipse cx="51" cy="50" rx="3.6" ry="4.6" stroke="none" />
+        <ellipse cx="89" cy="50" rx="3.6" ry="4.6" stroke="none" />
+        <path d="M60 69 Q 70 61 80 69" fill="none" stroke-width="2.8" />
+        <path d="M45 57 Q 43 62 45 64 Q 47 62 45 57 Z" fill="#7fb6d9" stroke="none" />
       </g>
       <g data-face="surprised" style="display:none">
         <circle cx="51" cy="46" r="6" fill="none" stroke-width="2.6" />
@@ -134,5 +138,13 @@ const limbDark = '#4f7f72';
       {[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => <circle cx={100 + c * 5.5} cy={104 + r * 5.5} r="1.5" />))}
     </g>
     <g fill="#5d9083"><circle cx="58" cy="160" r="1.8" /><circle cx="65" cy="160" r="1.8" /><circle cx="72" cy="160" r="1.8" /></g>
+  </g>
+  </g>
+
+  <g id="bmo-notes" aria-hidden="true">
+    <g class="bmo-note" opacity="0"><g transform="translate(-6 40)"><path d="M0 0 V-17 Q 6 -14 9 -9" fill="none" stroke="#d9574c" stroke-width="2.2" stroke-linecap="round" /><ellipse cx="-3" cy="0" rx="4" ry="3" transform="rotate(-20 -3 0)" fill="#d9574c" /></g></g>
+    <g class="bmo-note" opacity="0"><g transform="translate(150 30)"><path d="M0 0 V-16 L12 -19 V-3" fill="none" stroke="#2c8c80" stroke-width="2.2" stroke-linecap="round" /><ellipse cx="-3" cy="0" rx="4" ry="3" transform="rotate(-20 -3 0)" fill="#2c8c80" /><ellipse cx="9" cy="-3" rx="4" ry="3" transform="rotate(-20 9 -3)" fill="#2c8c80" /></g></g>
+    <g class="bmo-note" opacity="0"><g transform="translate(70 -4)"><path d="M0 0 V-17 Q 6 -14 9 -9" fill="none" stroke="#8b6fb0" stroke-width="2.2" stroke-linecap="round" /><ellipse cx="-3" cy="0" rx="4" ry="3" transform="rotate(-20 -3 0)" fill="#8b6fb0" /></g></g>
+    <g class="bmo-note" opacity="0"><g transform="translate(-14 90)"><path d="M0 0 V-16 L12 -19 V-3" fill="none" stroke="#c98a1e" stroke-width="2.2" stroke-linecap="round" /><ellipse cx="-3" cy="0" rx="4" ry="3" transform="rotate(-20 -3 0)" fill="#c98a1e" /><ellipse cx="9" cy="-3" rx="4" ry="3" transform="rotate(-20 9 -3)" fill="#c98a1e" /></g></g>
   </g>
 </g>
