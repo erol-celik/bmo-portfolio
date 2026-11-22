@@ -6,9 +6,16 @@ import { ui } from '../../i18n/ui';
 const entry = await getEntry('profile', 'me');
 if (!entry) throw new Error('src/content/profile/profile.json must contain an entry with id "me"');
 const p = entry.data;
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { cvLinks } from '../../lib/cv-links';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const cvTr = p.cv?.tr ? base + p.cv.tr : undefined;
-const cvEn = p.cv?.en ? base + p.cv.en : undefined;
+const cvs = cvLinks(p.cv, base, (path) => existsSync(join(process.cwd(), 'public', path)));
+const cvKinds = [
+  { kind: 'academic', label: { tr: 'Akademik', en: 'Academic' } },
+  { kind: 'general', label: { tr: 'Genel', en: 'General' } },
+] as const;
+const langName = { tr: 'Türkçe', en: 'English' };
 ---
 <div id="board-view" class="overlay" hidden role="dialog" aria-modal="true" aria-label="Cork board">
   <div class="cork">
@@ -23,7 +30,14 @@ const cvEn = p.cv?.en ? base + p.cv.en : undefined;
     <button class="paper biz-card" data-board-item="contact" type="button">
       <strong><T v={ui.contact} /></strong>
       <span>{p.contacts.email ? '✉ ' + p.contacts.email : '⌂ github'}</span>
+      {p.contacts.linkedin && <span>in linkedin</span>}
     </button>
+    {p.plans && (
+      <button class="paper todo-note" data-board-item="todo" type="button">
+        <strong><T v={ui.todo} /></strong>
+        <ul>{p.plans.slice(0, 3).map((x) => <li class={x.done ? 'done' : ''}><T v={x} /></li>)}</ul>
+      </button>
+    )}
     <button class="paper cv-paper" data-board-item="cv" type="button"><strong>CV</strong></button>
     <button id="board-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
   </div>
@@ -53,14 +67,24 @@ const cvEn = p.cv?.en ? base + p.cv.en : undefined;
     </ul>
   </article>
 </template>
+<template data-board-content="todo">
+  <article class="todo-note big">
+    <h2><T v={ui.todo} /></h2>
+    <ul>{(p.plans ?? []).map((x) => <li class={x.done ? 'done' : ''}><span aria-hidden="true">{x.done ? '☑' : '☐'}</span> <T v={x} /></li>)}</ul>
+  </article>
+</template>
 <template data-board-content="cv">
   <article class="cv-paper big">
     <h2>CV</h2>
-    {cvTr || cvEn ? (
-      <p>
-        {cvTr && <a href={cvTr} download>↓ CV (Türkçe)</a>}
-        {cvEn && <a href={cvEn} download>↓ CV (English)</a>}
-      </p>
+    {cvs.length ? (
+      <div class="cv-rows">
+        {cvKinds.filter((k) => cvs.some((c) => c.kind === k.kind)).map((k) => (
+          <p class="cv-row">
+            <strong><T v={k.label} /></strong>
+            {cvs.filter((c) => c.kind === k.kind).map((c) => <a href={c.href} hreflang={c.lang} download>↓ {langName[c.lang]}</a>)}
+          </p>
+        ))}
+      </div>
     ) : <p class="soon"><T v={ui.cvSoon} /></p>}
   </article>
 </template>

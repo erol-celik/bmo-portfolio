@@ -65,3 +65,39 @@ test.describe('first-visit hint', () => {
     await expect(hint).toBeHidden();
   });
 });
+
+test.describe('corkboard', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.addInitScript(() => {
+      localStorage.setItem('portfolio.hinted', '1');
+      localStorage.setItem('portfolio.lang', 'en');
+    });
+  });
+
+  test('shows a real photo, every contact and the to-do note', async ({ page }) => {
+    await page.goto('./');
+    await page.locator('#corkboard').click();
+    const board = page.locator('#board-view');
+    await expect(board.locator('.polaroid img')).toHaveAttribute('alt', 'Erol Çelik');
+    await board.locator('[data-board-item="contact"]').click();
+    const item = page.locator('#board-item-view');
+    await expect(item.locator('a[href="mailto:erolcelkk@gmail.com"]')).toHaveCount(1);
+    await expect(item.locator('a[href*="linkedin.com/in/erolcelikk"]')).toHaveCount(1);
+    await expect(item).not.toContainText(/\+90|542/);
+    await page.keyboard.press('Escape');
+    await board.locator('[data-board-item="todo"]').click();
+    await expect(item.locator('li')).toHaveCount(4);
+    await expect(item).toContainText('Finish the graduation thesis');
+  });
+
+  test('the CV paper links only to files that exist', async ({ page, request }) => {
+    await page.goto('./');
+    await page.locator('#corkboard').click();
+    await page.locator('#board-view [data-board-item="cv"]').click();
+    const links = page.locator('#board-item-view a[download]');
+    for (const href of await links.evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!)))
+      expect((await request.get(href)).ok(), href).toBe(true);
+    if ((await links.count()) === 0) await expect(page.locator('#board-item-view .soon')).toBeVisible();
+  });
+});

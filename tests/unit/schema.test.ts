@@ -63,4 +63,15 @@ describe('profile schema', () => {
   test('requires a github link', () => {
     expect(profile.safeParse({ name: 'E', about: L('a'), contacts: {} }).success).toBe(false);
   });
+  const base = { name: 'E', about: L('a'), contacts: { github: 'https://github.com/e' } };
+  test('accepts academic and general CV files per language', () => {
+    const r = profile.safeParse({ ...base, cv: { academic: { en: 'cv/a-en.pdf' }, general: { tr: 'cv/g-tr.pdf' } } });
+    expect(r.success).toBe(true);
+  });
+  test('rejects the old flat cv shape', () => {
+    expect(profile.safeParse({ ...base, cv: { tr: 'cv/x.pdf' } }).success).toBe(false);
+  });
+  test('accepts a plans list with done flags', () => {
+    expect(profile.safeParse({ ...base, plans: [{ ...L('p'), done: true }, L('q')] }).success).toBe(true);
+  });
 });

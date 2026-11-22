@@ -67,7 +67,16 @@ export function makeProfileSchema<I extends ZodTypeAny>(img: I) {
       github: z.string().url(),
       linkedin: z.string().url().optional(),
     }),
-    cv: z.object({ tr: z.string().optional(), en: z.string().optional() }).optional(),
+    /** CV PDFs under public/, e.g. `cv/erol-celik-academic-en.pdf`; missing files are not linked. */
+    cv: z
+      .object({
+        academic: z.object({ tr: z.string().optional(), en: z.string().optional() }).strict().optional(),
+        general: z.object({ tr: z.string().optional(), en: z.string().optional() }).strict().optional(),
+      })
+      .strict()
+      .optional(),
+    /** the "to do" note on the corkboard; only plans the owner has stated */
+    plans: z.array(localized.extend({ done: z.boolean().optional() })).max(6).optional(),
     photo: img.optional(),
   });
 }

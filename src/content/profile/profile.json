@@ -3,11 +3,24 @@
   "id": "me",
   "name": "Erol Çelik",
   "about": {
-   "tr": "Dokuz Eylül Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim. Güvenilir ve pratik yazılımlar geliştirmeye odaklanıyorum: çevrimdışı öncelikli Android uygulamaları, Spring Boot arka uçları, Rust ile masaüstü araçları, bilgisayarlı görü sistemleri ve tamamen yerel donanımda çalışan dil modeli asistanları. Bitirme tezimde gemilerin karbon salımını açık verilerle tahmin etmeye çalışıyorum. Bu odadaki her kaset geliştirdiğim bir proje; birini seçip TV'de izleyebilirsin.",
-   "en": "I am a computer engineering student at Dokuz Eylül University. I focus on building reliable, practical software: offline-first Android apps, Spring Boot back ends, desktop tools in Rust, computer vision systems and language-model assistants that run entirely on local hardware. My graduation thesis focuses on estimating ships' carbon emissions from open data. Each tape in this room is a project I built; choose one to watch it on the TV."
+   "tr": "Dokuz Eylül Üniversitesi'nde İngilizce bilgisayar mühendisliği okuyorum; Anadolu Üniversitesi'nde de ikinci üniversite olarak uluslararası ticaret ve lojistik bölümündeyim. Bitirme projemde gemilerin yakıt tüketimini ve CO₂ salımını açık verilerden tahmin ediyor, fizik tabanlı, makine öğrenmesi ve hibrit modelleri karşılaştırıyorum. Stajlarımda ulaştırma mevzuatı için yerelde çalışan bir RAG asistanı geliştirdim, ESP32 ve STM32 ile gömülü donanım üzerinde çalıştım. AIESEC İzmir'in Branding & Youth Marketing ekibindeyim. Bu odadaki her kaset bir proje; birini seçip TV'de izleyebilirsin.",
+   "en": "I study computer engineering in English at Dokuz Eylül University in Izmir, and I'm doing a second degree in international trade and logistics at Anadolu University. My graduation project estimates ships' fuel use and CO₂ emissions from open data, comparing physics-based, machine learning and hybrid models. In my internships I built a local RAG assistant for transport legislation and worked on embedded hardware with ESP32 and STM32. I'm part of the Branding & Youth Marketing team at AIESEC İzmir. Every tape in this room is a project; pick one to watch it on the TV."
   },
   "contacts": {
-   "github": "https://github.com/erol-celik"
-  }
+   "email": "erolcelkk@gmail.com",
+   "github": "https://github.com/erol-celik",
+   "linkedin": "https://www.linkedin.com/in/erolcelikk"
+  },
+  "cv": {
+   "academic": { "tr": "cv/erol-celik-academic-tr.pdf", "en": "cv/erol-celik-academic-en.pdf" },
+   "general": { "tr": "cv/erol-celik-general-tr.pdf", "en": "cv/erol-celik-general-en.pdf" }
+  },
+  "plans": [
+   { "tr": "TÜBİTAK 2209-A önerisini göndermek", "en": "Submit the TÜBİTAK 2209-A proposal", "done": true },
+   { "tr": "Bitirme tezini tamamlamak", "en": "Finish the graduation thesis" },
+   { "tr": "Danışmanımla bir dergi makalesi yazmak", "en": "Write a journal paper with my advisor" },
+   { "tr": "2027'de yapay zekâ yüksek lisansına başlamak", "en": "Start a master's in AI in 2027" }
+  ],
+  "photo": "../../assets/profile/photo.jpg"
  }
 ]

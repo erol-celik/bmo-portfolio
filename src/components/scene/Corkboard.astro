@@ -1,9 +1,19 @@
 ---
 // Cork board, 360×250 local. Each pinned paper is a `.board-item[data-item]`.
+import { getEntry } from 'astro:content';
+import sharp from 'sharp';
+import { join } from 'node:path';
 import { ui } from '../../i18n/ui';
 const ink = '#5b412e';
+const me = (await getEntry('profile', 'me'))!.data;
+// Small inline data URI, emitted with set:html below: inside a JSX expression Astro rewrites <image> to <img>, which breaks the SVG.
+const photo = me.photo
+  ? 'data:image/webp;base64,' +
+    (await sharp(join(process.cwd(), 'src/assets/profile/photo.jpg'))
+      .resize(160).webp({ quality: 80 }).toBuffer()).toString('base64')
+  : null;
 const pin = (x: number, y: number, c: string) => ({ x, y, c });
-const pins = [pin(75, 30, '#e2574c'), pin(205, 30, '#3a86c8'), pin(210, 146, '#7fb069'), pin(316, 124, '#f2c14e')];
+const pins = [pin(75, 30, '#e2574c'), pin(205, 30, '#3a86c8'), pin(210, 146, '#7fb069'), pin(316, 124, '#f2c14e'), ...(me.plans ? [pin(80, 160, '#3a86c8')] : [])];
 ---
 <g id="corkboard" role="button" tabindex="0" aria-label="About · Hakkımda">
   <rect x="0" y="0" width="360" height="250" rx="8" fill="#7a4e2d" stroke={ink} stroke-width="3" />
@@ -13,9 +23,15 @@ const pins = [pin(75, 30, '#e2574c'), pin(205, 30, '#3a86c8'), pin(210, 146, '#7
   <g class="board-item" data-item="photo" transform="rotate(-5 76 86)">
     <rect x="30" y="30" width="92" height="110" fill="#fbfaf5" stroke="#d9d2c0" stroke-width="1.5" />
     <rect x="38" y="38" width="76" height="74" fill="#cfd8d3" />
-    <rect x="44" y="44" width="64" height="62" fill="none" stroke="#9aa8a1" stroke-width="2" stroke-dasharray="5 4" />
-    <path d="M76 66 q0 -8 7 -8 q7 0 7 7 q0 5 -7 8 v4" fill="none" stroke="#9aa8a1" stroke-width="3" stroke-linecap="round" transform="translate(-7 0)" />
-    <circle cx="76" cy="90" r="2" fill="#9aa8a1" />
+    {photo ? (
+      <Fragment set:html={`<image href="${photo}" x="38" y="38" width="76" height="74" preserveAspectRatio="xMidYMid slice"></image>`} />
+    ) : (
+      <g>
+        <rect x="44" y="44" width="64" height="62" fill="none" stroke="#9aa8a1" stroke-width="2" stroke-dasharray="5 4" />
+        <path d="M76 66 q0 -8 7 -8 q7 0 7 7 q0 5 -7 8 v4" fill="none" stroke="#9aa8a1" stroke-width="3" stroke-linecap="round" transform="translate(-7 0)" />
+        <circle cx="76" cy="90" r="2" fill="#9aa8a1" />
+      </g>
+    )}
     <path d="M44 128 Q 70 124 104 128" stroke="#b9b2a2" stroke-width="2" fill="none" />
   </g>
 
@@ -40,6 +56,20 @@ const pins = [pin(75, 30, '#e2574c'), pin(205, 30, '#3a86c8'), pin(210, 146, '#7
       <text x="158" y="212">in ······</text>
     </g>
   </g>
+
+  {me.plans && (
+    <g class="board-item" data-item="todo" transform="rotate(3 80 192)">
+      <rect x="34" y="158" width="94" height="66" fill="#fff3a8" stroke="#e6d27a" stroke-width="1.5" />
+      <text x="44" y="178" font-family="'Courier Prime', monospace" font-weight="700" font-size="11" fill="#5b412e">
+        <tspan class="l-tr">{ui.todo.tr.toUpperCase()}</tspan><tspan class="l-en">{ui.todo.en.toUpperCase()}</tspan>
+      </text>
+      <g stroke="#6b5a4a" stroke-width="1.5" fill="none">
+        <rect x="44" y="186" width="7" height="7" /><path d="M45 189 l2 3 l4 -6" stroke-linecap="round" />
+        <rect x="44" y="198" width="7" height="7" /><rect x="44" y="210" width="7" height="7" />
+        <path d="M56 190 H112 M56 202 H106 M56 214 H114" stroke-linecap="round" />
+      </g>
+    </g>
+  )}
 
   <g class="board-item" data-item="cv" transform="rotate(6 316 166)">
     <path d="M284 122 H334 L350 138 V210 H284 Z" fill="#fffdf6" stroke="#d9d2c0" stroke-width="1.5" />

@@ -228,7 +228,7 @@ button { font: inherit; color: inherit; }
 .polaroid-cap { font-size: 15px; text-align: center; }
 .index-card { left: 36%; top: 8%; width: 36%; min-height: 32%; background: repeating-linear-gradient(#fbf3cf 0 23px, #9fc1d9 23px 24px); border-top: 22px solid #fbf3cf; transform: rotate(2deg); --pin: #3a86c8; }
 .index-card { line-height: 24px; }
-.clamp { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
+.clamp { display: -webkit-box; -webkit-line-clamp: 5; line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
 .biz-card { left: 40%; top: 56%; width: 32%; background: #d9eefc; transform: rotate(-3deg); --pin: #7fb069; font-size: 15px; }
 .cv-paper { left: 78%; top: 46%; width: 16%; min-height: 34%; background: #fffdf6; transform: rotate(6deg); --pin: #f2c14e; align-items: center; justify-content: center; }
 .cv-paper strong { font-family: var(--font-pixel); font-size: 22px; }
@@ -248,12 +248,27 @@ button { font: inherit; color: inherit; }
 .paper-big .cv-paper.big p { display: grid; gap: 12px; }
 .paper-big .polaroid.big { width: min(100%, 360px); margin: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
 
+.todo-note { left: 6%; top: 61%; width: 27%; background: #fff3a8; transform: rotate(3deg); --pin: #3a86c8; font-size: 14px; }
+.todo-note ul, .paper-big .todo-note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.todo-note li::before { content: '☐ '; }
+.todo-note li.done { text-decoration: line-through; opacity: 0.7; }
+.todo-note li.done::before { content: '☑ '; }
+.paper-big .todo-note.big { background: #fff3a8; }
+.paper-big .todo-note.big li::before { content: none; }
+.paper-big .todo-note.big ul { gap: 10px; }
+.cv-rows { display: grid; gap: 14px; }
+.cv-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin: 0; }
+.cv-row strong { min-width: 7.5em; }
+html[data-lang='tr'] .cv-row a[hreflang='tr'], html[data-lang='en'] .cv-row a[hreflang='en'] { font-weight: bold; }
+
 @media (max-aspect-ratio: 1/1) {
   .cork { aspect-ratio: 3 / 4; border-width: 12px; }
+  .todo-note { left: 50%; top: 73%; width: 44%; font-size: 12px; }
+  .todo-note li:nth-child(n+3) { display: none; }
   .polaroid { left: 6%; top: 5%; width: 40%; }
   .index-card { left: 52%; top: 6%; width: 42%; min-height: 26%; }
-  .biz-card { left: 8%; top: 56%; width: 50%; }
-  .cv-paper { left: 64%; top: 52%; width: 28%; min-height: 26%; }
+  .biz-card { left: 6%; top: 50%; width: 54%; font-size: 13px; overflow-wrap: anywhere; }
+  .cv-paper { left: 66%; top: 47.5%; width: 28%; min-height: 17%; }
 }
 
 #tv-view .tag-rec { color: #c0392b; text-shadow: none; }
