@@ -99,3 +99,49 @@ test.describe('dresser drawers', () => {
     }
   });
 });
+
+test.describe('drawer review fixes', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem('portfolio.hinted', '1');
+      localStorage.setItem('portfolio.lang', 'en');
+    });
+  });
+
+  test('each drawer dialog is named after its own drawer', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await page.locator('#drawer-internships').click();
+    await expect(page.getByRole('dialog', { name: 'Internships' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.locator('#drawer-certificates').click();
+    await expect(page.getByRole('dialog', { name: 'Certificates' })).toBeVisible();
+    await page.locator('#drawer-view [data-drawer-item="makine-ogrenmesi"]').click();
+    await expect(page.getByRole('dialog', { name: 'Machine Learning' })).toBeVisible();
+  });
+
+  test('reduced motion: drawer sheets and tabs have no transitions', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    await page.locator('#drawer-certificates').click();
+    expect(await page.locator('.cert-sheet').first().evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+    await page.keyboard.press('Escape');
+    await page.locator('#drawer-internships').click();
+    expect(await page.locator('.nb-tab').first().evaluate((e) => getComputedStyle(e).transitionDuration)).toBe('0s');
+  });
+
+  test('closing one drawer and quickly opening the other leaves no front pulled out', async ({ page }) => {
+    await page.goto('./');
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'idle', { timeout: 15000 });
+    await page.locator('#drawer-certificates').click();
+    await expect(page.locator('#drawer-view')).toBeVisible();
+    await page.waitForTimeout(1200);
+    await page.locator('#drawer-close').click();
+    await page.waitForTimeout(200);
+    await page.locator('#drawer-internships').click({ force: true });
+    await expect(page.locator('#drawer-view [data-panel="internships"]')).toBeVisible();
+    await page.waitForTimeout(1500);
+    const t = await page.locator('#drawer-certificates .drawer-front').evaluate((e) => getComputedStyle(e).transform);
+    expect(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)', t).toBe(true);
+  });
+});

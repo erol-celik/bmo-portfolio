@@ -391,3 +391,5 @@ html[data-lang='tr'] .cv-row a[hreflang='tr'], html[data-lang='en'] .cv-row a[hr
   .nb-tab { font-size: 12px; padding: 7px 8px 5px; }
   .nb-photos { grid-template-columns: repeat(2, 1fr); }
 }
+
+@media (prefers-reduced-motion: reduce) { .cert-sheet, .nb-tab { transition-duration: 0s; } }

@@ -84,6 +84,7 @@ export function setDrawer(which: DrawerId | null): void {
   const wasOpen = !view.hidden && view.dataset.open === which;
   for (const panel of view.querySelectorAll<HTMLElement>('[data-panel]')) panel.hidden = panel.dataset.panel !== which;
   view.dataset.open = which;
+  view.setAttribute('aria-labelledby', `drawer-heading-${which}`);
   if (!wasOpen) {
     const first = view.querySelector<HTMLElement>('[data-tab]');
     if (first?.dataset.tab) showLogbookPage(first.dataset.tab);
@@ -98,6 +99,7 @@ export function setDrawerItem(id: string | null): void {
     return;
   }
   fill(el.drawerItemBody(), `template[data-drawer-item="${CSS.escape(id)}"]`);
+  el.drawerItemBody().querySelector('h2')?.setAttribute('id', 'drawer-item-heading');
   view.hidden = false;
   document.dispatchEvent(new CustomEvent('drawer:content', { detail: id }));
 }

@@ -411,8 +411,10 @@ export function createGsapAnimator(npc: Npc): Animator {
         if (gen !== drawerGen) return;
         const front = drawerOpen ? el.drawerFront(drawerOpen) : null;
         drawerOpen = null;
+        // the front slides home alongside the camera, so a quick open of the other drawer
+        // (which kills the camera tween) can never leave this one pulled out
+        if (front) to(front, { x: 0, y: 0, scale: 1, duration: 0.3, ease: 'power2.inOut' });
         await new Promise<void>((r) => cameraHome(0.34).eventCallback('onComplete', r));
-        if (front) to(front, { x: 0, y: 0, scale: 1, duration: 0.22, ease: 'power2.inOut' });
         return;
       }
       if (!which) return;
@@ -424,6 +426,10 @@ export function createGsapAnimator(npc: Npc): Animator {
         gsap.killTweensOf(room);
         drawerOpen = which;
         const front = el.drawerFront(which);
+        for (const other of ['certificates', 'internships'] as const) {
+          const f = other === which ? null : el.drawerFront(other);
+          if (f) to(f, { x: 0, y: 0, scale: 1, duration: 0.2, ease: 'power2.inOut' });
+        }
         // The drawer slides out towards the viewer, then the camera leans in on the dresser.
         if (front) await new Promise<void>((r) => to(front, { y: 9, scale: 1.035, svgOrigin: '150 0', duration: 0.26, ease: 'power2.out', onComplete: r }));
         if (gen !== drawerGen) return;

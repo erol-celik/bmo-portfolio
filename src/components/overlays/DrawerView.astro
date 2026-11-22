@@ -12,9 +12,9 @@ const pages = (await getCollection('logbook')).sort((a, b) => a.data.order - b.d
 const tapes = new Map((await getCollection('cassettes')).map((t) => [t.id, t.data.title]));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<div id="drawer-view" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-heading">
+<div id="drawer-view" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-heading-certificates">
   <div class="drawer-sheet folder" data-panel="certificates" hidden>
-    <h2 id="drawer-heading"><T v={ui.certificates} /></h2>
+    <h2 id="drawer-heading-certificates"><T v={ui.certificates} /></h2>
     <div class="cert-pile">
       {certs.map((c, i) => (
         <button class="cert-sheet" type="button" data-drawer-item={c.id} style={`--tilt:${[-2, 1.5, -1, 2, -1.5][i % 5]}deg`}>
@@ -27,7 +27,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </div>
 
   <div class="drawer-sheet notebook" data-panel="internships" hidden>
-    <h2 class="sr"><T v={ui.internships} /></h2>
+    <h2 id="drawer-heading-internships" class="sr"><T v={ui.internships} /></h2>
     <div class="nb-tabs" role="tablist">
       {pages.map((p, i) => (
         <button class="nb-tab" type="button" role="tab" data-tab={p.id} aria-selected={i === 0 ? 'true' : 'false'}>
@@ -68,7 +68,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   </div>
 </div>
 
-<div id="drawer-item-view" class="overlay" hidden role="dialog" aria-modal="true">
+<div id="drawer-item-view" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-item-heading">
   <div id="drawer-item-body" class="paper-big"></div>
   <button id="drawer-item-close" class="paper-x" type="button"><span aria-hidden="true">✕</span><span class="sr"><T v={ui.close} /></span></button>
 </div>
