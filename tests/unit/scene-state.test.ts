@@ -23,7 +23,35 @@ const cases: [SceneState, SceneEvent, SceneState][] = [
   [{ mode: 'board' }, { type: 'openItem', item: 'contact' }, { mode: 'boardItem', item: 'contact' }],
   [{ mode: 'boardItem', item: 'contact' }, { type: 'close' }, { mode: 'board' }],
   [{ mode: 'board' }, { type: 'close' }, { mode: 'idle' }],
+  [{ mode: 'boardItem', item: 'todo' }, { type: 'close' }, { mode: 'board' }],
+  [{ mode: 'idle' }, { type: 'openDrawer', drawer: 'certificates' }, { mode: 'drawer', drawer: 'certificates' }],
+  [{ mode: 'idle' }, { type: 'openDrawer', drawer: 'internships' }, { mode: 'drawer', drawer: 'internships' }],
+  [
+    { mode: 'drawer', drawer: 'certificates' },
+    { type: 'openDrawerItem', id: 'makine-ogrenmesi' },
+    { mode: 'drawerItem', drawer: 'certificates', id: 'makine-ogrenmesi' },
+  ],
+  [{ mode: 'drawerItem', drawer: 'certificates', id: 'makine-ogrenmesi' }, { type: 'close' }, { mode: 'drawer', drawer: 'certificates' }],
+  [{ mode: 'drawer', drawer: 'internships' }, { type: 'close' }, { mode: 'idle' }],
 ];
+
+describe('drawers ignore unrelated events', () => {
+  const drawer: SceneState = { mode: 'drawer', drawer: 'certificates' };
+  test.each<SceneEvent>([
+    { type: 'select', slug: 'a' },
+    { type: 'openBoard' },
+    { type: 'deepLink', slug: 'a' },
+    { type: 'openDrawer', drawer: 'internships' },
+  ])('drawer + %j stays', (e) => expect(transition(drawer, e)).toBe(drawer));
+  test('board ignores openDrawer', () => {
+    const board: SceneState = { mode: 'board' };
+    expect(transition(board, { type: 'openDrawer', drawer: 'certificates' })).toBe(board);
+  });
+  test('drawer is not busy and has no search', () => {
+    expect(isBusy(drawer)).toBe(false);
+    expect(toSearch(drawer)).toBe('');
+  });
+});
 
 describe('transition', () => {
   test.each(cases)('%j + %j', (from, event, to) => {

@@ -1,4 +1,5 @@
-export type BoardItem = 'photo' | 'about' | 'contact' | 'cv';
+export type BoardItem = 'photo' | 'about' | 'contact' | 'cv' | 'todo';
+export type DrawerId = 'certificates' | 'internships';
 
 export type SceneState =
   | { mode: 'intro' }
@@ -8,7 +9,9 @@ export type SceneState =
   | { mode: 'tv'; slug: string }
   | { mode: 'ejecting'; slug: string }
   | { mode: 'board' }
-  | { mode: 'boardItem'; item: BoardItem };
+  | { mode: 'boardItem'; item: BoardItem }
+  | { mode: 'drawer'; drawer: DrawerId }
+  | { mode: 'drawerItem'; drawer: DrawerId; id: string };
 
 export type SceneEvent =
   | { type: 'introDone' }
@@ -18,7 +21,9 @@ export type SceneEvent =
   | { type: 'close' }
   | { type: 'openBoard' }
   | { type: 'openItem'; item: BoardItem }
-  | { type: 'deepLink'; slug: string };
+  | { type: 'deepLink'; slug: string }
+  | { type: 'openDrawer'; drawer: DrawerId }
+  | { type: 'openDrawerItem'; id: string };
 
 /** Pure scene transitions. Events that make no sense in a state return that same state object. */
 export function transition(s: SceneState, e: SceneEvent): SceneState {
@@ -31,6 +36,7 @@ export function transition(s: SceneState, e: SceneEvent): SceneState {
       if (e.type === 'select') return { mode: 'preview', slug: e.slug };
       if (e.type === 'deepLink') return { mode: 'tv', slug: e.slug };
       if (e.type === 'openBoard') return { mode: 'board' };
+      if (e.type === 'openDrawer') return { mode: 'drawer', drawer: e.drawer };
       return s;
     case 'preview':
       if (e.type === 'select') return e.slug === s.slug ? s : { mode: 'preview', slug: e.slug };
@@ -49,6 +55,12 @@ export function transition(s: SceneState, e: SceneEvent): SceneState {
       return s;
     case 'boardItem':
       return e.type === 'close' ? { mode: 'board' } : s;
+    case 'drawer':
+      if (e.type === 'openDrawerItem') return { mode: 'drawerItem', drawer: s.drawer, id: e.id };
+      if (e.type === 'close') return { mode: 'idle' };
+      return s;
+    case 'drawerItem':
+      return e.type === 'close' ? { mode: 'drawer', drawer: s.drawer } : s;
   }
 }
 
