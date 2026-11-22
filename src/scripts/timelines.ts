@@ -1,11 +1,11 @@
 import { gsap } from 'gsap';
 import { rollStatic } from '../lib/rng';
-import type { BoardItem } from '../lib/scene-state';
+import type { BoardItem, DrawerId } from '../lib/scene-state';
 import { fromTo, set, timeline, to } from './anim';
 import type { Animator } from './controller';
 import type { Npc } from './npc';
 import { sfx } from './audio';
-import { el, setBoard, setBoardItem, setHologram, setInserted, setTv, tapeTitle } from './views';
+import { el, setBoard, setBoardItem, setDrawer, setDrawerItem, setHologram, setInserted, setTv, tapeTitle } from './views';
 
 const VISITS_KEY = 'portfolio.visits';
 const HIP_L = '42 168';
@@ -66,6 +66,8 @@ export function createGsapAnimator(npc: Npc): Animator {
   // A later call to preview()/zoomBoard() supersedes an earlier one still awaiting its tween.
   let holoGen = 0;
   let boardGen = 0;
+  let drawerGen = 0;
+  let drawerOpen: DrawerId | null = null;
 
   // Take ownership of every pose transform (replaces the SVG attributes).
   set(legL, { rotation: SIT_LEG, svgOrigin: HIP_L });
@@ -392,6 +394,52 @@ export function createGsapAnimator(npc: Npc): Animator {
       } else if (!itemView.hidden) {
         await new Promise<void>((r) => to(itemView, { opacity: 0, duration: 0.14, onComplete: r }));
         setBoardItem(null);
+        set(itemView, { opacity: 1 });
+      }
+    },
+
+    async drawer(on, which?: DrawerId, item?: string) {
+      const view = el.drawerView();
+      const itemView = el.drawerItemView();
+      const gen = ++drawerGen;
+      if (!on) {
+        gsap.killTweensOf(room);
+        await new Promise<void>((r) => to([view, itemView], { opacity: 0, duration: 0.16, onComplete: r }));
+        setDrawerItem(null);
+        setDrawer(null);
+        set([view, itemView], { opacity: 1 });
+        if (gen !== drawerGen) return;
+        const front = drawerOpen ? el.drawerFront(drawerOpen) : null;
+        drawerOpen = null;
+        await new Promise<void>((r) => cameraHome(0.34).eventCallback('onComplete', r));
+        if (front) to(front, { x: 0, y: 0, scale: 1, duration: 0.22, ease: 'power2.inOut' });
+        return;
+      }
+      if (!which) return;
+      if (drawerOpen === which) {
+        gsap.killTweensOf([view, itemView]);
+        set([view, itemView], { opacity: 1 });
+        setDrawer(which);
+      } else {
+        gsap.killTweensOf(room);
+        drawerOpen = which;
+        const front = el.drawerFront(which);
+        // The drawer slides out towards the viewer, then the camera leans in on the dresser.
+        if (front) await new Promise<void>((r) => to(front, { y: 9, scale: 1.035, svgOrigin: '150 0', duration: 0.26, ease: 'power2.out', onComplete: r }));
+        if (gen !== drawerGen) return;
+        await new Promise<void>((r) => cameraTo(q('#dresser'), 0.7, 0.34).eventCallback('onComplete', r));
+        if (gen !== drawerGen) return;
+        setDrawer(which);
+        await new Promise<void>((r) => fromTo(view, { opacity: 0 }, { opacity: 1, duration: 0.18, onComplete: r }));
+      }
+      if (item) {
+        setDrawerItem(item);
+        const paper = itemView.querySelector('.paper-big');
+        fromTo(itemView, { opacity: 0 }, { opacity: 1, duration: 0.15 });
+        if (paper) await new Promise<void>((r) => fromTo(paper, { scale: 0.7, rotation: -4 }, { scale: 1, rotation: 0, duration: 0.24, ease: 'back.out(1.6)', onComplete: r }));
+      } else if (!itemView.hidden) {
+        await new Promise<void>((r) => to(itemView, { opacity: 0, duration: 0.14, onComplete: r }));
+        setDrawerItem(null);
         set(itemView, { opacity: 1 });
       }
     },

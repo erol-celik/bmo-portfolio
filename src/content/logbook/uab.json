@@ -4,6 +4,10 @@
     "tr": "T.C. Ulaştırma ve Altyapı Bakanlığı, 3. Bölge Müdürlüğü",
     "en": "Ministry of Transport and Infrastructure, 3rd Regional Directorate"
   },
+  "short": {
+    "tr": "Ulaştırma Bakanlığı",
+    "en": "Ministry of Transport"
+  },
   "role": {
     "tr": "Yazılım mühendisliği stajyeri",
     "en": "Software engineering intern"

@@ -1,4 +1,4 @@
-import type { BoardItem } from '../lib/scene-state';
+import type { BoardItem, DrawerId } from '../lib/scene-state';
 
 /** DOM helpers shared by every animator: they only swap content and visibility. */
 
@@ -20,6 +20,10 @@ export const el = {
   boardView: () => $('#board-view')!,
   boardItemView: () => $('#board-item-view')!,
   boardItemBody: () => $('#board-item-body')!,
+  drawerView: () => $('#drawer-view')!,
+  drawerItemView: () => $('#drawer-item-view')!,
+  drawerItemBody: () => $('#drawer-item-body')!,
+  drawerFront: (which: DrawerId) => $<SVGGElement>(`#drawer-${which} .drawer-front`),
   tapePlace: (slug: string) => $<SVGGElement>(`[data-place="tape:${CSS.escape(slug)}"]`),
   tvInsert: () => $<SVGTextElement>('#tv-insert'),
   tvTitle: () => $<SVGTextElement>('#tv-title'),
@@ -62,6 +66,40 @@ export function setBoardItem(item: BoardItem | null): void {
   }
   fill(el.boardItemBody(), `template[data-board-content="${item}"]`);
   view.hidden = false;
+}
+
+/** Show the logbook page `id` and mark its tab (local UI state, no history entry). */
+export function showLogbookPage(id: string): void {
+  const view = el.drawerView();
+  for (const tab of view.querySelectorAll<HTMLElement>('[data-tab]')) tab.setAttribute('aria-selected', String(tab.dataset.tab === id));
+  for (const page of view.querySelectorAll<HTMLElement>('[data-page]')) page.hidden = page.dataset.page !== id;
+}
+
+export function setDrawer(which: DrawerId | null): void {
+  const view = el.drawerView();
+  if (!which) {
+    view.hidden = true;
+    return;
+  }
+  const wasOpen = !view.hidden && view.dataset.open === which;
+  for (const panel of view.querySelectorAll<HTMLElement>('[data-panel]')) panel.hidden = panel.dataset.panel !== which;
+  view.dataset.open = which;
+  if (!wasOpen) {
+    const first = view.querySelector<HTMLElement>('[data-tab]');
+    if (first?.dataset.tab) showLogbookPage(first.dataset.tab);
+  }
+  view.hidden = false;
+}
+
+export function setDrawerItem(id: string | null): void {
+  const view = el.drawerItemView();
+  if (!id) {
+    view.hidden = true;
+    return;
+  }
+  fill(el.drawerItemBody(), `template[data-drawer-item="${CSS.escape(id)}"]`);
+  view.hidden = false;
+  document.dispatchEvent(new CustomEvent('drawer:content', { detail: id }));
 }
 
 /** Tape leaves the pile and its title shows on the room TV (or the reverse). */

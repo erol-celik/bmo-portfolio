@@ -4,10 +4,11 @@ import {
   toSearch,
   transition,
   type BoardItem,
+  type DrawerId,
   type SceneEvent,
   type SceneState,
 } from '../lib/scene-state';
-import { setBoard, setBoardItem, setHologram, setInserted, setTv, tapeTitle } from './views';
+import { setBoard, setBoardItem, setDrawer, setDrawerItem, setHologram, setInserted, setTv, tapeTitle } from './views';
 
 export interface Animator {
   intro(): Promise<void>;
@@ -16,6 +17,8 @@ export interface Animator {
   eject(slug: string): Promise<void>;
   zoomTv(on: boolean, slug?: string): Promise<void>;
   zoomBoard(on: boolean, item?: BoardItem): Promise<void>;
+  /** Open (`on`) the drawer `which`, optionally with one item enlarged, or close everything. */
+  drawer(on: boolean, which?: DrawerId, item?: string): Promise<void>;
   /** Jump straight to "tape inserted, TV zoomed" (deep links). */
   restoreTv(slug: string): void;
 }
@@ -39,6 +42,10 @@ export const instantAnimator: Animator = {
   async zoomBoard(on, item) {
     setBoard(on);
     setBoardItem(on && item ? item : null);
+  },
+  async drawer(on, which, item) {
+    setDrawer(on && which ? which : null);
+    setDrawerItem(on && item ? item : null);
   },
   restoreTv(slug) {
     setInserted(slug, true, tapeTitle(slug));
@@ -69,6 +76,7 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
         if (prev.mode === 'intro') return;
         if (prev.mode === 'preview') await a.preview(null);
         if (prev.mode === 'board') await a.zoomBoard(false);
+        if (prev.mode === 'drawer') await a.drawer(false);
         return;
       case 'preview':
         await a.preview(next.slug);
@@ -95,6 +103,12 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
       case 'boardItem':
         await a.zoomBoard(true, next.item);
         return;
+      case 'drawer':
+        await a.drawer(true, next.drawer);
+        return;
+      case 'drawerItem':
+        await a.drawer(true, next.drawer, next.id);
+        return;
     }
   }
 
@@ -108,7 +122,9 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
     const opensLayer =
       (next.mode === 'preview' && prev.mode === 'idle') ||
       (next.mode === 'board' && prev.mode === 'idle') ||
-      next.mode === 'boardItem';
+      next.mode === 'boardItem' ||
+      (next.mode === 'drawer' && prev.mode === 'idle') ||
+      next.mode === 'drawerItem';
     if (opensLayer) history.pushState({ scene: true }, '', url(''));
     void run(prev, next, e);
     if (pendingClose && !isBusy(state)) {

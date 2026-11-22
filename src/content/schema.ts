@@ -92,6 +92,8 @@ export function makeLogbookSchema<I extends ZodTypeAny>(img: I) {
     .object({
       order: z.number().int(),
       org: localized,
+      /** short label for the logbook tab */
+      short: localized,
       role: localized,
       place: localized,
       date: z.string().regex(DATE, 'date must be YYYY, YYYY-MM or a range A/B'),

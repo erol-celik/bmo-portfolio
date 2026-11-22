@@ -3,17 +3,35 @@
 // TV 260×210 above it, antennas reach y≈-75. `#tv-screen` is the zoom target.
 import { ui } from '../../i18n/ui';
 const ink = '#5b412e';
+const drawers = [
+  { id: 'certificates', y: 234, grain: 'M30 248 Q 80 244 120 252', tilt: -4, label: ui.certificates, tag: ui.certificatesTag },
+  { id: 'internships', y: 300, grain: 'M190 318 Q 230 312 262 320', tilt: 3, label: ui.internships, tag: ui.internshipsTag },
+];
 ---
 <g id="tv">
-  <!-- dresser -->
-  <g>
+  <!-- dresser: both drawers are buttons (top = certificates, bottom = internships logbook) -->
+  <g id="dresser">
     <rect x="0" y="206" width="300" height="16" rx="4" fill="#9c6a45" stroke={ink} stroke-width="3" />
     <rect x="8" y="220" width="284" height="150" fill="#8a5a3b" stroke={ink} stroke-width="3" />
-    <rect x="22" y="234" width="256" height="56" rx="4" fill="#9c6a45" stroke={ink} stroke-width="2.5" />
-    <rect x="22" y="300" width="256" height="56" rx="4" fill="#9c6a45" stroke={ink} stroke-width="2.5" />
-    <path d="M30 248 Q 80 244 120 252 M150 318 Q 200 312 260 320" stroke="#b07d55" stroke-width="2" fill="none" />
-    <rect x="132" y="256" width="36" height="9" rx="4.5" fill="#d8b06a" stroke={ink} stroke-width="2" />
-    <rect x="132" y="322" width="36" height="9" rx="4.5" fill="#d8b06a" stroke={ink} stroke-width="2" />
+    {drawers.map((d) => (
+      <g id={`drawer-${d.id}`} class="drawer" data-drawer={d.id} role="button" tabindex="0" aria-label={`${d.label.tr} · ${d.label.en}`}>
+        <g class="drawer-front">
+          <rect x="22" y={d.y} width="256" height="56" rx="4" fill="#9c6a45" stroke={ink} stroke-width="2.5" />
+          <path d={d.grain} stroke="#b07d55" stroke-width="2" fill="none" />
+          <rect x="132" y={d.y + 22} width="36" height="9" rx="4.5" fill="#d8b06a" stroke={ink} stroke-width="2" />
+          <!-- a paper tag tied to the handle -->
+          <path d={`M166 ${d.y + 27} Q 174 ${d.y + 34} 180 ${d.y + 33}`} stroke="#6b4f3a" stroke-width="1.2" fill="none" />
+          <g transform={`rotate(${d.tilt} 210 ${d.y + 34})`}>
+            <rect x="180" y={d.y + 25} width="64" height="18" rx="1.5" fill="#f6ecd2" stroke="#b9a37a" stroke-width="1" />
+            <circle cx="184.5" cy={d.y + 34} r="1.6" fill="#b9a37a" />
+            <g font-family="Caveat, cursive" font-size="14" fill="#5b412e" text-anchor="middle">
+              <text class="l-tr" x="214" y={d.y + 38.5}>{d.tag.tr}</text>
+              <text class="l-en" x="214" y={d.y + 38.5}>{d.tag.en}</text>
+            </g>
+          </g>
+        </g>
+      </g>
+    ))}
     <path d="M20 370 L14 392 M280 370 L286 392" stroke={ink} stroke-width="7" stroke-linecap="round" />
   </g>
 

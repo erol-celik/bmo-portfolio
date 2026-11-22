@@ -4,6 +4,10 @@
     "tr": "Fakir Hausgeräte",
     "en": "Fakir Hausgeräte"
   },
+  "short": {
+    "tr": "Fakir",
+    "en": "Fakir"
+  },
   "role": {
     "tr": "Donanım Ar-Ge stajyeri",
     "en": "Hardware R&D intern"

@@ -32,6 +32,14 @@ export const ui = {
   role: { tr: 'Rolüm', en: 'My role' },
   tech: { tr: 'Teknolojiler', en: 'Tech' },
   date: { tr: 'Tarih', en: 'Date' },
+  certificates: { tr: 'Sertifikalar', en: 'Certificates' },
+  internships: { tr: 'Stajlar', en: 'Internships' },
+  /** handwritten tags on the dresser drawers */
+  certificatesTag: { tr: 'sertifikalar', en: 'certificates' },
+  internshipsTag: { tr: 'stajlar', en: 'internships' },
+  relatedTapes: { tr: 'İlgili kasetler', en: 'Related tapes' },
+  todo: { tr: 'Yapılacaklar', en: 'To do' },
+  language: { tr: 'Dil / Language', en: 'Language / Dil' },
 } satisfies Record<string, Localized>;
 
 export type UiKey = keyof typeof ui;

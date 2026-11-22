@@ -59,7 +59,7 @@ describe('drawer schemas', () => {
   const page = makeLogbookSchema(z.string());
   const validCert = { order: 1, title: L('t'), issuer: L('i'), kind: L('k'), date: '2026-07-16', image: 'x.jpg' };
   const validPage = {
-    order: 1, org: L('o'), role: L('r'), place: L('p'), date: '2026-08/2026-09',
+    order: 1, org: L('o'), short: L('s'), role: L('r'), place: L('p'), date: '2026-08/2026-09',
     points: { tr: ['a', 'b'], en: ['a', 'b'] },
   };
   test('accepts valid entries', () => {

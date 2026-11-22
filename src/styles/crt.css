@@ -257,3 +257,122 @@ button { font: inherit; color: inherit; }
 }
 
 #tv-view .tag-rec { color: #c0392b; text-shadow: none; }
+
+/* ───────────── dresser drawers ───────────── */
+#drawer-item-view {
+  display: grid;
+  place-items: center;
+  background: rgb(26 16 10 / 0.45);
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+/* buttons sit in the flow above the sheet, so they never cover it while scrolling */
+#drawer-view {
+  display: grid;
+  grid-template-rows: auto auto;
+  align-content: safe center;
+  justify-items: center;
+  background: rgb(26 16 10 / 0.45);
+  padding: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.drawer-sheet {
+  position: relative;
+  width: min(100%, 820px);
+  box-sizing: border-box;
+  font-family: var(--font-type);
+  color: var(--ink);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+}
+.drawer-sheet h2 { margin: 0 0 16px; font-family: var(--font-pixel); font-size: 16px; letter-spacing: 1px; }
+.drawer-buttons { grid-row: 1; width: min(100%, 820px); display: flex; justify-content: flex-end; gap: 10px; margin-bottom: 6px; }
+.drawer-sheet { grid-row: 2; }
+.drawer-buttons .paper-x { position: static; font-family: var(--font-pixel); font-size: 11px; }
+#drawer-item-view .paper-x { position: fixed; top: 16px; right: 16px; }
+
+/* manila folder with a tab on top */
+.folder {
+  margin-top: 26px;
+  padding: 26px 28px 30px;
+  background: #e8c98d linear-gradient(#efd6a3, #e2bf80);
+  border: 2px solid #b48c4f;
+  border-radius: 2px 6px 6px 6px;
+}
+.folder::before {
+  content: '';
+  position: absolute; left: -2px; top: -26px;
+  width: 36%; height: 26px;
+  background: #efd6a3; border: 2px solid #b48c4f; border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+.cert-pile { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 18px; }
+.cert-sheet {
+  display: flex; flex-direction: column; gap: 6px;
+  min-height: 118px; padding: 16px 14px 12px;
+  background: #fffdf6; border: 1px solid #ddd2b4; border-top: 6px solid #2f6b9a;
+  text-align: left; font: inherit; color: inherit; cursor: pointer;
+  box-shadow: 2px 4px 8px rgb(0 0 0 / 0.22);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.15s;
+}
+.cert-sheet strong { font-size: 16px; line-height: 1.3; }
+.cert-meta { font-size: 13px; color: var(--ink-soft); }
+.cert-sheet:hover, .cert-sheet:focus-visible { transform: rotate(0deg) scale(1.04); outline: 2px dashed var(--ink-soft); outline-offset: 3px; }
+.paper-big .cert-big.big { background: #fffdf6; }
+.paper-big .cert-big h2 { font-size: 15px; line-height: 1.5; }
+.paper-big .cert-big .cert-meta { margin: 0 0 6px; font-size: 15px; }
+.paper-big .cert-big img { display: block; width: 100%; height: auto; margin-top: 14px; border: 1px solid #ddd2b4; }
+
+/* stitched logbook with paper index tabs */
+.notebook {
+  margin-top: 34px;
+  padding: 26px 28px 28px 52px;
+  background:
+    linear-gradient(90deg, transparent 0 30px, #e2574c55 30px 32px, transparent 32px),
+    repeating-linear-gradient(#fbf6e6 0 29px, #cfdbe6 29px 30px);
+  border: 2px solid #c9b994;
+}
+.notebook::before {
+  /* the stitched spine */
+  content: '';
+  position: absolute; left: 10px; top: 14px; bottom: 14px; width: 0;
+  border-left: 3px dashed #8a6a4a;
+}
+.nb-tabs { position: absolute; left: 44px; right: 20px; top: -34px; display: flex; gap: 6px; }
+.nb-tab {
+  flex: 0 1 auto; min-width: 0; padding: 8px 12px 6px;
+  font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+  background: #f3dfae; border: 2px solid #c9b994; border-bottom: none; border-radius: 6px 6px 0 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transform: translateY(4px); transition: transform 0.15s;
+}
+.nb-tab:nth-child(2) { background: #d9eefc; }
+.nb-tab:nth-child(3) { background: #e3f0d2; }
+.nb-tab[aria-selected='true'] { transform: translateY(0); font-weight: bold; }
+.nb-tab:focus-visible { outline: 2px dashed var(--ink-soft); outline-offset: 2px; }
+.nb-page h3 { margin: 0; font-size: 19px; line-height: 30px; }
+.nb-org, .nb-when { margin: 0; line-height: 30px; font-size: 15px; }
+.nb-when { color: var(--ink-soft); }
+.nb-points { margin: 0 0 8px; padding-left: 20px; line-height: 30px; font-size: 15px; }
+.nb-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0 14px; }
+.nb-photo { margin: 0; padding: 6px 6px 10px; background: #fffdf6; box-shadow: 2px 4px 8px rgb(0 0 0 / 0.22); transform: rotate(-1.5deg); position: relative; }
+.nb-photo:nth-child(2) { transform: rotate(1.2deg); }
+.nb-photo::before {
+  /* a strip of tape */
+  content: ''; position: absolute; top: -8px; left: 50%; width: 46px; height: 16px; margin-left: -23px;
+  background: rgb(240 226 180 / 0.85); transform: rotate(-3deg);
+}
+.nb-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.nb-tapes { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; line-height: 30px; font-size: 15px; }
+.nb-tapes a { color: #2c5d8a; }
+
+@media (max-width: 640px) {
+  .folder { padding: 20px 16px 22px; }
+  .notebook { padding: 20px 14px 20px 38px; }
+  .notebook::before { left: 8px; }
+  .nb-tabs { left: 30px; right: 6px; }
+  .nb-tab { font-size: 12px; padding: 7px 8px 5px; }
+  .nb-photos { grid-template-columns: repeat(2, 1fr); }
+}
