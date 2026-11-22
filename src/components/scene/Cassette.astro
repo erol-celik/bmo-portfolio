@@ -4,6 +4,7 @@
 // through the plastic and the label, which is a light tint of the same colour rather than white.
 // Wrapped by a `[data-place]` group that sets its position and size for the current layout.
 import { FLOOR_SQUASH } from '../../lib/layout';
+import { mulberry32 } from '../../lib/rng';
 interface Props { slug: string; title: string; color: string; inProgress: boolean; rot: number }
 const { slug, title, color, inProgress, rot } = Astro.props;
 
@@ -22,17 +23,54 @@ const a = (-rot * Math.PI) / 180;
 const sx = 4 * Math.cos(a) - 7 * Math.sin(a);
 const sy = 4 * Math.sin(a) + 7 * Math.cos(a);
 const g = `tape-${slug}`;
+
+// Rug pile around the tape, so it sinks into the rug instead of floating over it. Tufts grow along
+// the edges that face the viewer (the front edge most, the sides less, none behind the tape): each
+// tuft roots just outside the edge and leans up over it. Drawn in screen space (after the turn and
+// the floor squash) so the fibres stand upright. Seeded by slug, so every build matches.
+const rnd = mulberry32([...slug].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7));
+const c = Math.cos((rot * Math.PI) / 180), s = Math.sin((rot * Math.PI) / 180);
+const toScreen = (x: number, y: number) => [x * c - y * s, (x * s + y * c) * FLOOR_SQUASH];
+const edges = [
+  { a: [-60, 38], b: [60, 38], n: [0, 1] },
+  { a: [60, -38], b: [60, 38], n: [1, 0] },
+  { a: [-60, -38], b: [-60, 38], n: [-1, 0] },
+  { a: [-60, -38], b: [60, -38], n: [0, -1] },
+];
+const tufts = edges.flatMap(({ a, b, n }) => {
+  const [nx, ny] = toScreen(n[0], n[1]);
+  const facing = ny / Math.hypot(nx, ny); // 1 = edge faces the viewer, -1 = hidden behind the tape
+  if (facing < -0.25) return [];
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  const count = Math.round((len / 2.2) * Math.min(1, facing + 0.4));
+  const nl = Math.hypot(nx, ny);
+  return Array.from({ length: count }, () => {
+    const t = 0.04 + rnd() * 0.92;
+    const [px, py] = toScreen(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+    const out = 0.5 + rnd() * 1.5;
+    const rx = px + (nx / nl) * out, ry = py + (ny / nl) * out + 1;
+    const h = 2.2 + rnd() * 2.6 * (0.6 + Math.max(0, facing) * 0.6);
+    const lean = (rnd() - 0.5) * 2.4;
+    const tip = [rx + lean, ry - h];
+    const mid = [rx + lean * 0.2, ry - h * 0.55];
+    return { d: `M${rx.toFixed(1)} ${ry.toFixed(1)} Q ${mid[0].toFixed(1)} ${mid[1].toFixed(1)} ${tip[0].toFixed(1)} ${tip[1].toFixed(1)}`, light: rnd() < 0.55 };
+  });
+});
 ---
 <g class="cassette" data-slug={slug} role="button" tabindex="0" aria-label={title}>
+  <defs>
+    <linearGradient id={`${g}-shell`} x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color={shellLight} /><stop offset="1" stop-color={shellDark} />
+    </linearGradient>
+  </defs>
+  <!-- the hollow the tape presses into the rug: a wide soft shadow and a dark rim right at its edges -->
+  <g class="tape-floor tape-shadow" transform={`scale(1 ${FLOOR_SQUASH}) rotate(${rot})`}>
+    <rect x={-64 + sx} y={-42 + sy} width="128" height="84" rx="12" fill="#3b2414" opacity="0.1" />
+    <rect x={-62 + sx * 0.6} y={-40 + sy * 0.6} width="124" height="80" rx="9" fill="#3b2414" opacity="0.14" />
+    <rect x={-61 + sx * 0.25} y={-39 + sy * 0.25} width="122" height="78" rx="7" fill="#2a170b" opacity="0.32" />
+  </g>
+  <g class="tape-body">
   <g transform={`scale(1 ${FLOOR_SQUASH}) rotate(${rot})`}>
-    <defs>
-      <linearGradient id={`${g}-shell`} x1="0" y1="0" x2="0.3" y2="1">
-        <stop offset="0" stop-color={shellLight} /><stop offset="1" stop-color={shellDark} />
-      </linearGradient>
-    </defs>
-    <!-- soft shadow on the rug -->
-    <rect x={-61 + sx} y={-39 + sy} width="122" height="78" rx="9" fill="#3b2414" opacity="0.13" />
-    <rect x={-60 + sx * 0.5} y={-38 + sy * 0.5} width="120" height="76" rx="7" fill="#3b2414" opacity="0.18" />
 
     <!-- plastic shell -->
     <rect x="-60" y="-38" width="120" height="76" rx="6" fill={`url(#${g}-shell)`} stroke={edge} stroke-width="1.4" />
@@ -71,5 +109,10 @@ const g = `tape-${slug}`;
         <text x="46" y="-28.2" font-family="VT323, monospace" font-size="8.5" fill="#fff" text-anchor="middle">REC</text>
       </g>
     )}
+  </g>
+  </g>
+  <!-- rug pile standing up over the tape's near edges -->
+  <g class="tape-floor tape-tufts" fill="none" stroke-width="1" stroke-linecap="round">
+    {tufts.map((f) => <path d={f.d} stroke={f.light ? '#efc38c' : '#b46c47'} stroke-opacity={f.light ? 0.85 : 0.55} />)}
   </g>
 </g>

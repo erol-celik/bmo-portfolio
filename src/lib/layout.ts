@@ -1,7 +1,16 @@
 import { mulberry32 } from './rng';
 
 /** A rectangle of floor in scene units; tapes keep their centres inside it and out of `avoid`. */
-export interface Area { x: number; y: number; w: number; h: number; avoid?: { x: number; y: number; w: number; h: number } }
+export interface Area {
+  x: number; y: number; w: number; h: number;
+  avoid?: { x: number; y: number; w: number; h: number };
+  /** Centres also stay inside this ellipse, so a whole tape lies on a round rug. */
+  within?: { cx: number; cy: number; rx: number; ry: number };
+  /** No tape may cover any part of another (needed where tapes are packed tight, as on a phone). */
+  noOverlap?: boolean;
+  /** No part of a tape may cover this box (checked with noOverlap, where a tape's turn is known first). */
+  clear?: { x: number; y: number; w: number; h: number };
+}
 /** Centre of a tape and its turn on the floor in degrees, in scene units. */
 export interface Slot { x: number; y: number; rot: number }
 
@@ -14,12 +23,28 @@ export const MIN_GAP = 0.8;
  * Where tapes may lie, in scene units: desktop on the rug right of the console, between the wall
  * and the bottom of the frame; mobile on the rug around the console.
  */
-export const AREA_DESKTOP: Area = { x: 585, y: 672, w: 750, h: 108 };
-export const AREA_MOBILE: Area = { x: 140, y: 1090, w: 620, h: 470, avoid: { x: 40, y: 1000, w: 420, h: 400 } };
+export const AREA_DESKTOP: Area = { x: 640, y: 672, w: 695, h: 108 }; // x: clear of the console's right hand
+/**
+ * The console's right hand, sitting and standing (Room.astro places the console), in scene units.
+ * No tape may lie over it, or the hand looks cut off.
+ */
+export const HAND_DESKTOP = { x: 514, y: 636, w: 24, h: 60 };
+export const HAND_MOBILE = { x: 354, y: 1180, w: 24, h: 62 };
+
 export const SCALE_DESKTOP = 1.05;
-export const SCALE_MOBILE = 1.3;
+export const SCALE_MOBILE = 1.18;
 /** The floor is seen at an angle: depth is drawn this much shorter than width. */
 export const FLOOR_SQUASH = 0.7;
+/** The round rug in the mobile room (Room.astro draws it from this). */
+export const RUG_MOBILE = { cx: 450, cy: 1380, rx: 440, ry: 225 };
+export const AREA_MOBILE: Area = {
+  x: 130, y: 1000, w: 630, h: 700, // x: inside the phone viewBox (40–860) by more than half a tape
+  avoid: { x: 40, y: 1000, w: 420, h: 400 },
+  // a whole tape (centre plus half a tape, turned at most MAX_ROT) stays on the rug
+  within: { cx: RUG_MOBILE.cx, cy: RUG_MOBILE.cy, rx: RUG_MOBILE.rx - 66 * SCALE_MOBILE, ry: RUG_MOBILE.ry - 42 * SCALE_MOBILE * FLOOR_SQUASH },
+  noOverlap: true,
+  clear: HAND_MOBILE,
+};
 export const MAX_ROT = 22;
 export const LAYOUT_SEED = 2026;
 /** Tapes whose centres lie closer than this many tape widths count as neighbours (for colours). */
@@ -29,6 +54,39 @@ export const MIN_COLOR_DIST = 110;
 
 /** Distance on the floor itself (depth unsquashed), so spacing looks even in perspective. */
 const floorDist = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, (a.y - b.y) / FLOOR_SQUASH);
+
+/** A tape's outline on screen: turned on the floor, then foreshortened, with a little margin. */
+function outline(t: Slot, scale: number): [number, number][] {
+  const r = (t.rot * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+  const hw = (CASSETTE_W / 2 + 4) * scale, hh = (CASSETTE_H / 2 + 4) * scale;
+  return ([[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]] as const).map(([x, y]) => [t.x + x * c - y * s, t.y + (x * s + y * c) * FLOOR_SQUASH]);
+}
+
+/** Whether two convex outlines overlap (separating-axis test). */
+function polysOverlap(pa: [number, number][], pb: [number, number][]): boolean {
+  for (const poly of [pa, pb])
+    for (let i = 0; i < poly.length; i++) {
+      const [x1, y1] = poly[i], [x2, y2] = poly[(i + 1) % poly.length];
+      const nx = y1 - y2, ny = x2 - x1;
+      const proj = (p: [number, number][]) => p.map(([x, y]) => x * nx + y * ny);
+      const A = proj(pa), B = proj(pb);
+      if (Math.max(...A) < Math.min(...B) || Math.max(...B) < Math.min(...A)) return false;
+    }
+  return true;
+}
+
+/** Whether two tapes cover each other on screen. */
+export function tapesOverlap(a: Slot, b: Slot, scale: number): boolean {
+  return polysOverlap(outline(a, scale), outline(b, scale));
+}
+
+/** Whether a tape covers any part of a box on screen. */
+export function tapeCoversBox(t: Slot, scale: number, k: { x: number; y: number; w: number; h: number }): boolean {
+  return polysOverlap(outline(t, scale), [[k.x, k.y], [k.x + k.w, k.y], [k.x + k.w, k.y + k.h], [k.x, k.y + k.h]]);
+}
+
+const anyOverlap = (slots: Slot[], scale: number) =>
+  slots.some((a, i) => slots.some((b, j) => j > i && tapesOverlap(a, b, scale)));
 
 /**
  * Scatters tapes over an area of rug the way they'd land if tossed there: each tape wants a
@@ -44,17 +102,23 @@ export function scatterCassettes(count: number, area: Area, scale: number, seed:
     const slots = toss(count, area, scale, seed + k * 7919);
     let gap = Infinity;
     for (let i = 0; i < slots.length; i++) for (let j = i + 1; j < slots.length; j++) gap = Math.min(gap, floorDist(slots[i], slots[j]));
-    if (gap >= minGap) return slots;
-    if (gap > bestGap) [best, bestGap] = [slots, gap];
+    const clear = !area.noOverlap || !anyOverlap(slots, scale);
+    if (gap >= minGap && clear) return slots;
+    if (clear && gap > bestGap) [best, bestGap] = [slots, gap];
+    if (!best.length) best = slots;
   }
   return best;
 }
 
 function toss(count: number, area: Area, scale: number, seed: number): Slot[] {
   const rnd = mulberry32(seed);
+  // with noOverlap the turn is known before the spot is chosen; a separate stream keeps other areas' tosses unchanged
+  const rotRnd = mulberry32(seed ^ 0x5bd1e995);
   const minGap = MIN_GAP * CASSETTE_W * scale;
   const inAvoid = (x: number, y: number) => {
     const a = area.avoid;
+    const e = area.within;
+    if (e && ((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 > 1) return true;
     return !!a && x > a.x && x < a.x + a.w && y > a.y && y < a.y + a.h;
   };
   const candidate = () => {
@@ -68,22 +132,26 @@ function toss(count: number, area: Area, scale: number, seed: number): Slot[] {
 
   const placed: Slot[] = [];
   for (let i = 0; i < count; i++) {
+    const rot0 = area.noOverlap ? Math.round((rotRnd() * 2 - 1) * MAX_ROT) : 0;
+    const clearOfBox = (c: { x: number; y: number }) => !area.clear || !tapeCoversBox({ ...c, rot: rot0 }, scale, area.clear);
+    const free = (c: { x: number; y: number }) =>
+      !area.noOverlap || (clearOfBox(c) && placed.every((s) => !tapesOverlap({ ...c, rot: rot0 }, s, scale)));
     const want = minGap * (1 + rnd() * 0.55);
     let pick: { x: number; y: number } | null = null;
     for (let t = 0; t < 80 && !pick; t++) {
       const c = candidate();
-      if (room(c, placed) >= want) pick = c;
+      if (room(c, placed) >= want && free(c)) pick = c;
     }
     if (!pick) {
-      // crowded: take the roomiest of many tries
+      // crowded: take the roomiest of many tries (one that covers no other tape, if any does)
       let best = candidate();
       for (let t = 0; t < 400; t++) {
         const c = candidate();
-        if (room(c, placed) > room(best, placed)) best = c;
+        if ((free(c) && !free(best)) || (free(c) === free(best) && room(c, placed) > room(best, placed))) best = c;
       }
       pick = best;
     }
-    placed.push({ x: pick.x, y: pick.y, rot: Math.round((rnd() * 2 - 1) * MAX_ROT) });
+    placed.push({ x: pick.x, y: pick.y, rot: area.noOverlap ? rot0 : Math.round((rnd() * 2 - 1) * MAX_ROT) });
   }
   return placed;
 }

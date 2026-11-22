@@ -3,7 +3,7 @@ import type { Localized } from '../content/schema';
 const same = (s: string): Localized => ({ tr: s, en: s });
 
 export const ui = {
-  insertCassette: same('INSERT CASSETTE_'),
+  insertCassette: { tr: 'KASET TAK_', en: 'INSERT CASSETTE_' },
   pickTape: { tr: 'bir kaset seç', en: 'pick a tape' },
   play: same('▶ PLAY'),
   close: { tr: 'Kapat', en: 'Close' },

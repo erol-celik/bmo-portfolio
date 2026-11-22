@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import fs from 'node:fs';
 import {
   AREA_DESKTOP as DESKTOP, AREA_MOBILE as MOBILE, CASSETTE_W, colorDistance, FLOOR_SQUASH, MAX_ROT, MIN_COLOR_DIST, MIN_GAP, NEIGHBOUR,
-  SCALE_DESKTOP, SCALE_MOBILE, assignColors, scatterCassettes,
+  RUG_MOBILE, SCALE_DESKTOP, SCALE_MOBILE, assignColors, tapesOverlap, scatterCassettes, HAND_DESKTOP, HAND_MOBILE, tapeCoversBox,
 } from '../../src/lib/layout';
 import { mulberry32, rollStatic, STATIC_CHANCE } from '../../src/lib/rng';
 
@@ -35,6 +35,37 @@ describe('scatterCassettes', () => {
         for (let j = i + 1; j < count; j++)
           expect(floorDist(slots[i], slots[j]), `count ${count}: ${i}-${j}`).toBeGreaterThanOrEqual(MIN_GAP * CASSETTE_W * scale);
     }
+  });
+
+  test('mobile: every tape lies wholly on the round rug', () => {
+    const e = MOBILE.within!;
+    for (let count = 1; count <= 12; count++)
+      for (const s of scatterCassettes(count, MOBILE, SCALE_MOBILE, 2026))
+        expect(((s.x - e.cx) / e.rx) ** 2 + ((s.y - e.cy) / e.ry) ** 2, `count ${count}`).toBeLessThanOrEqual(1);
+    expect(e.rx).toBeLessThan(RUG_MOBILE.rx - (CASSETTE_W / 2) * SCALE_MOBILE);
+  });
+
+  test('mobile: no tape covers another, so every label stays readable', () => {
+    for (let count = 1; count <= 12; count++) {
+      const slots = scatterCassettes(count, MOBILE, SCALE_MOBILE, 2026);
+      for (let i = 0; i < count; i++)
+        for (let j = i + 1; j < count; j++) expect(tapesOverlap(slots[i], slots[j], SCALE_MOBILE), `count ${count}: ${i}-${j}`).toBe(false);
+    }
+  });
+
+  test.each([
+    ['desktop', DESKTOP, SCALE_DESKTOP, HAND_DESKTOP],
+    ['mobile', MOBILE, SCALE_MOBILE, HAND_MOBILE],
+  ] as const)("%s: no tape lies over the console's hand", (_n, area, scale, hand) => {
+    for (let count = 1; count <= 12; count++)
+      for (const s of scatterCassettes(count, area, scale, 2026)) {
+        expect(tapeCoversBox(s, scale, hand), `count ${count}: tape at ${s.x.toFixed(0)},${s.y.toFixed(0)}`).toBe(false);
+      }
+  });
+
+  test('tapesOverlap: side by side apart is clear, on top of each other is not', () => {
+    expect(tapesOverlap({ x: 0, y: 0, rot: 0 }, { x: 200, y: 0, rot: 0 }, 1)).toBe(false);
+    expect(tapesOverlap({ x: 0, y: 0, rot: 0 }, { x: 100, y: 20, rot: 15 }, 1)).toBe(true);
   });
 
   test('gaps between neighbours vary: some tapes lie close, others further apart', () => {

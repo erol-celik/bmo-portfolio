@@ -4,7 +4,7 @@
 // interactive / animated object exists once inside a `[data-place]` group
 // whose transform the inline script sets for the current layout.
 import { getCollection } from 'astro:content';
-import { AREA_DESKTOP as AREA_D, AREA_MOBILE as AREA_M, assignColors, CASSETTE_W, LAYOUT_SEED, NEIGHBOUR, SCALE_DESKTOP as SCALE_D, SCALE_MOBILE as SCALE_M, scatterCassettes } from '../../lib/layout';
+import { AREA_DESKTOP as AREA_D, AREA_MOBILE as AREA_M, assignColors, CASSETTE_W, LAYOUT_SEED, NEIGHBOUR, RUG_MOBILE as RUG_M, SCALE_DESKTOP as SCALE_D, SCALE_MOBILE as SCALE_M, scatterCassettes } from '../../lib/layout';
 import { mulberry32 } from '../../lib/rng';
 import Bmo from './Bmo.astro';
 import Tv from './Tv.astro';
@@ -89,6 +89,12 @@ const rugMotifs = (cx: number, cy: number, rx: number, ry: number, n: number) =>
     const x = cx + rx * Math.cos(t), y = cy + ry * Math.sin(t);
     return `M${(x - 7).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y - 5).toFixed(1)} L${(x + 7).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y + 5).toFixed(1)} Z`;
   });
+// Rug pile: short upright fibres, light and dark, seeded so the tile is the same every build.
+const pileRnd = mulberry32(57);
+const pile = Array.from({ length: 34 }, () => {
+  const x = pileRnd() * 36, y = 3 + pileRnd() * 24, h = 2.5 + pileRnd() * 3, lean = (pileRnd() - 0.5) * 2.4;
+  return { d: `M${x.toFixed(1)} ${y.toFixed(1)} q ${(lean * 0.3).toFixed(1)} ${(-h * 0.6).toFixed(1)} ${lean.toFixed(1)} ${(-h).toFixed(1)}`, light: pileRnd() < 0.5 };
+});
 const fringe = (x: number, cy: number, dir: number) =>
   Array.from({ length: 9 }, (_, i) => `M${x} ${cy - 40 + i * 10} l${dir * 18} ${(i - 4) * 2}`);
 // Ivy: one unbroken stem along the ceiling arch with leaves on alternating sides (thinner over the
@@ -141,6 +147,9 @@ const P = layouts.desktop.places;
       <rect width="48" height="48" fill="#efd9b7" />
       <rect x="0" width="14" height="48" fill="#ead0aa" />
       <circle cx="31" cy="12" r="2" fill="#e3c497" /><circle cx="31" cy="36" r="2" fill="#e3c497" />
+    </pattern>
+    <pattern id="rug-pile" width="36" height="28" patternUnits="userSpaceOnUse">
+      {pile.map((f) => <path d={f.d} stroke={f.light ? '#fbe2bb' : '#8e4a30'} stroke-opacity={f.light ? 0.4 : 0.22} stroke-width="1.3" stroke-linecap="round" fill="none" />)}
     </pattern>
     <pattern id="planks" width="220" height="44" patternUnits="userSpaceOnUse">
       <rect width="220" height="44" fill="#b98559" />
@@ -279,6 +288,7 @@ const P = layouts.desktop.places;
     <ellipse cx="900" cy="735" rx="622" ry="90" fill="#dfa06c" />
     <ellipse cx="900" cy="735" rx="560" ry="72" fill="#c9784f" />
     <ellipse cx="900" cy="735" rx="528" ry="60" fill="#e6b27c" />
+    <ellipse cx="900" cy="735" rx="650" ry="104" fill="url(#rug-pile)" />
     <ellipse cx="900" cy="735" rx="650" ry="104" fill="url(#rug-shade)" />
     {rugMotifs(900, 735, 591, 81, 46).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
     {fringe(250, 735, -1).concat(fringe(1550, 735, 1)).map((f) => <path d={f} stroke="#e8c79a" stroke-width="3" stroke-linecap="round" />)}
@@ -304,12 +314,13 @@ const P = layouts.desktop.places;
     <use href="#lantern-art" x="548" y="300" />
     <path d={lightString(C_M, 20)} stroke="#5a4030" stroke-width="2" fill="none" />
     {lightsM.map((l) => <g><circle cx={l.x} cy={l.y} r="11" fill={l.c} opacity="0.25" /><circle cx={l.x} cy={l.y} r="5" fill={l.c} stroke={ink} stroke-width="1.2" /></g>)}
-    <ellipse cx="450" cy="1395" rx="440" ry="205" fill="#b8634a" />
-    <ellipse cx="450" cy="1395" rx="414" ry="188" fill="#dfa06c" />
-    <ellipse cx="450" cy="1395" rx="364" ry="158" fill="#c9784f" />
-    <ellipse cx="450" cy="1395" rx="336" ry="140" fill="#e6b27c" />
-    <ellipse cx="450" cy="1395" rx="440" ry="205" fill="url(#rug-shade)" />
-    {rugMotifs(450, 1395, 389, 173, 36).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx} ry={RUG_M.ry} fill="#b8634a" />
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx - 26} ry={RUG_M.ry - 17} fill="#dfa06c" />
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx - 76} ry={RUG_M.ry - 47} fill="#c9784f" />
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx - 104} ry={RUG_M.ry - 65} fill="#e6b27c" />
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx} ry={RUG_M.ry} fill="url(#rug-pile)" />
+    <ellipse cx={RUG_M.cx} cy={RUG_M.cy} rx={RUG_M.rx} ry={RUG_M.ry} fill="url(#rug-shade)" />
+    {rugMotifs(RUG_M.cx, RUG_M.cy, RUG_M.rx - 51, RUG_M.ry - 32, 36).map((m) => <path d={m} fill="#8e4e3c" opacity="0.7" />)}
     <ellipse cx="630" cy="1002" rx="190" ry="14" fill="url(#soft-shadow)" />
     <use href="#table-art" x="96" y="860" />
     <ellipse cx="186" cy="1006" rx="100" ry="10" fill="url(#soft-shadow)" />
@@ -322,8 +333,17 @@ const P = layouts.desktop.places;
     <g data-place="radio" transform={P.radio}><Radio /></g>
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
-    <path class="bmo-cable bg" data-for="desktop" d="M489 569 C 545 690, 640 660, 662 540 S 672 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
-    <path class="bmo-cable bg" data-for="mobile" d="M329 1114 C 390 1160, 450 1110, 458 1000 S 466 770, 487 757" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="desktop" d="M517 569 C 565 690, 640 660, 662 540 S 672 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <path class="bmo-cable bg" data-for="mobile" d="M357 1114 C 410 1160, 450 1110, 458 1000 S 466 770, 487 757" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+    <!-- before the intro: the cable runs from the TV and lies on the floor, its plug where the console's hand will find it -->
+    <g class="cable-loose bg" data-for="desktop" opacity="0">
+      <path d="M697 378 C 668 384, 664 520, 672 596 S 600 716, 560 712 S 522 702, 511 701" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+      <rect x="497" y="695" width="14" height="12" rx="2.5" fill="#3a3a3a" stroke="#1f1f1f" stroke-width="1.5" /><path d="M500 698 H508" stroke="#777" stroke-width="1.2" stroke-linecap="round" />
+    </g>
+    <g class="cable-loose bg" data-for="mobile" opacity="0">
+      <path d="M487 758 C 462 764, 458 900, 466 990 S 430 1200, 395 1236 S 360 1247, 351 1246" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
+      <rect x="337" y="1240" width="14" height="12" rx="2.5" fill="#3a3a3a" stroke="#1f1f1f" stroke-width="1.5" /><path d="M340 1243 H348" stroke="#777" stroke-width="1.2" stroke-linecap="round" />
+    </g>
 
     <g data-place="bmo" transform={P.bmo}><Bmo /></g>
 

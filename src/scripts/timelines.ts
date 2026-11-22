@@ -15,6 +15,11 @@ const SHOULDER_R = '138 92';
 const SIT_LEG = 48;
 const SIT_DROP = 22;
 const ARM_REST = 18;
+/** Arm turns: down to the plug lying beside the console, and up to the port on its side. */
+const ARM_PICK = 5;
+const ARM_PORT = -111;
+/** The hand, in the right arm's own space. */
+const HAND = { x: 162, y: 130 };
 
 const q = <T extends Element = SVGGraphicsElement>(s: string) => document.querySelector<T>(s)!;
 
@@ -47,7 +52,9 @@ export function createGsapAnimator(npc: Npc): Animator {
   const legR = q('#bmo-leg-r');
   const armL = q('#bmo-arm-l');
   const armR = q('#bmo-arm-r');
-  const cables = document.querySelectorAll('.bmo-cable');
+  const cables = document.querySelectorAll<SVGPathElement>('.bmo-cable');
+  const looseCables = document.querySelectorAll<SVGGElement>('.cable-loose');
+  const bmoPlug = q('#bmo-plug');
   const camera = q('#camera');
   const tvGlow = q('#tv-glow');
   const tvInsert = q('#tv-insert');
@@ -66,6 +73,30 @@ export function createGsapAnimator(npc: Npc): Animator {
   set(armL, { rotation: ARM_REST, svgOrigin: SHOULDER_L });
   set(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R });
   set(body, { y: SIT_DROP });
+
+  // The cable is drawn for the sitting pose. Its console end rides on the plug, so whenever the body
+  // moves (standing, sitting, hopping, shaking) the start point and first control point shift with it.
+  const CABLE_HEAD = /^M\s*(-?[\d.]+)[\s,]+(-?[\d.]+)\s*C\s*(-?[\d.]+)[\s,]+(-?[\d.]+)/;
+  const cableRest = [...cables].map((c) => {
+    const d = c.getAttribute('d')!;
+    const [head, x, y, cx, cy] = d.match(CABLE_HEAD)!;
+    return { tail: d.slice(head.length), x: +x, y: +y, cx: +cx, cy: +cy };
+  });
+  let lastBody = `0,${SIT_DROP}`;
+  gsap.ticker.add(() => {
+    const bx = Number(gsap.getProperty(body, 'x')), by = Number(gsap.getProperty(body, 'y'));
+    const key = `${bx},${by}`;
+    if (key === lastBody) return;
+    lastBody = key;
+    // the body's move, from the sitting pose, in camera units (only the place's scale matters)
+    const m = camera.getCTM()!.inverse().multiply(bmo.getCTM()!);
+    const lx = bx, ly = by - SIT_DROP;
+    const dx = m.a * lx + m.c * ly, dy = m.b * lx + m.d * ly;
+    cables.forEach((c, i) => {
+      const r = cableRest[i];
+      c.setAttribute('d', `M${r.x + dx} ${r.y + dy} C ${r.cx + dx} ${r.cy + dy}${r.tail}`);
+    });
+  });
 
   const startBlink = () => {
     blink?.kill();
@@ -120,9 +151,14 @@ export function createGsapAnimator(npc: Npc): Animator {
     const place = el.tapePlace(slug)!;
     const clone = place.cloneNode(true) as SVGGElement;
     clone.removeAttribute('data-place');
+    // GSAP bookkeeping must not travel with the copy: a stale svg origin sends it to the wrong spot
+    clone.removeAttribute('data-svg-origin');
+    clone.removeAttribute('style');
     clone.style.visibility = '';
     clone.setAttribute('aria-hidden', 'true');
     clone.querySelector('.cassette')?.removeAttribute('tabindex');
+    // the rug's hollow and pile stay behind on the floor
+    clone.querySelectorAll('.tape-floor').forEach((n) => n.remove());
     clone.style.pointerEvents = 'none';
     camera.appendChild(clone);
     return { place, clone };
@@ -130,40 +166,86 @@ export function createGsapAnimator(npc: Npc): Animator {
 
   const slotPoint = () => inCamera(q('#bmo-slot'), 51, 107.5);
 
+  /**
+   * While the console lifts the plug from the floor to its port, the loose cable (drawn from the TV
+   * jack to the floor) is turned and scaled about the jack so its plug end follows the hand.
+   * Returns a stop function.
+   */
+  function looseFollowsHand() {
+    const loose = [...looseCables].find((c) => getComputedStyle(c).display !== 'none');
+    const path = loose?.querySelector('path');
+    if (!loose || !path) return () => {};
+    const jack = path.getPointAtLength(0);
+    const end = path.getPointAtLength(path.getTotalLength());
+    const a0 = Math.atan2(end.y - jack.y, end.x - jack.x);
+    const l0 = Math.hypot(end.x - jack.x, end.y - jack.y);
+    const grip = inCamera(armR, HAND.x, HAND.y);
+    // keep the cable as thick on screen as at rest while it is scaled
+    path.style.strokeWidth = `${parseFloat(getComputedStyle(path).strokeWidth) * path.getScreenCTM()!.a}px`;
+    path.setAttribute('vector-effect', 'non-scaling-stroke');
+    const follow = () => {
+      const h = inCamera(armR, HAND.x, HAND.y);
+      const x = end.x + h.x - grip.x, y = end.y + h.y - grip.y;
+      set(loose, {
+        svgOrigin: `${jack.x} ${jack.y}`,
+        rotation: ((Math.atan2(y - jack.y, x - jack.x) - a0) * 180) / Math.PI,
+        scale: Math.hypot(x - jack.x, y - jack.y) / l0,
+      });
+    };
+    gsap.ticker.add(follow);
+    return () => {
+      gsap.ticker.remove(follow);
+      set(loose, { rotation: 0, scale: 1 });
+      path.removeAttribute('vector-effect');
+      path.style.strokeWidth = '';
+    };
+  }
+
   return {
     async intro() {
+      let stopFollow = () => {};
       const visits = readVisits();
       bumpVisits(visits);
       const first = visits === 0;
       document.documentElement.classList.remove('intro-pending');
       const t = timeline();
+      // The cable runs from the TV and lies on the floor; the console sits down beside its plug,
+      // picks it up and plugs it into its own port, and the TV powers on.
       t.set(bmo, { opacity: 0, x: first ? -150 : 0 })
         .set(cables, { opacity: 0 })
+        .set(bmoPlug, { opacity: 0 })
+        .set(looseCables, { opacity: 1, rotation: 0, scale: 1 })
         .set([tvGlow, tvInsert, tvBoot], { opacity: 0 })
         .set([legL, legR], { rotation: 0 })
         .set(body, { y: 0 })
         .call(() => npc.setMood('happy'))
-        .to(bmo, { opacity: 1, duration: 0.2 })
-        // wave
-        .to(armR, { rotation: -125, svgOrigin: SHOULDER_R, duration: 0.18, ease: 'power2.out' })
-        .to(armR, { rotation: -85, svgOrigin: SHOULDER_R, duration: 0.12, repeat: first ? 3 : 1, yoyo: true, ease: 'sine.inOut' })
-        .to(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R, duration: 0.15 });
+        .to(bmo, { opacity: 1, duration: 0.2 });
       if (first) {
-        t.to(bmo, { x: 0, duration: 0.6, ease: 'sine.inOut' })
+        // wave, then walk in
+        t.to(armR, { rotation: -125, svgOrigin: SHOULDER_R, duration: 0.18, ease: 'power2.out' })
+          .to(armR, { rotation: -85, svgOrigin: SHOULDER_R, duration: 0.12, repeat: 3, yoyo: true, ease: 'sine.inOut' })
+          .to(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R, duration: 0.15 })
+          .to(bmo, { x: 0, duration: 0.6, ease: 'sine.inOut' })
           .to(body, { keyframes: [{ y: -4 }, { y: 0 }, { y: -4 }, { y: 0 }], duration: 0.6 }, '<')
           .to(legL, { rotation: 14, svgOrigin: HIP_L, duration: 0.15, repeat: 3, yoyo: true }, '<')
           .to(legR, { rotation: 14, svgOrigin: HIP_R, duration: 0.15, repeat: 3, yoyo: true }, '<');
       }
-      t.to(armR, { rotation: -55, svgOrigin: SHOULDER_R, duration: 0.12 })
-        .to(cables, { opacity: 1, duration: 0.18 }, '<')
-        .to(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R, duration: 0.12 })
-        .to(tvGlow, { opacity: 1, duration: 0.2 }, '<')
-        .call(() => sfx('tvOn'), '<');
+      sit(t, undefined, 0.28);
+      t.to(armR, { rotation: ARM_PICK, svgOrigin: SHOULDER_R, duration: 0.18, ease: 'power2.out' })
+        .call(() => { stopFollow = looseFollowsHand(); })
+        .to(armR, { rotation: ARM_PORT, svgOrigin: SHOULDER_R, duration: first ? 0.45 : 0.35, ease: 'power2.inOut' })
+        .call(() => stopFollow())
+        // click: the plug goes in, and the TV gets power
+        .set(looseCables, { opacity: 0 })
+        .set([bmoPlug, ...cables], { opacity: 1 })
+        .to(body, { x: -3, duration: 0.05, yoyo: true, repeat: 1 })
+        .to(tvGlow, { opacity: 1, duration: 0.2 })
+        .call(() => sfx('tvOn'), '<')
+        .to(armR, { rotation: -ARM_REST, svgOrigin: SHOULDER_R, duration: 0.2 }, '<');
       if (first) {
         t.to(tvBoot, { opacity: 1, duration: 0.05 }).to(tvBoot, { opacity: 0, duration: 0.08 }, '+=0.5');
       }
       t.to(tvInsert, { opacity: 1, duration: 0.12 });
-      sit(t, '<', 0.28);
       t.call(() => npc.setMood('idle'));
       await t.done();
       startBlink();
@@ -235,7 +317,12 @@ export function createGsapAnimator(npc: Npc): Animator {
     async eject(slug) {
       const place = el.tapePlace(slug)!;
       const { clone } = flyingClone(slug);
-      const home = { x: gsap.getProperty(place, 'x'), y: gsap.getProperty(place, 'y'), rotation: gsap.getProperty(place, 'rotation'), scale: gsap.getProperty(place, 'scaleX') };
+      // the copy is made at the tape's resting spot; keep it unseen until it pops out of the slot
+      set(clone, { opacity: 0 });
+      // Read the tape's spot from its SVG transform, not through GSAP: gsap.getProperty would tag the
+      // resting tape with GSAP state that the next flying copy then inherits.
+      const m = place.transform.baseVal.consolidate()?.matrix ?? new DOMMatrix();
+      const home = { x: m.e, y: m.f, rotation: (Math.atan2(m.b, m.a) * 180) / Math.PI, scale: Math.hypot(m.a, m.b) };
       const from = slotPoint();
       const t = timeline();
       t.to(tvTitle, { opacity: 0, duration: 0.1 })
@@ -311,7 +398,8 @@ export function createGsapAnimator(npc: Npc): Animator {
 
     restoreTv(slug) {
       document.documentElement.classList.remove('intro-pending');
-      set(cables, { opacity: 1 });
+      set([bmoPlug, ...cables], { opacity: 1 });
+      set(looseCables, { opacity: 0 });
       set(tvGlow, { opacity: 1 });
       set([legL, legR], { rotation: 0 });
       set(body, { y: 0 });

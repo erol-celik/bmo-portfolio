@@ -33,12 +33,15 @@ html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
 /* interactive objects */
 .cassette, #corkboard, #radio, #lang-switch { cursor: pointer; outline: none; }
 /* a tape lifts a little off the rug under the pointer or keyboard focus */
-.cassette { transition: transform 0.15s ease-out; }
-.cassette:focus-visible { transform: translateY(-7px); }
-@media (prefers-reduced-motion: reduce) { .cassette { transition-duration: 0s; } }
+/* only the tape rises; its hollow and the rug pile stay on the floor, so it pulls out of the rug */
+.tape-body, .tape-shadow { transition: transform 0.15s ease-out, opacity 0.15s ease-out; }
+.cassette:focus-visible .tape-body { transform: translateY(-7px); }
+.cassette:focus-visible .tape-shadow { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .tape-body, .tape-shadow { transition-duration: 0s; } }
 /* The glow switches instantly: animating filter would repaint every frame. */
 @media (hover: hover) {
-  .cassette:hover { transform: translateY(-7px); }
+  .cassette:hover .tape-body { transform: translateY(-7px); }
+  .cassette:hover .tape-shadow { opacity: 0.6; }
   .cassette:hover, #corkboard:hover, #radio:hover, #lang-switch:hover { filter: drop-shadow(0 0 6px var(--glow)); }
 }
 .cassette:focus-visible, #corkboard:focus-visible, #radio:focus-visible, #lang-switch:focus-visible {
@@ -60,6 +63,8 @@ footer.fan-note {
 /* before the intro timeline takes over */
 html.intro-pending #bmo,
 html.intro-pending .bmo-cable,
+html.intro-pending .cable-loose,
+html.intro-pending #bmo-plug,
 html.intro-pending #tv-insert,
 html.intro-pending #tv-glow { opacity: 0; }
 

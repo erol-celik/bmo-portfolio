@@ -8,7 +8,6 @@ const BORED_AFTER_MS = 20_000;
 /** How far the pupils may travel inside the screen, in the console's local units. */
 const EYE_X = 6;
 const EYE_Y = 4.5;
-const DANCE_ORIGIN = '70 205';
 
 /** Pupil offset for a pointer at (dx, dy) px from the eyes: follows the direction, eases off with distance. */
 export function eyeOffset(dx: number, dy: number): [number, number] {
@@ -18,11 +17,10 @@ export function eyeOffset(dx: number, dy: number): [number, number] {
   return [(dx / d) * EYE_X * k, (dy / d) * EYE_Y * k];
 }
 
-/** The little console's face: moods, blinking, glances, following the pointer, dancing to music. */
+/** The little console's face: moods, blinking, glances, following the pointer, notes while music plays. */
 export function createNpc(root: SVGElement) {
   const faces = [...root.querySelectorAll<SVGGElement>('[data-face]')];
   const eyes = root.querySelector<SVGGElement>('#bmo-eyes');
-  const dancer = root.querySelector<SVGGElement>('#bmo-dance');
   const notes = [...root.querySelectorAll<SVGGElement>('.bmo-note')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let mood: Mood = 'idle';
@@ -34,7 +32,7 @@ export function createNpc(root: SVGElement) {
   let following = true;
   let frame = 0;
   let pointer: { x: number; y: number } | null = null;
-  let dance: ReturnType<typeof timeline> | null = null;
+  let melody: ReturnType<typeof timeline> | null = null;
 
   const scene = () => document.documentElement.dataset.scene ?? 'idle';
   const show = (face: string) => {
@@ -85,10 +83,10 @@ export function createNpc(root: SVGElement) {
     if (!frame) frame = requestAnimationFrame(track);
   }
 
-  function startDance() {
-    if (dance || reduced.matches || !dancer) return;
+  /** Notes drift up around the console while music plays; the console itself stays put. */
+  function startNotes() {
+    if (melody || reduced.matches) return;
     const tl = timeline({ repeat: -1 });
-    tl.fromTo(dancer, { rotation: -4, svgOrigin: DANCE_ORIGIN }, { rotation: 4, svgOrigin: DANCE_ORIGIN, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 });
     notes.forEach((n, i) => {
       tl.fromTo(
         n,
@@ -102,27 +100,26 @@ export function createNpc(root: SVGElement) {
         i * 0.45,
       );
     });
-    dance = tl;
+    melody = tl;
   }
 
-  function stopDance() {
-    if (!dance) return;
-    dance.tl.kill();
-    dance = null;
-    if (dancer) to(dancer, { rotation: 0, svgOrigin: DANCE_ORIGIN, duration: 0.25, ease: 'power2.out' });
+  function stopNotes() {
+    if (!melody) return;
+    melody.tl.kill();
+    melody = null;
     set(notes, { opacity: 0 });
   }
 
-  /** Dance only while the room itself is on screen. */
-  function syncDance() {
-    if (music && scene() === 'idle') startDance();
-    else stopDance();
+  /** Notes only while the room itself is on screen. */
+  function syncNotes() {
+    if (music && scene() === 'idle') startNotes();
+    else stopNotes();
   }
 
   function onMusic(e: Event) {
     music = (e as CustomEvent<boolean>).detail;
     if (scene() === 'idle') setMood(restingMood());
-    syncDance();
+    syncNotes();
   }
 
   function scheduleBlink() {
@@ -151,7 +148,7 @@ export function createNpc(root: SVGElement) {
       setMood(restingMood());
       lookAt('viewer');
     }
-    syncDance();
+    syncNotes();
   }
 
   function onHover(e: Event) {
@@ -179,7 +176,7 @@ export function createNpc(root: SVGElement) {
     window.clearTimeout(glanceTimer);
     cancelAnimationFrame(frame);
     frame = 0;
-    stopDance();
+    stopNotes();
     for (const ev of ['pointerdown', 'pointermove', 'keydown']) removeEventListener(ev, poke);
     removeEventListener('pointermove', onPointer);
     document.removeEventListener('pointerover', onHover);

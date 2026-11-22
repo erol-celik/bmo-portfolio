@@ -39,6 +39,63 @@ test.describe('scene flow', () => {
     expect(new URL(page.url()).search).toBe('');
   });
 
+  test('the same tape played again flies into the slot, and the eject copy never flashes at home', async ({ page }) => {
+    await openRoom(page);
+    // Track how close the flying copy of the tape gets to the console's slot during each insert.
+    await page.evaluate(() => {
+      const w = window as unknown as { __near: number[]; __shown: number[] };
+      w.__near = [];
+      w.__shown = [];
+      const slot = document.getElementById('bmo-slot')!;
+      const camera = document.getElementById('camera')!;
+      new MutationObserver((muts) => {
+        for (const m of muts)
+          for (const n of m.addedNodes) {
+            if (!(n instanceof SVGGElement) || n.getAttribute('aria-hidden') !== 'true') continue;
+            const i = w.__near.push(Infinity) - 1;
+            // how visible the copy is on the first frame it exists
+            requestAnimationFrame(() => (w.__shown[i] = Number(getComputedStyle(n).opacity)));
+            const tick = () => {
+              if (!n.isConnected) return;
+              const a = n.getBoundingClientRect(), s = slot.getBoundingClientRect();
+              const d = Math.hypot(a.x + a.width / 2 - (s.x + s.width / 2), a.y + a.height / 2 - (s.y + s.height / 2));
+              w.__near[i] = Math.min(w.__near[i], d);
+              requestAnimationFrame(tick);
+            };
+            tick();
+          }
+      }).observe(camera, { childList: true });
+    });
+    for (let round = 0; round < 2; round++) {
+      await cassette(page, tape.slug).click();
+      await page.locator('#holo-play').click();
+      await expect(page.locator('html')).toHaveAttribute('data-scene', 'tv');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('html')).toHaveAttribute('data-scene', 'idle');
+    }
+    const { near, shown } = await page.evaluate(() => {
+      const w = window as unknown as { __near: number[]; __shown: number[] };
+      return { near: w.__near, shown: w.__shown };
+    });
+    // two rounds, each with an insert and an eject copy; the insert copies must reach the slot
+    expect(near.length).toBe(4);
+    expect(near[0]).toBeLessThan(40);
+    expect(near[2]).toBeLessThan(40);
+    // an eject copy is born at the tape's resting spot and must not flash there before leaving the slot
+    expect(shown[1]).toBe(0);
+    expect(shown[3]).toBe(0);
+    await expect(page.locator(`[data-place="tape:${tape.slug}"]`)).not.toHaveAttribute('data-svg-origin', /.*/);
+  });
+
+  test('the tv prompt follows the language switch', async ({ page }) => {
+    await openRoom(page, 'tr');
+    await expect(page.locator('#tv-insert .l-tr')).toBeVisible();
+    await expect(page.locator('#tv-insert .l-en')).toBeHidden();
+    await page.locator('#lang-switch').click();
+    await expect(page.locator('#tv-insert .l-en')).toBeVisible();
+    await expect(page.locator('#tv-insert .l-tr')).toBeHidden();
+  });
+
   test('tapping outside the hologram closes it', async ({ page }) => {
     await openRoom(page);
     await cassette(page, tape.slug).click();

@@ -26,7 +26,6 @@ const limbDark = '#4f7f72';
   </defs>
 
   <ellipse id="bmo-shadow" cx="74" cy="201" rx="82" ry="11" fill="#4a2a16" opacity="0.2" />
-  <g id="bmo-dance">
   <g id="bmo-legs">
     <g id="bmo-leg-l" transform="rotate(48 42 168)">
       <line x1="42" y1="168" x2="42" y2="201" stroke={ink} stroke-width="12" stroke-linecap="round" />
@@ -61,6 +60,11 @@ const limbDark = '#4f7f72';
     <path d="M136 20 V150 Q 136 166 120 167" fill="none" stroke="#4e7f73" stroke-width="3" opacity="0.55" />
     <rect id="bmo-port" x="146" y="40" width="7" height="18" rx="2" fill="#3f6a60" stroke={ink} stroke-width="1.6" />
     <path d="M148 44 V54 M151 44 V54" stroke="#9fc9bd" stroke-width="0.8" />
+    <!-- the cable's plug, pushed into the port (the console plugs it in during the intro) -->
+    <g id="bmo-plug">
+      <rect x="153" y="43" width="14" height="12" rx="2.5" fill="#3a3a3a" stroke="#1f1f1f" stroke-width="1.5" />
+      <path d="M156 46 H164" stroke="#777" stroke-width="1.2" stroke-linecap="round" />
+    </g>
     <g fill="#5d9083">
       <circle cx="8" cy="8" r="1.6" /><circle cx="132" cy="8" r="1.6" /><circle cx="8" cy="162" r="1.6" /><circle cx="132" cy="162" r="1.6" />
     </g>
@@ -131,7 +135,6 @@ const limbDark = '#4f7f72';
       {[0, 1, 2].map((r) => [0, 1, 2, 3, 4].map((c) => <circle cx={100 + c * 5.5} cy={104 + r * 5.5} r="1.5" />))}
     </g>
     <g fill="#5d9083"><circle cx="58" cy="160" r="1.8" /><circle cx="65" cy="160" r="1.8" /><circle cx="72" cy="160" r="1.8" /></g>
-  </g>
   </g>
 
   <g id="bmo-notes" aria-hidden="true">
