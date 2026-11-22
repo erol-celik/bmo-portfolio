@@ -15,14 +15,16 @@
 My portfolio, built as a small interactive scene instead of a page of cards. Pick a tape from the
 rug and a hologram shows a one-line summary. Press **PLAY** and the little console character stands
 up, slots the tape in and the camera zooms into the TV, where the full project plays: what it
-does, how I built it, the stack, my role and the links. The cork board on the wall holds the about,
-contact and CV papers.
+does, how I built it, the stack, my role and the links. The cork board on the wall holds my photo, an
+about note, contacts, a short to-do list and the CVs (academic and general, in both languages). The
+dresser under the TV has two drawers: one with my certificates, one with an internship logbook.
 
 | Pick a tape | Watch it on the TV | On a phone |
 |---|---|---|
 | <img src="docs/images/hologram.png" alt="Hologram preview of a tape" width="280"> | <img src="docs/images/tv.png" alt="A project shown on the CRT screen" width="280"> | <img src="docs/images/phone.png" alt="The same room in portrait" width="120"> |
 
 - **Two languages.** Turkish and English, picked from the browser and switchable from the wall.
+- **Drawers.** Certificates in a folder and a stitched internship logbook with tabs, photos and links to the related tapes.
 - **Playable tape.** The PortGame tape runs the actual game inside the TV on desktop.
 - **Phone layout.** The same room re-arranged in portrait; the phone's back button steps back one layer.
 - **Quiet by default.** Every sound is synthesised with Web Audio and nothing plays until you say yes on the radio.
@@ -35,7 +37,7 @@ contact and CV papers.
 | Site | [Astro](https://astro.build) static site, TypeScript, deployed to GitHub Pages |
 | Art | Hand-written inline SVG: one scene, two layouts (landscape and portrait) |
 | Motion | GSAP timelines that only move transform and opacity, plus a small scene state machine with browser history and `?tape=` deep links |
-| Content | One JSON file per tape, validated by a Zod schema; a missing translation fails the build |
+| Content | One JSON file per tape, certificate and logbook page, validated by Zod schemas; a missing translation fails the build |
 | Sound | Web Audio synthesis, no audio files |
 | Tests | Vitest (schema, state machine, layout, content rules) and Playwright on desktop and a phone profile |
 | CI | GitHub Actions: tests, type check, build and browser tests on every push, then deploy |

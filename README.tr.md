@@ -16,13 +16,16 @@ Kartlardan oluşan bir sayfa yerine küçük, etkileşimli bir sahne olarak kurd
 Halıdan bir kaset seçince bir hologram tek cümlelik özetini gösteriyor. **PLAY**'e basınca küçük
 konsol karakteri ayağa kalkıyor, kaseti yuvasına takıyor ve kamera TV'ye yaklaşıyor. Projenin
 tamamı orada oynuyor: ne yaptığı, nasıl yaptığım, kullandığım teknolojiler, rolüm ve linkler.
-Duvardaki mantar panoda hakkımda, iletişim ve CV kâğıtları asılı.
+Duvardaki mantar panoda fotoğrafım, hakkımda notu, iletişim bilgileri, kısa bir yapılacaklar listesi
+ve CV'lerim (akademik ve genel, iki dilde) asılı. TV'nin altındaki dolabın iki çekmecesi var: birinde
+sertifikalarım, diğerinde staj defterim duruyor.
 
 | Kaset seç | TV'de izle | Telefonda |
 |---|---|---|
 | <img src="docs/images/hologram.png" alt="Bir kasetin hologram önizlemesi" width="280"> | <img src="docs/images/tv.png" alt="CRT ekranda bir proje" width="280"> | <img src="docs/images/phone.png" alt="Aynı oda dikey düzende" width="120"> |
 
 - **İki dil.** Türkçe ve İngilizce; tarayıcıya göre seçiliyor, duvardaki düğmeden değişiyor.
+- **Çekmeceler.** Bir dosyada sertifikalar; sekmeli, fotoğraflı ve ilgili kasetlere bağlantılı, dikişli bir staj defteri.
 - **Oynanabilir kaset.** PortGame kaseti masaüstünde oyunun kendisini TV'nin içinde çalıştırıyor.
 - **Telefon düzeni.** Aynı oda dikey düzende; telefonun geri tuşu bir katman geri gidiyor.
 - **Varsayılan olarak sessiz.** Bütün sesler Web Audio ile üretiliyor ve radyoda "evet" demeden hiçbiri çalmıyor.
@@ -35,7 +38,7 @@ Duvardaki mantar panoda hakkımda, iletişim ve CV kâğıtları asılı.
 | Site | [Astro](https://astro.build) statik site, TypeScript, GitHub Pages'te yayında |
 | Çizim | Elle yazılmış satır içi SVG: tek sahne, iki düzen (yatay ve dikey) |
 | Hareket | Yalnızca transform ve opacity oynatan GSAP zaman çizelgeleri; tarayıcı geçmişi ve `?tape=` linkleriyle çalışan küçük bir sahne durum makinesi |
-| İçerik | Her kaset için tek bir JSON dosyası, Zod şemasıyla denetleniyor; eksik bir çeviri build'i durduruyor |
+| İçerik | Her kaset, sertifika ve defter sayfası için tek bir JSON dosyası, Zod şemalarıyla denetleniyor; eksik bir çeviri build'i durduruyor |
 | Ses | Web Audio sentezi, ses dosyası yok |
 | Testler | Vitest (şema, durum makinesi, yerleşim, içerik kuralları) ve masaüstü ile telefon profilinde Playwright |
 | CI | GitHub Actions: her push'ta testler, tip denetimi, build ve tarayıcı testleri, ardından yayın |
