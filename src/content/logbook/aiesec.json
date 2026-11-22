@@ -1,0 +1,27 @@
+{
+  "order": 3,
+  "org": {
+    "tr": "AIESEC İzmir",
+    "en": "AIESEC İzmir"
+  },
+  "role": {
+    "tr": "University Relations · Branding & Youth Marketing",
+    "en": "University Relations · Branding & Youth Marketing"
+  },
+  "place": {
+    "tr": "İzmir",
+    "en": "Izmir"
+  },
+  "date": "2026-10",
+  "ongoing": true,
+  "points": {
+    "tr": [
+      "Ekim'den beri Branding & Youth Marketing ekibinde, üniversite ilişkileri tarafında çalışıyorum.",
+      "Teknik olmayan tarafım burası: büyük bir gönüllü organizasyonda ekip çalışması ve iletişim."
+    ],
+    "en": [
+      "Since October I have been working on university relations in the Branding & Youth Marketing team.",
+      "This is my non-technical side: teamwork and communication in a large volunteer organisation."
+    ]
+  }
+}

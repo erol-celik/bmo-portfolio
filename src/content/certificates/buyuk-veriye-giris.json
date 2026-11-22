@@ -1,0 +1,17 @@
+{
+  "order": 4,
+  "title": {
+    "tr": "Büyük Veriye Giriş",
+    "en": "Introduction to Big Data"
+  },
+  "issuer": {
+    "tr": "BTK Akademi · Bilgi Teknolojileri ve İletişim Kurumu",
+    "en": "BTK Academy · Information and Communication Technologies Authority (Türkiye)"
+  },
+  "kind": {
+    "tr": "Katılım sertifikası",
+    "en": "Participation certificate"
+  },
+  "date": "2026-07-21",
+  "image": "../../assets/certificates/buyuk-veriye-giris.jpg"
+}

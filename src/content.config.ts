@@ -1,6 +1,6 @@
 import { defineCollection } from 'astro:content';
 import { file, glob } from 'astro/loaders';
-import { makeCassetteSchema, makeProfileSchema } from './content/schema';
+import { makeCassetteSchema, makeCertificateSchema, makeLogbookSchema, makeProfileSchema } from './content/schema';
 
 const cassettes = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/cassettes' }),
@@ -12,4 +12,14 @@ const profile = defineCollection({
   schema: ({ image }) => makeProfileSchema(image()),
 });
 
-export const collections = { cassettes, profile };
+const certificates = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/certificates' }),
+  schema: ({ image }) => makeCertificateSchema(image()),
+});
+
+const logbook = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/logbook' }),
+  schema: ({ image }) => makeLogbookSchema(image()),
+});
+
+export const collections = { cassettes, profile, certificates, logbook };

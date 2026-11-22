@@ -1,0 +1,57 @@
+{
+  "order": 2,
+  "org": {
+    "tr": "Fakir Hausgeräte",
+    "en": "Fakir Hausgeräte"
+  },
+  "role": {
+    "tr": "Donanım Ar-Ge stajyeri",
+    "en": "Hardware R&D intern"
+  },
+  "place": {
+    "tr": "İstanbul",
+    "en": "Istanbul"
+  },
+  "date": "2026-08/2026-09",
+  "points": {
+    "tr": [
+      "ESP32-S3 ile bir sera havalandırma prototipi kurdum: röleler, transistör katları ve bir H-köprüsü fanı sıcaklık ve ışık sensörlerine göre sürüyor, MQTT ile uzaktan da kontrol ediliyor.",
+      "STM32F4 çevre birimlerini CubeMX ve HAL ile programladım, STM32 ile ESP32'yi UART üzerinden bağladım ve yüksek akımlı bir lambayı MOSFET ile PWM sürerek kontrol ettim.",
+      "Zamanının çoğunu uykuda geçiren, zamanlayıcıyla ya da bir kesmeyle uyanan pilli bir titreşim izleyici yaptım ve pil ömrünü hesapladım.",
+      "Raspberry Pi üzerinde gerçek zamanlı bir plaka okuyucu ve FreeRTOS üzerinde dokunmatik ekranlı bir oyun yazdım; ikisinin de ayrı kaseti var."
+    ],
+    "en": [
+      "I built a greenhouse ventilation prototype on an ESP32-S3: relays, transistor stages and an H-bridge drive the fan from temperature and light sensors, with MQTT for remote control.",
+      "I programmed STM32F4 peripherals with CubeMX and HAL, linked the STM32 and the ESP32 over UART, and controlled a high-current lamp with MOSFET PWM.",
+      "I made a battery-powered vibration monitor that sleeps most of the time, wakes up on a timer or an interrupt, and estimated its battery life.",
+      "I wrote a real-time licence plate reader on a Raspberry Pi and a touchscreen game on FreeRTOS; both have their own tapes."
+    ]
+  },
+  "photos": [
+    {
+      "image": "../../assets/logbook/fakir-esp32.jpg",
+      "alt": {
+        "tr": "Breadboard üzerinde ESP32 kartı ve sensör modülleri",
+        "en": "ESP32 board and sensor modules on a breadboard"
+      }
+    },
+    {
+      "image": "../../assets/logbook/fakir-stm32.jpg",
+      "alt": {
+        "tr": "MOSFET ile PWM sürülen lamba ve STM32 kartı",
+        "en": "STM32 board and a lamp driven with MOSFET PWM"
+      }
+    },
+    {
+      "image": "../../assets/logbook/fakir-gy95.jpg",
+      "alt": {
+        "tr": "Fanın üstüne monte edilmiş titreşim sensörü",
+        "en": "Vibration sensor mounted on top of a fan"
+      }
+    }
+  ],
+  "tapes": [
+    "plaka",
+    "nextion-tetris"
+  ]
+}

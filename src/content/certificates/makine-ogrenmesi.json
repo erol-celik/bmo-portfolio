@@ -1,0 +1,17 @@
+{
+  "order": 3,
+  "title": {
+    "tr": "Makine Öğrenmesi",
+    "en": "Machine Learning"
+  },
+  "issuer": {
+    "tr": "BTK Akademi · Bilgi Teknolojileri ve İletişim Kurumu",
+    "en": "BTK Academy · Information and Communication Technologies Authority (Türkiye)"
+  },
+  "kind": {
+    "tr": "Katılım sertifikası",
+    "en": "Participation certificate"
+  },
+  "date": "2026-07-16",
+  "image": "../../assets/certificates/makine-ogrenmesi.jpg"
+}

@@ -1,0 +1,17 @@
+{
+  "order": 1,
+  "title": {
+    "tr": "Üretken Yapay Zekâya Giriş",
+    "en": "Introduction to Generative AI"
+  },
+  "issuer": {
+    "tr": "BTK Akademi · Bilgi Teknolojileri ve İletişim Kurumu",
+    "en": "BTK Academy · Information and Communication Technologies Authority (Türkiye)"
+  },
+  "kind": {
+    "tr": "Katılım sertifikası",
+    "en": "Participation certificate"
+  },
+  "date": "2026-11-15",
+  "image": "../../assets/certificates/uretken-yapay-zeka.jpg"
+}

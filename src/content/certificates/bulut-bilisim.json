@@ -1,0 +1,17 @@
+{
+  "order": 5,
+  "title": {
+    "tr": "Bulut Bilişim Mimarileri",
+    "en": "Cloud Computing Architectures"
+  },
+  "issuer": {
+    "tr": "BTK Akademi · Bilgi Teknolojileri ve İletişim Kurumu",
+    "en": "BTK Academy · Information and Communication Technologies Authority (Türkiye)"
+  },
+  "kind": {
+    "tr": "Katılım sertifikası",
+    "en": "Participation certificate"
+  },
+  "date": "2026-07-03",
+  "image": "../../assets/certificates/bulut-bilisim.jpg"
+}

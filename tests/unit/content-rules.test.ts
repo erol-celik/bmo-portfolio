@@ -11,10 +11,10 @@ const bySlug = (slug: string) => tapes.find((t) => t.slug === slug)?.data;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 describe('cassette content rules', () => {
-  it('has exactly eleven tapes', () => {
+  it('has exactly twelve tapes', () => {
     expect(tapes.map((t) => t.slug).sort()).toEqual(
       [
-        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'my-sticky-note', 'plaka',
+        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'my-sticky-note', 'nextion-tetris', 'plaka',
         'portfolio-tape', 'portgame', 'sasi', 'sticky-reminder', 'uab-chatbot',
       ],
     );
@@ -24,7 +24,7 @@ describe('cassette content rules', () => {
     const order = [...tapes].sort((a, b) => a.data.order - b.data.order).map((t) => t.slug);
     expect(order).toEqual([
       'portgame', 'bookhub', 'sticky-reminder', 'all-reader', 'uab-chatbot', 'sasi',
-      'plaka', 'my-sticky-note', 'dream-catcher', 'carbon-emission', 'portfolio-tape',
+      'plaka', 'nextion-tetris', 'my-sticky-note', 'dream-catcher', 'carbon-emission', 'portfolio-tape',
     ]);
   });
 
@@ -51,7 +51,7 @@ describe('cassette content rules', () => {
   });
 
   it('never links private repositories', () => {
-    for (const slug of ['uab-chatbot', 'sasi', 'carbon-emission']) expect(bySlug(slug).links?.github).toBeUndefined();
+    for (const slug of ['uab-chatbot', 'sasi', 'carbon-emission', 'nextion-tetris']) expect(bySlug(slug).links?.github).toBeUndefined();
   });
 
   it('never names the character', () => {

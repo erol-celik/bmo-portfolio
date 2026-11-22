@@ -1,0 +1,17 @@
+{
+  "order": 2,
+  "title": {
+    "tr": "Yapay Zekâya Giriş",
+    "en": "Introduction to Artificial Intelligence"
+  },
+  "issuer": {
+    "tr": "BTK Akademi · Bilgi Teknolojileri ve İletişim Kurumu",
+    "en": "BTK Academy · Information and Communication Technologies Authority (Türkiye)"
+  },
+  "kind": {
+    "tr": "Katılım sertifikası",
+    "en": "Participation certificate"
+  },
+  "date": "2026-07-06",
+  "image": "../../assets/certificates/yapay-zekaya-giris.jpg"
+}

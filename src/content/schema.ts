@@ -71,3 +71,38 @@ export function makeProfileSchema<I extends ZodTypeAny>(img: I) {
     photo: img.optional(),
   });
 }
+
+/** One certificate in the top dresser drawer. The PDF itself is never published, only `image`. */
+export function makeCertificateSchema<I extends ZodTypeAny>(img: I) {
+  return z.object({
+    order: z.number().int(),
+    title: localized,
+    issuer: localized,
+    kind: localized,
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'date must be YYYY-MM-DD'),
+    image: img,
+  });
+}
+
+const points = z.array(z.string().trim().min(1)).min(1).max(5);
+
+/** One period (internship / role) in the bottom-drawer logbook. Text comes from the CV. */
+export function makeLogbookSchema<I extends ZodTypeAny>(img: I) {
+  return z
+    .object({
+      order: z.number().int(),
+      org: localized,
+      role: localized,
+      place: localized,
+      date: z.string().regex(DATE, 'date must be YYYY, YYYY-MM or a range A/B'),
+      /** still going on (the date is the start month) */
+      ongoing: z.boolean().optional(),
+      points: z.object({ tr: points, en: points }),
+      photos: z.array(z.object({ image: img, alt: localized })).max(4).optional(),
+      tapes: z.array(z.string().min(1)).optional(),
+    })
+    .refine((p) => p.points.tr.length === p.points.en.length, {
+      message: 'points.tr and points.en must have the same length',
+      path: ['points'],
+    });
+}

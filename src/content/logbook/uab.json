@@ -1,0 +1,33 @@
+{
+  "order": 1,
+  "org": {
+    "tr": "T.C. Ulaştırma ve Altyapı Bakanlığı, 3. Bölge Müdürlüğü",
+    "en": "Ministry of Transport and Infrastructure, 3rd Regional Directorate"
+  },
+  "role": {
+    "tr": "Yazılım mühendisliği stajyeri",
+    "en": "Software engineering intern"
+  },
+  "place": {
+    "tr": "İzmir",
+    "en": "Izmir"
+  },
+  "date": "2026-06/2026-07",
+  "points": {
+    "tr": [
+      "Karayolu taşıma mevzuatıyla ilgili soruları yalnızca kanun metnine dayanarak yanıtlayan ve hangi maddeyi kullandığını gösteren bir asistan geliştirdim.",
+      "Her şey Ollama ile yerel makinede çalışıyor; hiçbir soru ya da belge makineden çıkmıyor.",
+      "Mevzuatı madde sınırlarından böldüm ve sorgu yeniden yazma ekledim; doğru madde çok daha sık bulunur oldu.",
+      "Konu dışı sorular için sabit bir ret yanıtı ve istem enjeksiyonuna karşı denetimler ekledim, sonra sistemi FastAPI ve Docker ile paketledim."
+    ],
+    "en": [
+      "I built an assistant that answers questions on road transport legislation using only the law text, and shows which article it relied on.",
+      "Everything runs on a local machine through Ollama, so no question or document leaves it.",
+      "I split the legislation along article boundaries and added query rewriting, which made the right article come up much more often.",
+      "I added a fixed refusal for off-topic questions and checks against prompt injection, then packaged the system with FastAPI and Docker."
+    ]
+  },
+  "tapes": [
+    "uab-chatbot"
+  ]
+}
