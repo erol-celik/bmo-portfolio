@@ -2,12 +2,12 @@
   "order": 6,
   "title": "Şaşı (CrossEyed)",
   "summary": {
-    "tr": "Renkli bölgeler, rampa ve engellerden oluşan bir parkuru kendi başına tamamlayan, Arduino tabanlı otonom bir robot araba.",
-    "en": "An Arduino-based autonomous robot car that completes a track of coloured zones, a ramp and obstacles on its own."
+    "tr": "Renkli bölgeler, rampa ve engellerden oluşan bir parkuru kendi başına bitiren, Arduino tabanlı otonom bir robot araba.",
+    "en": "An Arduino-based autonomous robot car that finishes a track of coloured zones, a ramp and obstacles on its own."
   },
   "description": {
-    "tr": "Şaşı, Dokuz Eylül Üniversitesi'ndeki robotik dersi için grubumla birlikte geliştirdiğimiz otonom bir araç. Parkur kırmızı, yeşil ve mavi bölgeleri bir rampa, dönüşler ve engellerle birleştiriyor; robot çalıştırıldıktan sonra parkuru tamamen otonom olarak bitiriyor.\n\nAdını iki sabit ultrasonik sensörünün yerleşiminden alıyor: biri öne, diğeri sola baktığı için robot hafif şaşı görünüyor. Bir renk sensörü, aracın altındaki bölgeyi oran tabanlı bir yöntemle sınıflandırıyor. Yazılımda, ana döngüdeki hafif bir görev zamanlayıcı sensörleri sabit aralıklarla okuyor; bir sonlu durum makinesi de aracı rampa tırmanışından bitişe kadar her görev aşamasında yönetiyor. Testler sırasında ilk sensör düzenimizi daha sade ve daha hızlı bir tasarıma dönüştürdük.",
-    "en": "Şaşı (Turkish for cross-eyed) is an autonomous vehicle my group built for the robotics course at Dokuz Eylül University. The track combines red, green and blue zones with a ramp, turns and obstacles, and the robot completes it fully autonomously once started.\n\nThe name comes from the layout of its two fixed ultrasonic sensors, one facing forward and one facing left, which gives the robot a slightly cross-eyed look. A colour sensor classifies the zone beneath the car with a ratio-based method. In software, a lightweight task scheduler inside the main loop polls the sensors at fixed intervals, and a finite state machine drives the car through each mission phase, from the ramp climb to the finish. Testing led us to refine our original sensor setup into a simpler, faster design."
+    "tr": "ŞAŞI, Robotiğin Temelleri dersi için beş kişilik ekibimle yaptığımız otonom bir robot araba. Parkurda kırmızı, yeşil ve mavi bölgeler, bir rampa, dönüşler ve engeller vardı; robotun hepsini kendi başına geçmesi gerekiyordu. Dersin yarışmasında parkuru tamamladı ve en hızlı turu attı.\n\nBenim payım gömülü yazılım ve renk sensörüydü. Kırmızı, yeşil ve mavi bölgeleri birbirinden ayıran oran tabanlı bir yöntem yazdım; dış ışığın sensörü şaşırtmaması için de küçük bir siperlik ekledik.\n\nİlk planımız, bir servonun döndürerek tarattığı tek bir ultrasonik sensördü; ama sahada denediğimizde fazla yavaş kaldı. İki sabit sensöre geçtik, biri öne biri sola bakıyor. Robota hem o şaşı görünüşünü hem adını bu verdi. Her şeyi de bir sonlu durum makinesiyle yönettik.",
+    "en": "ŞAŞI (Turkish for cross-eyed) is the autonomous robot car my team of five built for the Fundamentals of Robotics course. The track had red, green and blue zones, a ramp, turns and obstacles, and the robot had to get through all of it on its own. In the course challenge it finished the track and set the fastest lap.\n\nMy part was the embedded software and the colour sensor. I wrote a ratio-based method that tells the red, green and blue zones apart, and we added a small shield to keep outside light off the sensor.\n\nOur first plan was a single ultrasonic sensor that a servo turned to scan the track, but field tests showed it was too slow. We switched to two fixed sensors, one facing forward and one facing left, which gave the robot its cross-eyed look and its name, and drove everything with a finite state machine."
   },
   "tech": [
     "C++",
@@ -18,14 +18,14 @@
     "Finite state machine"
   ],
   "role": {
-    "tr": "Grup projesi",
-    "en": "Group project"
+    "tr": "Beş kişilik ekip · gömülü yazılım ve renk sensörü",
+    "en": "Team of five · embedded software and colour-sensor logic"
   },
   "date": "2026",
   "status": "done",
   "color": "#e07a3f",
   "highlight": {
-    "tr": "DEÜ Robotic Challenge 2025/2026 bahar döneminin en hızlı arabası",
-    "en": "Fastest car of the DEÜ Robotic Challenge, spring 2025/2026"
+    "tr": "DEÜ Robot Challenge'ın en hızlı turu, bahar 2026",
+    "en": "Fastest lap of the DEÜ Robot Challenge, spring 2026"
   }
 }

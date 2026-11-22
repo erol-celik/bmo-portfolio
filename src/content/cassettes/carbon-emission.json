@@ -1,13 +1,13 @@
 {
-  "order": 11,
+  "order": 12,
   "title": "Carbon Emission",
   "summary": {
-    "tr": "Gemilerin denizdeki yakıt tüketimini ve karbon yoğunluğunu açık verilerle tahmin etmeyi amaçlayan, devam eden bitirme tezim.",
-    "en": "My graduation thesis in progress, estimating ships' fuel use and carbon intensity at sea from open data."
+    "tr": "Gemilerin denizdeki yakıt tüketimini ve karbon yoğunluğunu yalnızca açık verilerle tahmin etmeye çalışan, devam eden bitirme tezim.",
+    "en": "My graduation thesis in progress, estimating ships' fuel use and carbon intensity at sea from open data alone."
   },
   "description": {
-    "tr": "Güvenilir yakıt tüketimi bilgisi, denizcilikte emisyonları azaltmanın başlangıç noktası; ancak bu bilgi çoğunlukla maliyetli ya da kapalı veri setlerinde bulunuyor. Tezimde, bir geminin denizdeki yıllık yakıt yoğunluğunun yalnızca ücretsiz ve açık verilerle ne kadar isabetli tahmin edilebileceğini araştırıyorum.\n\nÇalışma; gemi konum verisini, hava ve akıntı verilerini ve kamuya açık emisyon raporlarını bir araya getiriyor. Bu temel üzerinde üç yaklaşımı karşılaştırıyorum: gemi direncine dayanan fizik tabanlı bir model, tamamen veriye dayalı bir makine öğrenmesi modeli ve fizik tahminini öğrenen modele girdi olarak veren hibrit modeller. Temel soru, fiziksel bilginin makine öğrenmesini hangi koşullarda iyileştirdiği. Değerlendirme baştan titizlikle kurgulandı: test kümesi şirket bazında ayrıldı ve son aşamaya kadar ayrı tutuluyor. Çalışma devam ediyor; sonuçlar tez ve bilimsel makale olarak yayımlanacak.",
-    "en": "Reliable fuel-consumption data is the starting point for reducing emissions in shipping, yet this information often sits in costly or proprietary datasets. My thesis investigates how accurately a ship's annual fuel intensity at sea can be estimated from free and open data.\n\nThe work combines vessel position data, weather and ocean-current data, and publicly available emission reports. On this foundation I compare three approaches: a physics-based model grounded in ship resistance, a purely data-driven machine learning model, and hybrid models that feed the physics estimate into the learner. The central question is under which conditions physical knowledge improves machine learning. The evaluation is designed for rigour from the outset, with a test set split by company and held out until the final stage. The study is ongoing, and the results will be published as a thesis and a research paper."
+    "tr": "Denizcilikte salımı azaltmanın başlangıç noktası güvenilir yakıt verisi, ama bu verinin çoğu ücretli ya da kapalı veri setlerinde duruyor. Bitirme tezimde bir geminin denizdeki yıllık yakıt yoğunluğunun yalnızca ücretsiz ve açık verilerle ne kadar iyi tahmin edilebileceğini soruyorum.\n\nGemi konum verisini hava ve akıntı verileriyle birleştiriyorum, resmî olarak raporlanan yakıt rakamlarını da doğru cevap olarak kullanıyorum. Bunun üzerinde basit karşılaştırma modellerini, gemi direncine dayanan fizik tabanlı bir modeli, bir makine öğrenmesi modelini ve ikisini birleştiren hibrit modelleri karşılaştırıyorum. Merak ettiğim asıl şey, fiziksel bilginin makine öğrenmesine ne zaman gerçekten yardım ettiği.\n\nDeğerlendirmeyi iyimser sonuçlardan kaçınacak şekilde kurdum: test kümesi şirket bazında ayrıldı ve sona kadar kilitli kalıyor. Çalışma devam ediyor; danışmanımla birlikte bundan bir dergi makalesi yazmayı planlıyoruz.",
+    "en": "Reliable fuel data is where cutting emissions in shipping starts, but most of it sits in paid or closed datasets. In my graduation thesis I ask how well a ship's annual fuel intensity at sea can be estimated from free, open data alone.\n\nI join vessel position data with weather and ocean-current data, and use officially reported fuel figures as the ground truth. On top of that I compare simple baselines, a physics-based model built on ship resistance, a machine learning model, and hybrid models that combine the two. The question I care about is when physical knowledge actually helps machine learning.\n\nI set up the evaluation to avoid optimistic results: the test set is split by company and stays locked until the end. The work is ongoing, and my advisor and I plan to write a journal paper from it."
   },
   "tech": [
     "Python",
@@ -25,6 +25,6 @@
   },
   "date": "2026",
   "status": "in-progress",
-  "noResults": true,
-  "color": "#9aa66b"
+  "color": "#9aa66b",
+  "noResults": true
 }

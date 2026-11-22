@@ -2,12 +2,12 @@
   "order": 10,
   "title": "dream-catcher",
   "summary": {
-    "tr": "Doğru zamanda gelen bildirimler ve hızlı kayıtlarla uyku ve rüya günlüğü tutmayı alışkanlığa dönüştüren bir Android uygulaması.",
-    "en": "A sleep and dream journal for Android that builds the habit through well-timed notifications and quick entries."
+    "tr": "Rüyaları uyanır uyanmaz birkaç dokunuşla kaydettiren ve tekrar eden temaları haftalık özetleyen bir Android rüya günlüğü.",
+    "en": "An Android dream journal that lets you save a dream in a few taps after waking and sums up recurring themes every week."
   },
   "description": {
-    "tr": "Bir rüyayı kaydetmenin en iyi zamanı uyanır uyanmaz geçen dakikalar; o anda hızlı ve sade bir akış her şeyden önemli. dream-catcher bu an etrafında tasarlandı: bildirim doğru zamanda geliyor, rüya birkaç dokunuşla kaydediliyor ve sade ekranlar uyku düzenini özetliyor.\n\nÖn yüzü React ve Vite ile geliştirip Capacitor ile Android uygulamasına dönüştürdüm. Yerel bildirimler cihazda zamanlanıyor, kayıtlar Dexie ile cihazda saklanıyor; böylece uygulama tamamen çevrimdışı çalışabiliyor. Arka uç Spring Boot üzerinde; kimlik doğrulama Spring Security ve JWT ile, veri saklama MySQL ile sağlanıyor. Şema geçişleri Flyway ile yönetiliyor, entegrasyon testleri ise Testcontainers ile gerçek bir veritabanına karşı çalışıyor.",
-    "en": "The best time to record a dream is right after waking up, when a quick and simple flow matters most. dream-catcher is designed around that moment: a notification arrives at the right time, a dream is saved in a few taps, and clean screens summarise the user's sleep pattern.\n\nI built the front end with React and Vite and packaged it as an Android app with Capacitor. Local notifications are scheduled on the device and entries are stored locally with Dexie, so the app works fully offline. The back end runs on Spring Boot, with Spring Security and JWT for authentication and MySQL for storage. Flyway manages schema migrations, and integration tests run against a real database through Testcontainers."
+    "tr": "Bir rüyayı yazmanın en iyi anı uyanır uyanmaz geçen birkaç dakika; dream-catcher bu an etrafında kurulu. Sabah bir hatırlatma geliyor, rüya birkaç dokunuşla kaydediliyor ve bir seri sayacı alışkanlığı sürdürmeye yardım ediyor.\n\nUygulamayı React ve Vite ile yazıp Capacitor ile Android'e paketledim. Kayıtlar Dexie ile telefonda tutuluyor; uygulama çevrimdışı çalışıyor ve bağlantı olunca arka uçla eşitleniyor. Arka uç Spring Boot, Spring Security, JWT ve MySQL ile yazıldı; şema geçişlerini Flyway yönetiyor, entegrasyon testleri Testcontainers ile gerçek bir veritabanına karşı çalışıyor.\n\nSunucu tarafında OpenAI API, serbest metinle yazılan her rüyayı anahtar kelimelere ve bir duygu kategorisine dönüştürüyor; haftada bir de tekrar eden temaların kısa bir özetini yazıyor.",
+    "en": "The best moment to write down a dream is the first few minutes after waking up, and dream-catcher is built around that moment. A morning reminder arrives, the dream is saved in a few taps, and a streak helps keep the habit going.\n\nI wrote the app in React and Vite and packaged it for Android with Capacitor. Entries are stored on the phone with Dexie, so the app works offline and syncs with the back end when there is a connection. The back end uses Spring Boot, Spring Security, JWT and MySQL; Flyway handles schema migrations, and the integration tests run against a real database with Testcontainers.\n\nOn the server, the OpenAI API turns each free-text dream into keywords and a sentiment category, and once a week it writes a short summary of the themes that keep coming back."
   },
   "tech": [
     "React",
@@ -20,13 +20,14 @@
     "JWT",
     "MySQL",
     "Flyway",
-    "Testcontainers"
+    "Testcontainers",
+    "OpenAI API"
   ],
   "role": {
     "tr": "Tek başıma",
     "en": "Solo"
   },
-  "date": "2026-03",
+  "date": "2026-03/2026-11",
   "status": "done",
   "links": {
     "github": "https://github.com/erol-celik/dream-catcher"

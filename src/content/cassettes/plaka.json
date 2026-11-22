@@ -2,12 +2,12 @@
   "order": 7,
   "title": "plaka",
   "summary": {
-    "tr": "Canlı kamera görüntüsünde Türk plakalarını tespit edip okuyan ve sonucu tarayıcıya aktaran gerçek zamanlı bir sistem.",
-    "en": "A real-time system that detects and reads Turkish licence plates in a live camera feed and streams the result to the browser."
+    "tr": "Raspberry Pi üzerinde canlı kamera görüntüsünden Türk plakalarını bulup okuyan gerçek zamanlı bir sistem.",
+    "en": "A real-time system that finds and reads Turkish licence plates from a live camera on a Raspberry Pi."
   },
   "description": {
-    "tr": "plaka, canlı kamera görüntüsünden Türk plakalarını okuyan bir bilgisayarlı görü sistemi. Tespit iki aşamada yapılıyor: önce plakanın dış çerçevesi bulunup perspektifi düzeltiliyor, ardından yalnızca karakterlerin bulunduğu bölge ayrılıyor. OCR'a bu temiz bölgenin verilmesi okumayı belirgin şekilde daha isabetli hâle getiriyor; EasyOCR'ın döndürdüğü metin de bir düzenli ifadeyle Türk plaka biçimine göre doğrulanıyor.\n\nBulunan plaka hafif bir nesne izleyiciyle kareden kareye takip ediliyor, böylece tam tespit yalnızca gerektiğinde çalışıyor. Kamera okuma, tespit ve OCR ayrı iş parçacıklarında yürüyor ve her biri ayrı bir işlemci çekirdeğine sabitlenebiliyor. Flask, sonucu sade bir web sayfasına MJPEG video akışı ve bir durum uç noktası olarak sunuyor. Tüm eşik değerleri tek bir yapılandırma dosyasında toplanıyor.",
-    "en": "plaka is a computer vision system that reads Turkish licence plates from a live camera feed. Detection runs in two stages: the plate's outer frame is located and its perspective corrected, then the character region is isolated. Passing this clean region to OCR makes reading considerably more accurate, and the text returned by EasyOCR is validated against the Turkish plate format with a regular expression.\n\nOnce a plate is found, a lightweight object tracker follows it across frames, so full detection runs only when needed. Camera capture, detection and OCR run on separate threads, each of which can be pinned to a dedicated CPU core. Flask serves the result to a simple web page as an MJPEG video stream alongside a status endpoint. All thresholds are kept in a single configuration file."
+    "tr": "plaka'yı donanım stajımda yazdım: Raspberry Pi üzerinde canlı kameradan Türk plakalarını okuyor. Tespit iki aşamada yapılıyor. Önce plakanın çerçevesi bulunup perspektifi düzeltiliyor, sonra yalnızca karakterlerin olduğu bölge kesilip ayrılıyor. OCR'a bütün kare yerine bu temiz şeridi vermek okumaları çok daha güvenilir yaptı; EasyOCR'dan gelen metin de Türk plaka biçimine göre kontrol ediliyor.\n\nPlaka bir kez bulunduğunda hafif bir izleyici onu kareden kareye takip ediyor, böylece asıl tespit yalnızca gerektiğinde çalışıyor. Kamera okuma, tespit ve OCR ayrı iş parçacıklarında çalışıyor ve her biri kendi işlemci çekirdeğine sabitlenebiliyor; küçük bir kartta bu fark ediyor. Flask sonucu sade bir web sayfasında canlı video olarak gösteriyor.",
+    "en": "I built plaka during my hardware internship: it reads Turkish licence plates from a live camera on a Raspberry Pi. Detection runs in two stages. First it finds the plate's frame and straightens its perspective, then it cuts out only the area with the characters. Giving OCR that clean strip instead of the whole frame made the readings much more reliable, and the text from EasyOCR is checked against the Turkish plate format.\n\nOnce a plate is found, a light tracker follows it from frame to frame, so the full detection only runs when it has to. Capture, detection and OCR run in separate threads, and each can be pinned to its own CPU core, which makes a difference on a small board. Flask shows the result on a simple web page as a live video stream."
   },
   "tech": [
     "Python",
@@ -18,13 +18,10 @@
     "NumPy"
   ],
   "role": {
-    "tr": "Tek başıma",
-    "en": "Solo"
+    "tr": "Staj projesi, tek başıma",
+    "en": "Internship project, solo"
   },
   "date": "2026-09",
   "status": "done",
-  "links": {
-    "github": "https://github.com/erol-celik/plaka"
-  },
   "color": "#4f9d69"
 }

@@ -1,0 +1,28 @@
+{
+  "order": 11,
+  "title": "LAN Mistrust",
+  "summary": {
+    "tr": "Google Home'a bağlı bir Android TV'nin, aynı Wi-Fi'a katılan eşleşmemiş bir cihaza eşleşmiş telefon kadar güvenip güvenmediğini soran bir ders makalesi.",
+    "en": "A course paper asking whether a Google Home-connected Android TV trusts an unpaired device on the same Wi-Fi as much as a paired phone."
+  },
+  "description": {
+    "tr": "Ağ Güvenliği dersi için IEEE konferans biçiminde bir makale yazıyorum. Soru kendi salonumdan çıktı: Google Home'a bağlı bir Android TV, aynı Wi-Fi'a yalnızca katılmış bir cihaza, kendisiyle eşleşmiş telefon kadar güveniyor mu?\n\nTehdit modeli, ev ağına bağlanmış ama televizyona fiziksel erişimi olmayan bir misafir. Bir Kali Linux sanal makinesinden beş arayüzü test ediyorum: açık portlar ve servisler, ADB, mDNS ve SSDP keşfi, Google Cast ve Android TV Remote. Önemli testleri eşleşmiş telefondan da kontrol olarak tekrarlıyorum; asıl bakılan şey ikisi arasındaki fark.\n\nYalnızca kendi cihazlarımı kendi ağımda test ediyorum ve paylaştığım her şeyden tanımlayıcı bilgileri çıkarıyorum. İlgili çalışmalar bölümü, kaynakları doğrulanmış bir literatür taramasına dayanıyor. Makale hâlâ yazılıyor.",
+    "en": "For my Network Security course I am writing a paper in IEEE conference format. The question came from my own living room: does a Google Home-connected Android TV trust a device that has merely joined the same Wi-Fi as much as the phone that was paired with it?\n\nThe threat model is a guest on the home network with no physical access to the TV. From a Kali Linux virtual machine I test five interfaces: open ports and services, ADB, mDNS and SSDP discovery, Google Cast and Android TV Remote. I repeat the key tests from the paired phone as a control, because the difference between the two is what matters.\n\nI test only my own devices on my own network and remove identifiers from anything I share. The related-work section comes from a literature review with verified citations. The paper is still being written."
+  },
+  "tech": [
+    "Kali Linux",
+    "Nmap",
+    "adb",
+    "tshark",
+    "PyChromecast",
+    "LaTeX"
+  ],
+  "role": {
+    "tr": "Ağ Güvenliği dersi makalesi",
+    "en": "Network Security course paper"
+  },
+  "date": "2026",
+  "status": "in-progress",
+  "color": "#283d3b",
+  "noResults": true
+}

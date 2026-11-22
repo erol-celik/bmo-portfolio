@@ -23,7 +23,7 @@ export const MIN_GAP = 0.8;
  * Where tapes may lie, in scene units: desktop on the rug right of the console, between the wall
  * and the bottom of the frame; mobile on the rug around the console.
  */
-export const AREA_DESKTOP: Area = { x: 640, y: 672, w: 695, h: 108 }; // x: clear of the console's right hand
+export const AREA_DESKTOP: Area = { x: 640, y: 652, w: 695, h: 128 }; // x: clear of the console's right hand
 /**
  * The console's right hand, sitting and standing (Room.astro places the console), in scene units.
  * No tape may lie over it, or the hand looks cut off.
@@ -36,7 +36,7 @@ export const SCALE_MOBILE = 1.18;
 /** The floor is seen at an angle: depth is drawn this much shorter than width. */
 export const FLOOR_SQUASH = 0.7;
 /** The round rug in the mobile room (Room.astro draws it from this). */
-export const RUG_MOBILE = { cx: 450, cy: 1380, rx: 440, ry: 225 };
+export const RUG_MOBILE = { cx: 450, cy: 1345, rx: 440, ry: 260 };
 export const AREA_MOBILE: Area = {
   x: 130, y: 1000, w: 630, h: 700, // x: inside the phone viewBox (40–860) by more than half a tape
   avoid: { x: 40, y: 1000, w: 420, h: 400 },
@@ -46,7 +46,7 @@ export const AREA_MOBILE: Area = {
   clear: HAND_MOBILE,
 };
 export const MAX_ROT = 22;
-export const LAYOUT_SEED = 2026;
+export const LAYOUT_SEED = 2366; // chosen so no tape hides another's label on desktop with thirteen tapes
 /** Tapes whose centres lie closer than this many tape widths count as neighbours (for colours). */
 export const NEIGHBOUR = 1.5;
 /** Neighbouring tapes must differ at least this much in colour. */

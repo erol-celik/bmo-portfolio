@@ -1,13 +1,13 @@
 {
-  "order": 12,
+  "order": 13,
   "title": "portfolio.tape",
   "summary": {
     "tr": "Şu anda gezdiğin site: projelerimi kasetler olarak sunan etkileşimli bir oda.",
     "en": "The site you are exploring right now: an interactive room that presents my projects as cassette tapes."
   },
   "description": {
-    "tr": "Bu portfolyo etkileşimli bir oda olarak tasarlandı. Oda, karakter, TV ve kasetler elle yazılmış SVG; animasyonlar yalnızca konum ve saydamlık değiştiren GSAP zaman çizelgeleriyle çalışıyor, bu sayede telefonda da akıcı kalıyor. Tüm sesler Web Audio ile gerçek zamanlı üretiliyor ve ziyaretçi radyoyu açtığında devreye giriyor.\n\nHer kaset tek bir veri dosyası; yeni bir proje, yalnızca bir veri dosyası eklenerek yayına giriyor. Bir şema iki dili de doğruluyor ve eksik bir çeviri ya da zorunlu alan olduğunda derleme duruyor. Birim ve tarayıcı testleri her değişiklikte çalışıyor, GitHub Actions siteyi otomatik olarak yayımlıyor.",
-    "en": "This portfolio is built as an interactive room. The room, the character, the TV and the tapes are hand-written SVG, and the animations run on GSAP timelines that move only position and opacity, which keeps them smooth on phones as well. All sound is synthesised in real time with Web Audio and starts when the visitor turns the radio on.\n\nEach tape is a single data file, so a new project goes live by adding one file. A schema validates both languages, and the build stops if a translation or required field is missing. Unit and browser tests run on every change, and GitHub Actions publishes the site automatically."
+    "tr": "Şu anda baktığın site bu. Liste gibi değil de bir oda gibi hissettiren bir portfolyo istedim; oda, karakter, TV ve kasetlerin hepsi elle yazılmış SVG. Animasyonlar GSAP ile çalışıyor ve yalnızca konumu ve saydamlığı değiştiriyor, bu sayede telefonda da akıcı kalıyor. Bütün sesler Web Audio ile anlık üretiliyor ve yalnızca radyoyu açınca başlıyor.\n\nHer kaset tek bir veri dosyası; yeni bir proje eklemek bir dosya eklemek demek. TV'nin altındaki çekmeceler de sertifikalarımı ve staj defterimi aynı şekilde tutuyor. Bir şema iki dili de kontrol ediyor ve bir çeviri eksikse derleme duruyor. Birim ve tarayıcı testleri her değişiklikte çalışıyor, siteyi GitHub Actions yayımlıyor.",
+    "en": "This is the site you are looking at. I wanted a portfolio that feels like a room rather than a list, so the room, the character, the TV and the tapes are all hand-written SVG. The animations run on GSAP and move only position and opacity, which keeps them smooth on phones too. All sound is generated live with Web Audio and starts only when you turn the radio on.\n\nEach tape is one data file, so adding a project means adding one file. The drawers under the TV hold my certificates and an internship logbook the same way. A schema checks both languages and stops the build if a translation is missing. Unit and browser tests run on every change, and GitHub Actions publishes the site."
   },
   "tech": [
     "Astro",

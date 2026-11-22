@@ -2,12 +2,12 @@
   "order": 1,
   "title": "PortGame",
   "summary": {
-    "tr": "Konteyner terminalinde geçen, sürüşü hız ve iş güvenliği kurallarına göre puanlayan tarayıcı tabanlı bir simülasyon oyunu.",
-    "en": "A browser-based driving simulation set in a container terminal that scores each shift on speed and workplace safety."
+    "tr": "Konteyner terminalinde geçen, her vardiyayı hıza ve güvenli sürüşe göre puanlayan bir tarayıcı oyunu.",
+    "en": "A browser driving game set in a container terminal, where each shift is scored on speed and on driving safely."
   },
   "description": {
-    "tr": "PortGame'de oyuncu bir konteyner terminalinde araç kullanıyor. Her vardiya bir dizi görevle başlıyor: atanan konteyneri al, doğru bölgeye teslim et ve işi vardiya süresi dolmadan tamamla. Puanlama hızla güvenli sürüşü birlikte değerlendiriyor; oyun hız sınırına uyumu ve işçilerin yakınında korna kullanımını takip ediyor, her ihlal verimlilik puanını düşürüyor.\n\nOyunu düz HTML Canvas ve JavaScript ile geliştirdim. Kod tabanı çizim döngüsünü, görev sistemini, güvenlik kurallarını, mini haritayı, araç durum panelini ve korna ile geri vites uyarı seslerini kapsıyor. Masaüstü tarayıcıda bu kaset doğrudan TV üzerinde oynanabiliyor.",
-    "en": "PortGame puts the player behind the wheel in a container terminal. Each shift brings a series of tasks: collect the assigned container, deliver it to the correct zone and complete the work before the shift timer ends. Scoring combines speed with safe driving; the game tracks speed-limit compliance and horn use around workers, and each violation reduces the efficiency score.\n\nI built the game in plain HTML Canvas and JavaScript. The codebase covers the render loop, the task system, the safety rules, a mini-map, a vehicle status panel and audio cues for the horn and reverse alarm. On a desktop browser, this tape is playable directly on the TV."
+    "tr": "PortGame, ikinci üniversitemde okuduğum alanda geçen küçük bir oyun: bir konteyner limanı. Oyunda bir terminalde araç kullanıyorsun. Her vardiya bir iş emriyle başlıyor: konteyneri al, doğru bölgeye götür ve süre bitmeden işi tamamla.\n\nPuan yalnızca hıza bakmıyor. Oyun hız sınırına uyup uymadığını ve işçilerin yanından geçerken korna çalıp çalmadığını izliyor; her ihlal verimlilik puanını düşürüyor.\n\nOyunu framework ya da derleme adımı olmadan, düz JavaScript ve HTML Canvas ile yazdım. İçinde bir görev sistemi, mini harita, hızı, yükü ve yakıtı gösteren bir araç paneli, korna ve geri vites sesleri var. Masaüstü tarayıcıda bu kaseti doğrudan buradaki TV'de oynayabilirsin.",
+    "en": "PortGame is a small game set in the field of my second degree: a container port. In it you drive a vehicle around a terminal. Each shift starts with an order: pick up a container, take it to the right zone and finish before the clock runs out.\n\nThe score is not only about speed. The game checks that you keep to the speed limit and sound the horn when you pass workers, and every violation costs you efficiency points.\n\nI wrote it in plain JavaScript on an HTML canvas, with no framework and no build step. It has a task system, a mini-map, a vehicle panel with speed, load and fuel, and horn and reverse-alarm sounds. On a desktop browser you can play it right here on the TV."
   },
   "tech": [
     "JavaScript",

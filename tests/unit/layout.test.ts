@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 import fs from 'node:fs';
 import {
   AREA_DESKTOP as DESKTOP, AREA_MOBILE as MOBILE, CASSETTE_W, colorDistance, FLOOR_SQUASH, MAX_ROT, MIN_COLOR_DIST, MIN_GAP, NEIGHBOUR,
-  RUG_MOBILE, SCALE_DESKTOP, SCALE_MOBILE, assignColors, tapesOverlap, scatterCassettes, HAND_DESKTOP, HAND_MOBILE, tapeCoversBox,
+  RUG_MOBILE, LAYOUT_SEED, SCALE_DESKTOP, SCALE_MOBILE, assignColors, tapesOverlap, scatterCassettes, HAND_DESKTOP, HAND_MOBILE, tapeCoversBox,
 } from '../../src/lib/layout';
 import { mulberry32, rollStatic, STATIC_CHANCE } from '../../src/lib/rng';
 
@@ -16,8 +16,8 @@ describe('scatterCassettes', () => {
   test.each([
     ['desktop', DESKTOP, SCALE_DESKTOP],
     ['mobile', MOBILE, SCALE_MOBILE],
-  ] as const)('%s: 1 to 12 tapes stay on the rug area, apart enough to click, tilted naturally', (_n, area, scale) => {
-    for (let count = 1; count <= 12; count++) {
+  ] as const)('%s: 1 to 13 tapes stay on the rug area, apart enough to click, tilted naturally', (_n, area, scale) => {
+    for (let count = 1; count <= 13; count++) {
       const slots = scatterCassettes(count, area, scale, 2026);
       expect(slots).toHaveLength(count);
       for (const s of slots) {
@@ -39,14 +39,14 @@ describe('scatterCassettes', () => {
 
   test('mobile: every tape lies wholly on the round rug', () => {
     const e = MOBILE.within!;
-    for (let count = 1; count <= 12; count++)
+    for (let count = 1; count <= 13; count++)
       for (const s of scatterCassettes(count, MOBILE, SCALE_MOBILE, 2026))
         expect(((s.x - e.cx) / e.rx) ** 2 + ((s.y - e.cy) / e.ry) ** 2, `count ${count}`).toBeLessThanOrEqual(1);
     expect(e.rx).toBeLessThan(RUG_MOBILE.rx - (CASSETTE_W / 2) * SCALE_MOBILE);
   });
 
   test('mobile: no tape covers another, so every label stays readable', () => {
-    for (let count = 1; count <= 12; count++) {
+    for (let count = 1; count <= 13; count++) {
       const slots = scatterCassettes(count, MOBILE, SCALE_MOBILE, 2026);
       for (let i = 0; i < count; i++)
         for (let j = i + 1; j < count; j++) expect(tapesOverlap(slots[i], slots[j], SCALE_MOBILE), `count ${count}: ${i}-${j}`).toBe(false);
@@ -57,7 +57,7 @@ describe('scatterCassettes', () => {
     ['desktop', DESKTOP, SCALE_DESKTOP, HAND_DESKTOP],
     ['mobile', MOBILE, SCALE_MOBILE, HAND_MOBILE],
   ] as const)("%s: no tape lies over the console's hand", (_n, area, scale, hand) => {
-    for (let count = 1; count <= 12; count++)
+    for (let count = 1; count <= 13; count++)
       for (const s of scatterCassettes(count, area, scale, 2026)) {
         expect(tapeCoversBox(s, scale, hand), `count ${count}: tape at ${s.x.toFixed(0)},${s.y.toFixed(0)}`).toBe(false);
       }
@@ -76,12 +76,23 @@ describe('scatterCassettes', () => {
 });
 
 describe('assignColors', () => {
+  test('stays fast with a crowded rug of thirteen tapes', () => {
+    const dir = 'src/content/cassettes';
+    const colors = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')))
+      .sort((a, b) => a.order - b.order).map((t) => t.color as string);
+    for (const [area, scale] of [[DESKTOP, SCALE_DESKTOP], [MOBILE, SCALE_MOBILE]] as const) {
+      const slots = scatterCassettes(colors.length, area, scale, LAYOUT_SEED);
+      const t0 = performance.now();
+      assignColors(colors, slots, NEIGHBOUR * CASSETTE_W * scale);
+      expect(performance.now() - t0).toBeLessThan(500);
+    }
+  });
   test('look-alike colours never lie next to each other on the rug', () => {
     const dir = 'src/content/cassettes';
     const colors = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')))
       .sort((a, b) => a.order - b.order).map((t) => t.color as string);
     for (const [area, scale] of [[DESKTOP, SCALE_DESKTOP], [MOBILE, SCALE_MOBILE]] as const) {
-      const slots = scatterCassettes(colors.length, area, scale, 2026);
+      const slots = scatterCassettes(colors.length, area, scale, LAYOUT_SEED);
       const tapeAt = assignColors(colors, slots, NEIGHBOUR * CASSETTE_W * scale);
       expect([...tapeAt].sort((a, b) => a - b)).toEqual(colors.map((_, i) => i));
       for (let i = 0; i < slots.length; i++)

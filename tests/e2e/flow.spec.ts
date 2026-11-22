@@ -189,3 +189,17 @@ test.describe('scene flow', () => {
     });
   }
 });
+
+test('a video tape shows its poster and the video file is served under the site base', async ({ page, request }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => localStorage.setItem('portfolio.hinted', '1'));
+  await page.goto('./?tape=nextion-tetris');
+  const video = page.locator('#tv-body video');
+  await expect(video).toBeVisible();
+  const poster = await video.getAttribute('poster');
+  expect(poster, 'poster').toBeTruthy();
+  expect((await request.get(poster!)).ok(), poster!).toBe(true);
+  const src = (await video.getAttribute('src'))!;
+  expect(src).toMatch(/\/bmo-portfolio\/media\/nextion-tetris\.mp4$/);
+  expect((await request.head(src)).ok(), src).toBe(true);
+});

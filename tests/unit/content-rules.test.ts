@@ -11,11 +11,11 @@ const bySlug = (slug: string) => tapes.find((t) => t.slug === slug)?.data;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 describe('cassette content rules', () => {
-  it('has exactly twelve tapes', () => {
+  it('has exactly thirteen tapes', () => {
     expect(tapes.map((t) => t.slug).sort()).toEqual(
       [
-        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'my-sticky-note', 'nextion-tetris', 'plaka',
-        'portfolio-tape', 'portgame', 'sasi', 'sticky-reminder', 'uab-chatbot',
+        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'lan-mistrust', 'my-sticky-note', 'nextion-tetris',
+        'plaka', 'portfolio-tape', 'portgame', 'sasi', 'sticky-reminder', 'uab-chatbot',
       ],
     );
   });
@@ -24,7 +24,7 @@ describe('cassette content rules', () => {
     const order = [...tapes].sort((a, b) => a.data.order - b.data.order).map((t) => t.slug);
     expect(order).toEqual([
       'portgame', 'bookhub', 'sticky-reminder', 'all-reader', 'uab-chatbot', 'sasi',
-      'plaka', 'nextion-tetris', 'my-sticky-note', 'dream-catcher', 'carbon-emission', 'portfolio-tape',
+      'plaka', 'nextion-tetris', 'my-sticky-note', 'dream-catcher', 'lan-mistrust', 'carbon-emission', 'portfolio-tape',
     ]);
   });
 
@@ -42,6 +42,33 @@ describe('cassette content rules', () => {
       expect(c.description[lang]).not.toMatch(/\d/);
     }
     expect(c.media?.gallery ?? []).toHaveLength(0);
+    for (const lang of ['tr', 'en']) expect(c.description[lang]).not.toMatch(/will be published|yayımlanacak/i);
+  });
+
+  it('keeps the course paper tape free of results and links', () => {
+    const l = bySlug('lan-mistrust');
+    expect(l.status).toBe('in-progress');
+    expect(l.noResults).toBe(true);
+    expect(l.links).toBeUndefined();
+  });
+
+  it('lists the LLM in the dream journal, as on the CV', () => {
+    expect(bySlug('dream-catcher').tech).toContain('OpenAI API');
+  });
+
+  it('uses no digits in any summary or description', () => {
+    for (const t of tapes)
+      for (const lang of ['tr', 'en']) {
+        expect(t.data.summary[lang], `${t.slug} ${lang}`).not.toMatch(/\d/);
+        expect(t.data.description[lang], `${t.slug} ${lang}`).not.toMatch(/\d/);
+      }
+  });
+
+  it('avoids buzzwords', () => {
+    for (const t of tapes)
+      expect(JSON.stringify([t.data.summary, t.data.description]), t.slug).not.toMatch(
+        /leverag|seamless|robust|cutting-edge|passionate|state-of-the-art|son teknoloji|kusursuz/i,
+      );
   });
 
   it('marks the robot as the fastest car of the challenge', () => {
@@ -51,7 +78,7 @@ describe('cassette content rules', () => {
   });
 
   it('never links private repositories', () => {
-    for (const slug of ['uab-chatbot', 'sasi', 'carbon-emission', 'nextion-tetris']) expect(bySlug(slug).links?.github).toBeUndefined();
+    for (const slug of ['uab-chatbot', 'sasi', 'carbon-emission', 'nextion-tetris', 'plaka', 'lan-mistrust']) expect(bySlug(slug).links?.github).toBeUndefined();
   });
 
   it('never names the character', () => {
