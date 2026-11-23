@@ -430,8 +430,12 @@ export function createGsapAnimator(npc: Npc): Animator {
           const f = other === which ? null : el.drawerFront(other);
           if (f) to(f, { x: 0, y: 0, scale: 1, duration: 0.2, ease: 'power2.inOut' });
         }
-        // The drawer slides out towards the viewer, then the camera leans in on the dresser.
-        if (front) await new Promise<void>((r) => to(front, { y: 9, scale: 1.035, svgOrigin: '150 0', duration: 0.26, ease: 'power2.out', onComplete: r }));
+        // The drawer comes out towards the viewer: it grows about its own middle and stays in its
+        // slot, so it never slides over the other drawer or the dresser's legs. Then the camera leans in.
+        if (front) {
+          const b = (front.querySelector('rect') as SVGGraphicsElement).getBBox();
+          await new Promise<void>((r) => to(front, { y: 0, scale: 1.05, svgOrigin: `${b.x + b.width / 2} ${b.y + b.height / 2}`, duration: 0.26, ease: 'power2.out', onComplete: r }));
+        }
         if (gen !== drawerGen) return;
         await new Promise<void>((r) => cameraTo(q('#dresser'), 0.7, 0.34).eventCallback('onComplete', r));
         if (gen !== drawerGen) return;
