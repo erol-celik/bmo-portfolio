@@ -30,5 +30,30 @@
   "links": {
     "github": "https://github.com/erol-celik/TheLibrarySystem"
   },
-  "color": "#c8553d"
+  "color": "#c8553d",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/bookhub/home.jpg",
+        "alt": {
+          "tr": "Okuyucunun ana sayfası",
+          "en": "The reader's home page"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/bookhub/wallet.png",
+        "alt": {
+          "tr": "Uygulama içi cüzdan ve işlem geçmişi",
+          "en": "The in-app wallet and its transaction history"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/bookhub/admin.png",
+        "alt": {
+          "tr": "Yönetici paneli ve sistem istatistikleri",
+          "en": "The admin dashboard with system statistics"
+        }
+      }
+    ]
+  }
 }

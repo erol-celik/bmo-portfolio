@@ -39,6 +39,19 @@ test.describe('scene flow', () => {
     expect(new URL(page.url()).search).toBe('');
   });
 
+  test('the tv ✕ pressed before the zoom settles is not lost', async ({ page }) => {
+    await openRoom(page);
+    await cassette(page, tape.slug).click();
+    await page.locator('#holo-play').click();
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'inserting');
+    // the ✕ is pressed as soon as the screen shows, before the zoom has finished
+    await expect(page.locator('#tv-view')).toBeVisible();
+    await page.evaluate(() => document.getElementById('tv-close')!.click());
+    await expect(page.locator('html')).toHaveAttribute('data-scene', 'idle', { timeout: 15000 });
+    await expect(page.locator('#tv-view')).toBeHidden();
+    expect(new URL(page.url()).search).toBe('');
+  });
+
   test('the same tape played again flies into the slot, and the eject copy never flashes at home', async ({ page }) => {
     await openRoom(page);
     // Track how close the flying copy of the tape gets to the console's slot during each insert.

@@ -55,7 +55,8 @@ const activate = (sel: string, fn: (el: Element, ev: Event) => void) => {
 
 activate('.cassette', (el) => scene.dispatch({ type: 'select', slug: (el as SVGGElement).dataset.slug! }));
 activate('#holo-play', () => scene.dispatch({ type: 'play' }));
-activate('#holo-close, #tv-close, #board-close, #board-item-close, #drawer-close, #drawer-item-close', () => scene.close());
+activate('#holo-close, #board-close, #board-item-close, #drawer-close, #drawer-item-close', () => scene.close());
+activate('#tv-close', () => scene.close(true));
 activate('#lang-switch, #tv-lang, #drawer-lang', () => toggleLang());
 activate('#corkboard', () => scene.dispatch({ type: 'openBoard' }));
 activate('#board-view [data-board-item]', (el) =>

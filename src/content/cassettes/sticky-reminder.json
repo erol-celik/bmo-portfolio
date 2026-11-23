@@ -26,5 +26,23 @@
   "links": {
     "github": "https://github.com/erol-celik/sticky-reminder"
   },
-  "color": "#e8a0bf"
+  "color": "#e8a0bf",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/sticky-reminder/windows-list.png",
+        "alt": {
+          "tr": "Windows uygulaması: tekrarlayan görevler, son tarihler ve etiketler (demo veri)",
+          "en": "The Windows app: recurring tasks, deadlines and tags (demo data)"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/sticky-reminder/windows-tag.png",
+        "alt": {
+          "tr": "Bir etikete göre süzülmüş liste (demo veri)",
+          "en": "The list filtered by one tag (demo data)"
+        }
+      }
+    ]
+  }
 }

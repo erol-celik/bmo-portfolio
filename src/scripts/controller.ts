@@ -134,13 +134,20 @@ export function createController(opts: { slugs: string[]; animate: () => Animato
   }
 
   /** User asked to step back (✕, Esc, tapping outside). */
-  function close() {
-    if (isBusy(state) || state.mode === 'idle') return;
+  /**
+   * `evenWhileBusy`: the TV's own ✕, pressed once the screen shows but before the zoom settles, is
+   * held and honoured; Esc during the insert is still ignored (it was meant for the hologram).
+   */
+  function close(evenWhileBusy = false) {
+    if (state.mode === 'intro' || state.mode === 'idle') return;
+    if (isBusy(state) && !evenWhileBusy) return;
     if (backPending) return; // a history.back() is already on its way
     if (isOurs(history.state)) {
       backPending = true;
-      history.back(); // popstate performs the close
+      // popstate performs the close; while an animation owns the scene it is held until it settles
+      history.back();
     }
+    else if (isBusy(state)) pendingClose = true;
     else dispatch({ type: 'close' });
   }
 
