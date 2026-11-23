@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 .tv-tech li:nth-child(4n+4) { --chip: #d8d6f3; }
 
 .tv-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
-.tv-gallery img, .tv-diagram, .tv-video { width: 100%; height: auto; border: 6px solid #fffaf0; box-shadow: 0 3px 10px rgb(90 55 25 / 0.3); filter: sepia(0.12) saturate(0.92); background: #000; }
+.tv-gallery img, .tv-diagram { width: 100%; height: auto; border: 6px solid #fffaf0; box-shadow: 0 3px 10px rgb(90 55 25 / 0.3); filter: sepia(0.12) saturate(0.92); background: #000; }
 .tv-learned h3 { font-family: var(--font-pixel); font-size: 13px; color: var(--tv-plum); }
 .tv-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 18px; }
 .tv-links a { color: var(--tv-rose); text-decoration: none; border-bottom: 2px solid #f2b5a6; }
@@ -141,7 +141,7 @@ button { font: inherit; color: inherit; }
 .tv-playable { margin: 14px 0; }
 .tv-play-note { color: #8a4b12; }
 .tv-playable:not(.is-fallback) .tv-play-note { display: none; }
-.tv-game { position: relative; width: 100%; overflow: hidden; border: 6px solid #fffaf0; box-shadow: 0 3px 10px rgb(90 55 25 / 0.3); background: #000; }
+.tv-game { position: relative; max-width: 100%; overflow: hidden; border: 6px solid #fffaf0; box-shadow: 0 3px 10px rgb(90 55 25 / 0.3); background: #000; }
 .tv-game iframe { display: block; }
 .crt-panel {
   width: 96px;
@@ -221,7 +221,7 @@ button { font: inherit; color: inherit; }
 }
 .paper:hover, .paper:focus-visible { transform: rotate(0deg) scale(1.04) !important; outline: none; }
 .paper strong { font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
-.polaroid { left: 6%; top: 9%; width: 24%; background: #fbfaf5; transform: rotate(-5deg); --pin: #e2574c; }
+.polaroid { left: 5%; top: 7%; width: 28%; background: #fbfaf5; transform: rotate(-5deg); --pin: #e2574c; }
 .polaroid-img { display: grid; place-items: center; aspect-ratio: 1; background: #cfd8d3; overflow: hidden; }
 .polaroid-img img { width: 100%; height: 100%; object-fit: cover; }
 .polaroid-empty { font-family: var(--font-pixel); font-size: 32px; color: #9aa8a1; }
@@ -246,7 +246,7 @@ button { font: inherit; color: inherit; }
 .paper-big .biz-card.big ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .paper-big a { color: #2c5d8a; }
 .paper-big .cv-paper.big p { display: grid; gap: 12px; }
-.paper-big .polaroid.big { width: min(100%, 360px); margin: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+.paper-big .polaroid.big { width: min(100%, 440px); margin: auto; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
 
 .todo-note { left: 6%; top: 61%; width: 27%; background: #fff3a8; transform: rotate(3deg); --pin: #3a86c8; font-size: 14px; }
 .todo-note ul, .paper-big .todo-note ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -288,7 +288,7 @@ html[data-lang='tr'] .cv-row a[hreflang='tr'], html[data-lang='en'] .cv-row a[hr
   grid-template-rows: auto auto;
   align-content: safe center;
   justify-items: center;
-  background: rgb(26 16 10 / 0.45);
+  background: rgb(26 16 10 / 0.74);
   padding: 16px;
   overflow-y: auto;
   overflow-x: hidden;
@@ -393,3 +393,8 @@ html[data-lang='tr'] .cv-row a[hreflang='tr'], html[data-lang='en'] .cv-row a[hr
 }
 
 @media (prefers-reduced-motion: reduce) { .cert-sheet, .nb-tab { transition-duration: 0s; } }
+.tv-video { display: block; width: auto; max-width: 100%; max-height: min(62vh, 520px); margin: 14px auto; border: 6px solid #fffaf0; box-shadow: 0 3px 10px rgb(90 55 25 / 0.3); background: #000; }
+.gh-cat { font-weight: 700; letter-spacing: -0.04em; }
+.tv-game { margin: 0 auto; }
+/* the cable lies over the tapes but never takes their clicks */
+.bmo-cable, .cable-loose { pointer-events: none; }

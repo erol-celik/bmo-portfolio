@@ -12,15 +12,15 @@
    "linkedin": "https://www.linkedin.com/in/erolcelikk"
   },
   "cv": {
-   "academic": { "tr": "cv/erol-celik-academic-tr.pdf", "en": "cv/erol-celik-academic-en.pdf" },
-   "general": { "tr": "cv/erol-celik-general-tr.pdf", "en": "cv/erol-celik-general-en.pdf" }
+   "academic": {
+    "tr": "cv/erol-celik-academic-tr.pdf",
+    "en": "cv/erol-celik-academic-en.pdf"
+   },
+   "general": {
+    "tr": "cv/erol-celik-general-tr.pdf",
+    "en": "cv/erol-celik-general-en.pdf"
+   }
   },
-  "plans": [
-   { "tr": "TÜBİTAK 2209-A önerisini göndermek", "en": "Submit the TÜBİTAK 2209-A proposal", "done": true },
-   { "tr": "Bitirme tezini tamamlamak", "en": "Finish the graduation thesis" },
-   { "tr": "Danışmanımla bir dergi makalesi yazmak", "en": "Write a journal paper with my advisor" },
-   { "tr": "2027'de yapay zekâ yüksek lisansına başlamak", "en": "Start a master's in AI in 2027" }
-  ],
   "photo": "../../assets/profile/photo.jpg"
  }
 ]

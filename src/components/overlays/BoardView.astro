@@ -29,7 +29,8 @@ const langName = { tr: 'Türkçe', en: 'English' };
     </button>
     <button class="paper biz-card" data-board-item="contact" type="button">
       <strong><T v={ui.contact} /></strong>
-      <span>{p.contacts.email ? '✉ ' + p.contacts.email : '⌂ github'}</span>
+      {p.contacts.email && <span>✉ {p.contacts.email}</span>}
+      <span><span class="gh-cat" aria-hidden="true">=^.^=</span> github</span>
       {p.contacts.linkedin && <span>in linkedin</span>}
     </button>
     {p.plans && (
@@ -50,7 +51,7 @@ const langName = { tr: 'Türkçe', en: 'English' };
 
 <template data-board-content="photo">
   <div class="polaroid big">
-    <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={480} /> : <span class="polaroid-empty">?</span>}</span>
+    <span class="polaroid-img">{p.photo ? <Image src={p.photo} alt={p.name} width={400} /> : <span class="polaroid-empty">?</span>}</span>
     <span class="polaroid-cap">{p.name}</span>
   </div>
 </template>
@@ -62,7 +63,7 @@ const langName = { tr: 'Türkçe', en: 'English' };
     <h2>{p.name}</h2>
     <ul>
       {p.contacts.email && <li><a href={`mailto:${p.contacts.email}`}>✉ {p.contacts.email}</a></li>}
-      <li><a href={p.contacts.github} target="_blank" rel="noopener">⌂ {p.contacts.github.replace(/^https?:\/\//, '')}</a></li>
+      <li><a href={p.contacts.github} target="_blank" rel="noopener"><span class="gh-cat" aria-hidden="true">=^.^=</span> {p.contacts.github.replace(/^https?:\/\//, '')}</a></li>
       {p.contacts.linkedin && <li><a href={p.contacts.linkedin} target="_blank" rel="noopener">in {p.contacts.linkedin.replace(/^https?:\/\/(www\.)?/, '')}</a></li>}
     </ul>
   </article>

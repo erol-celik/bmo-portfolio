@@ -23,17 +23,31 @@ function mount(slot: HTMLElement) {
   box.append(frame);
   slot.replaceChildren(box);
 
+  // fit the whole game inside the TV screen: no scrolling to see its bottom
+  const screen = slot.closest<HTMLElement>('.crt-scroll');
   const fit = () => {
-    const scale = box.clientWidth / GAME_W;
+    const maxW = slot.clientWidth;
+    // the room left under the title and summary, so the whole game shows without scrolling
+    const screenH = screen?.clientHeight ?? innerHeight;
+    const top = screen ? slot.getBoundingClientRect().top - screen.getBoundingClientRect().top + screen.scrollTop : 0;
+    const maxH = Math.max(screenH - top - 28, screenH * 0.45);
+    const scale = Math.min(maxW / GAME_W, maxH / GAME_H);
     frame.style.transform = `scale(${scale})`;
+    box.style.width = `${GAME_W * scale}px`;
     box.style.height = `${GAME_H * scale}px`;
   };
-  new ResizeObserver(fit).observe(box);
+  new ResizeObserver(fit).observe(slot);
   fit();
 
   frame.addEventListener('load', () => {
     const on = document.getElementById('radio')?.dataset.on === 'true';
     frame.contentWindow?.postMessage({ type: 'portfolio:sound', on }, location.origin);
+    // keys typed in the game stay in the iframe; pass Escape out so it still closes the TV
+    try {
+      frame.contentWindow?.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Escape') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      });
+    } catch { /* cross-origin build: nothing to forward */ }
     frame.focus();
   });
 }

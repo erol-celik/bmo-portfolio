@@ -333,6 +333,15 @@ const P = layouts.desktop.places;
     <g data-place="radio" transform={P.radio}><Radio /></g>
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
+    <!-- tapes lie on the floor under the cable and the console; a flying tape is drawn on top (timelines) -->
+    <g id="tapes">
+      {drawOrder.map(({ t, i }) => (
+        <g data-place={`tape:${t.id}`} transform={P[`tape:${t.id}` as keyof typeof P]}>
+          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} rot={turn[i]} />
+        </g>
+      ))}
+    </g>
+
     <path class="bmo-cable bg" data-for="desktop" d="M517 569 C 565 690, 640 660, 662 540 S 672 384, 697 378" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
     <path class="bmo-cable bg" data-for="mobile" d="M357 1114 C 410 1160, 450 1110, 458 1000 S 466 770, 487 757" stroke="#2b2b2b" stroke-width="5" fill="none" stroke-linecap="round" />
     <!-- before the intro: the cable runs from the TV and lies on the floor, its plug where the console's hand will find it -->
@@ -349,13 +358,6 @@ const P = layouts.desktop.places;
 
     <g data-place="hint" transform={P.hint}><TapeHint /></g>
 
-    <g id="tapes">
-      {drawOrder.map(({ t, i }) => (
-        <g data-place={`tape:${t.id}`} transform={P[`tape:${t.id}` as keyof typeof P]}>
-          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} rot={turn[i]} />
-        </g>
-      ))}
-    </g>
   </g>
 
 </svg>

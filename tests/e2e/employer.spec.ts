@@ -75,7 +75,7 @@ test.describe('corkboard', () => {
     });
   });
 
-  test('shows a real photo, every contact and the to-do note', async ({ page }) => {
+  test('shows a real photo and all three contacts, and no to-do note', async ({ page }) => {
     await page.goto('./');
     await page.locator('#corkboard').click();
     const board = page.locator('#board-view');
@@ -85,10 +85,9 @@ test.describe('corkboard', () => {
     await expect(item.locator('a[href="mailto:erolcelkk@gmail.com"]')).toHaveCount(1);
     await expect(item.locator('a[href*="linkedin.com/in/erolcelikk"]')).toHaveCount(1);
     await expect(item).not.toContainText(/\+90|542/);
+    await expect(item.locator('a[href*="github.com/erol-celik"]')).toHaveCount(1);
     await page.keyboard.press('Escape');
-    await board.locator('[data-board-item="todo"]').click();
-    await expect(item.locator('li')).toHaveCount(4);
-    await expect(item).toContainText('Finish the graduation thesis');
+    await expect(board.locator('[data-board-item="todo"]')).toHaveCount(0);
   });
 
   test('the CV paper links only to files that exist', async ({ page, request }) => {
