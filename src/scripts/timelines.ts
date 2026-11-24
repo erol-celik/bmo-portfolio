@@ -58,6 +58,7 @@ export function createGsapAnimator(npc: Npc): Animator {
   const camera = q('#camera');
   const tvGlow = q('#tv-glow');
   const tvInsert = q('#tv-insert');
+  const tvIdle = q('#tv-idle');
   const tvBoot = q('#tv-boot');
   const tvTitle = q<SVGTextElement>('#tv-title');
   const tvStatic = q('#tv-static');
@@ -217,7 +218,7 @@ export function createGsapAnimator(npc: Npc): Animator {
         .set(cables, { opacity: 0 })
         .set(bmoPlug, { opacity: 0 })
         .set(looseCables, { opacity: 1, rotation: 0, scale: 1 })
-        .set([tvGlow, tvInsert, tvBoot], { opacity: 0 })
+        .set([tvGlow, tvInsert, tvIdle, tvBoot], { opacity: 0 })
         .set([legL, legR], { rotation: 0 })
         .set(body, { y: 0 })
         .call(() => npc.setMood('happy'))
@@ -247,7 +248,7 @@ export function createGsapAnimator(npc: Npc): Animator {
       if (first) {
         t.to(tvBoot, { opacity: 1, duration: 0.05 }).to(tvBoot, { opacity: 0, duration: 0.08 }, '+=0.5');
       }
-      t.to(tvInsert, { opacity: 1, duration: 0.12 });
+      t.to([tvInsert, tvIdle], { opacity: 1, duration: 0.12 });
       t.call(() => npc.setMood('idle'));
       await t.done();
       startBlink();
@@ -304,7 +305,7 @@ export function createGsapAnimator(npc: Npc): Animator {
           npc.setMood('happy');
         })
         .to(body, { y: -6, duration: 0.08, repeat: 1, yoyo: true })
-        .to(tvInsert, { opacity: 0, duration: 0.08 }, '<')
+        .to([tvInsert, tvIdle], { opacity: 0, duration: 0.08 }, '<')
         .call(() => {
           tvTitle.textContent = tapeTitle(slug);
           sfx('beep');
@@ -339,6 +340,7 @@ export function createGsapAnimator(npc: Npc): Animator {
       clone.remove();
       setInserted(slug, false);
       tvTitle.textContent = '';
+      set(tvIdle, { opacity: 1 });
       startBlink();
       npc.setMood('idle');
     },

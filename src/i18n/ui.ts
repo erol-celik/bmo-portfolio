@@ -18,8 +18,10 @@ export const ui = {
   github: same('GitHub'),
   demo: same('Demo'),
   download: { tr: 'İndir', en: 'Download' },
-  // Remove this line (and its use in timelines) to drop the boot-screen wink.
-  bootLine: same('B-MO OS v1.0'),
+  // The boot-screen wink: one line shown on the first visit. Remove it (and its use in timelines) to drop it.
+  bootLine: same('EROL OS v1.0'),
+  tvName: same('EROL ÇELİK'),
+  tvRole: { tr: 'BİLG. MÜH. · AI/ML', en: 'COMPUTER ENG. · AI/ML' },
   fanNote: {
     tr: 'Hayran yapımıdır, Cartoon Network ile bağlantısı yoktur.',
     en: 'Fan-made, not affiliated with Cartoon Network.',

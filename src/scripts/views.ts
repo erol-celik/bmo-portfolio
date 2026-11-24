@@ -26,6 +26,7 @@ export const el = {
   drawerFront: (which: DrawerId) => $<SVGGElement>(`#drawer-${which} .drawer-front`),
   tapePlace: (slug: string) => $<SVGGElement>(`[data-place="tape:${CSS.escape(slug)}"]`),
   tvInsert: () => $<SVGTextElement>('#tv-insert'),
+  tvIdle: () => $<SVGElement>('#tv-idle'),
   tvTitle: () => $<SVGTextElement>('#tv-title'),
 };
 
@@ -111,6 +112,8 @@ export function setInserted(slug: string, inserted: boolean, title = ''): void {
   const insert = el.tvInsert();
   const t = el.tvTitle();
   if (insert) insert.style.opacity = inserted ? '0' : '';
+  const idle = el.tvIdle();
+  if (idle) idle.style.opacity = inserted ? '0' : '';
   if (t) {
     t.textContent = inserted ? title : '';
     t.style.opacity = inserted ? '1' : '0';

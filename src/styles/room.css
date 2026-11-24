@@ -66,6 +66,7 @@ html.intro-pending .bmo-cable,
 html.intro-pending .cable-loose,
 html.intro-pending #bmo-plug,
 html.intro-pending #tv-insert,
+html.intro-pending #tv-idle,
 html.intro-pending #tv-glow { opacity: 0; }
 
 /* radio */
