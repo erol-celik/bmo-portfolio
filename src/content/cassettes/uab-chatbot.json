@@ -24,5 +24,14 @@
   },
   "date": "2026",
   "status": "done",
-  "color": "#8e7cc3"
+  "color": "#8e7cc3",
+  "media": {
+    "diagram": {
+      "image": "../../assets/cassettes/uab-chatbot/diagram.svg",
+      "alt": {
+        "tr": "Mimari: soru sırayla normalleştirilir, yeniden yazılır ve yerel modele verilir; model yalnızca Chroma'dan gelen madde metinlerine dayanarak cevap verir, çıktı koruma adımından geçer. Kanun ve yönetmelik PDF'leri madde sınırlarından parçalanıp Chroma'ya yazılır; her şey tek makinede çalışır",
+        "en": "Architecture: a question is normalised, rewritten and passed to a local model that answers only from article texts retrieved from Chroma, and the answer goes through a guard step. The law PDFs are split at article borders and stored in Chroma; everything runs on one machine"
+      }
+    }
+  }
 }
