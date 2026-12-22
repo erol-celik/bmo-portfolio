@@ -39,7 +39,7 @@ test.describe('first impression', () => {
 
   test('browser forward after closing a tape keeps URL and scene in step', async ({ page }) => {
     await page.goto('./');
-    await page.locator('.cassette[data-slug="plaka"]').click();
+    await page.locator('.cassette[data-slug="bookhub"]').click();
     await page.locator('#holo-play').click();
     await expect(page.locator('#tv-view')).toBeVisible();
     await page.locator('#tv-close').click();
@@ -58,7 +58,7 @@ test.describe('first-visit hint', () => {
     await page.goto('./');
     const hint = page.locator('#tape-hint');
     await expect(hint).toBeVisible();
-    await page.locator('.cassette[data-slug="plaka"]').click();
+    await page.locator('.cassette[data-slug="bookhub"]').click();
     await expect(hint).toBeHidden();
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-scene', 'idle');

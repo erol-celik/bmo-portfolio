@@ -76,9 +76,10 @@ describe('scatterCassettes', () => {
 });
 
 describe('assignColors', () => {
-  test('stays fast with a crowded rug of thirteen tapes', () => {
+  test('stays fast with the tapes on the rug', () => {
     const dir = 'src/content/cassettes';
     const colors = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')))
+      .filter((t) => !t.boxed)
       .sort((a, b) => a.order - b.order).map((t) => t.color as string);
     for (const [area, scale] of [[DESKTOP, SCALE_DESKTOP], [MOBILE, SCALE_MOBILE]] as const) {
       const slots = scatterCassettes(colors.length, area, scale, LAYOUT_SEED);
@@ -90,6 +91,7 @@ describe('assignColors', () => {
   test('look-alike colours never lie next to each other on the rug', () => {
     const dir = 'src/content/cassettes';
     const colors = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(`${dir}/${f}`, 'utf8')))
+      .filter((t) => !t.boxed)
       .sort((a, b) => a.order - b.order).map((t) => t.color as string);
     for (const [area, scale] of [[DESKTOP, SCALE_DESKTOP], [MOBILE, SCALE_MOBILE]] as const) {
       const slots = scatterCassettes(colors.length, area, scale, LAYOUT_SEED);

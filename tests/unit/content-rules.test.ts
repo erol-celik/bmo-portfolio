@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { MAX_ON_RUG } from '../../src/lib/layout';
 
 const DIR = join(process.cwd(), 'src/content/cassettes');
 const tapes = readdirSync(DIR)
@@ -11,10 +12,10 @@ const bySlug = (slug: string) => tapes.find((t) => t.slug === slug)?.data;
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
 describe('cassette content rules', () => {
-  it('has exactly thirteen tapes', () => {
+  it('has exactly fourteen tapes', () => {
     expect(tapes.map((t) => t.slug).sort()).toEqual(
       [
-        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'lan-mistrust', 'my-sticky-note', 'nextion-tetris',
+        'all-reader', 'bookhub', 'carbon-emission', 'dream-catcher', 'lan-mistrust', 'maintkg', 'my-sticky-note', 'nextion-tetris',
         'plaka', 'portfolio-tape', 'portgame', 'sasi', 'sticky-reminder', 'uab-chatbot',
       ],
     );
@@ -23,9 +24,13 @@ describe('cassette content rules', () => {
   it('follows the agreed order', () => {
     const order = [...tapes].sort((a, b) => a.data.order - b.data.order).map((t) => t.slug);
     expect(order).toEqual([
-      'portgame', 'bookhub', 'sticky-reminder', 'all-reader', 'uab-chatbot', 'sasi',
+      'portgame', 'bookhub', 'maintkg', 'sticky-reminder', 'all-reader', 'uab-chatbot', 'sasi',
       'plaka', 'nextion-tetris', 'my-sticky-note', 'dream-catcher', 'lan-mistrust', 'carbon-emission', 'portfolio-tape',
     ]);
+  });
+
+  it('keeps the rug uncrowded: the rest of the tapes are boxed', () => {
+    expect(tapes.filter((t) => !t.data.boxed).length).toBeLessThanOrEqual(MAX_ON_RUG);
   });
 
   it('gives every tape its own colour', () => {

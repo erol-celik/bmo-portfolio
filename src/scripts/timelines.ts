@@ -154,6 +154,7 @@ export function createGsapAnimator(npc: Npc): Animator {
     const place = el.tapePlace(slug)!;
     const clone = place.cloneNode(true) as SVGGElement;
     clone.removeAttribute('data-place');
+    clone.removeAttribute('data-boxed'); // a tape from the crate is hidden at rest, its copy is not
     // GSAP bookkeeping must not travel with the copy: a stale svg origin sends it to the wrong spot
     clone.removeAttribute('data-svg-origin');
     clone.removeAttribute('style');
@@ -428,7 +429,7 @@ export function createGsapAnimator(npc: Npc): Animator {
         gsap.killTweensOf(room);
         drawerOpen = which;
         const front = el.drawerFront(which);
-        for (const other of ['certificates', 'internships'] as const) {
+        for (const other of ['certificates', 'internships', 'tapes'] as const) {
           const f = other === which ? null : el.drawerFront(other);
           if (f) to(f, { x: 0, y: 0, scale: 1, duration: 0.2, ease: 'power2.inOut' });
         }
@@ -439,7 +440,7 @@ export function createGsapAnimator(npc: Npc): Animator {
           await new Promise<void>((r) => to(front, { y: 0, scale: 1.05, svgOrigin: `${b.x + b.width / 2} ${b.y + b.height / 2}`, duration: 0.26, ease: 'power2.out', onComplete: r }));
         }
         if (gen !== drawerGen) return;
-        await new Promise<void>((r) => cameraTo(q('#dresser'), 0.7, 0.34).eventCallback('onComplete', r));
+        await new Promise<void>((r) => cameraTo(q(which === 'tapes' ? '#drawer-tapes' : '#dresser'), which === 'tapes' ? 0.45 : 0.7, 0.34).eventCallback('onComplete', r));
         if (gen !== drawerGen) return;
         setDrawer(which);
         await new Promise<void>((r) => fromTo(view, { opacity: 0 }, { opacity: 1, duration: 0.18, onComplete: r }));

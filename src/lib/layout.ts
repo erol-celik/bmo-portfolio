@@ -45,6 +45,8 @@ export const AREA_MOBILE: Area = {
   noOverlap: true,
   clear: HAND_MOBILE,
 };
+/** More tapes than this crowd the phone's rug; the rest are marked `boxed` and live in the crate. */
+export const MAX_ON_RUG = 12;
 export const MAX_ROT = 22;
 export const LAYOUT_SEED = 2366; // chosen so no tape hides another's label on desktop with thirteen tapes
 /** Tapes whose centres lie closer than this many tape widths count as neighbours (for colours). */

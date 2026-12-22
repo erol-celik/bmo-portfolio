@@ -1,5 +1,5 @@
 {
-  "order": 6,
+  "order": 7,
   "title": "Şaşı (CrossEyed)",
   "summary": {
     "tr": "Renkli bölgeler, rampa ve engellerden oluşan bir parkuru kendi başına bitiren, Arduino tabanlı otonom bir robot araba.",
@@ -27,5 +27,31 @@
   "highlight": {
     "tr": "DEÜ Robot Challenge'ın en hızlı turu, bahar 2026",
     "en": "Fastest lap of the DEÜ Robot Challenge, spring 2026"
+  },
+  "boxed": true,
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/sasi/front.jpg",
+        "alt": {
+          "tr": "Robotun önden görünüşü: biri öne, biri sola bakan iki ultrasonik sensör ve altta siperlikli renk sensörü",
+          "en": "The robot from the front: two ultrasonic sensors, one facing forward and one left, with the shielded colour sensor below"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/sasi/side.jpg",
+        "alt": {
+          "tr": "Robotun yandan görünüşü: sarı jantlı tekerlekler, piller ve üstte kablolar",
+          "en": "The robot from the side: yellow wheels, batteries and the wiring on top"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/sasi/under.jpg",
+        "alt": {
+          "tr": "Robotun altı: dört motor, kablolar ve önde renk sensörü",
+          "en": "The underside: four motors, the wiring and the colour sensor at the front"
+        }
+      }
+    ]
   }
 }

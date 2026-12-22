@@ -1,0 +1,32 @@
+---
+// Wooden crate under the radio's table, 124×58 local, holding the tapes marked `boxed` upright.
+// It opens like a dresser drawer (DrawerView, panel "tapes"), so any number of tapes fits the room.
+import { ui } from '../../i18n/ui';
+interface Props { tapes: { title: string; color: string }[] }
+const { tapes } = Astro.props;
+const ink = '#5b412e';
+const SPINES = 8; // what fits in view; the overlay lists every tape
+const spines = tapes.slice(0, SPINES);
+const left = (124 - spines.length * 13) / 2;
+---
+<g id="drawer-tapes" class="drawer" data-drawer="tapes" role="button" tabindex="0" aria-label={`${ui.moreTapes.tr} · ${ui.moreTapes.en}`}>
+  <g class="drawer-front">
+    <rect x="0" y="16" width="124" height="42" rx="3" fill="#6e4730" stroke={ink} stroke-width="2.5" />
+    {spines.map((t, i) => (
+      <g transform={`rotate(${[-3, 2, -1, 3][i % 4]} ${left + 6 + i * 13} 30)`}>
+        <rect x={left + 1 + i * 13} y={i % 2 ? 1 : 4} width="11" height="36" rx="1.5" fill={t.color} stroke={ink} stroke-width="1.6" />
+        <rect x={left + 3 + i * 13} y={i % 2 ? 6 : 9} width="7" height="12" rx="1" fill="#f6ead2" opacity="0.85" />
+      </g>
+    ))}
+    <rect x="0" y="26" width="124" height="32" rx="3" fill="#a9744a" stroke={ink} stroke-width="2.5" />
+    <path d="M4 42 H120" stroke={ink} stroke-width="1.4" opacity="0.6" />
+    <path d="M10 33 Q 40 30 66 34 M70 50 Q 96 47 116 51" stroke="#c08a5c" stroke-width="1.8" fill="none" stroke-linecap="round" />
+    <g transform="rotate(-2 62 43)">
+      <rect x="27" y="33" width="70" height="19" rx="1.5" fill="#f6ecd2" stroke="#b9a37a" stroke-width="1" />
+      <g font-family="Caveat, cursive" font-size="14" fill="#5b412e" text-anchor="middle">
+        <text class="l-tr" x="62" y="47">{ui.moreTapesTag.tr}</text>
+        <text class="l-en" x="62" y="47">{ui.moreTapesTag.en}</text>
+      </g>
+    </g>
+  </g>
+</g>

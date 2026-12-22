@@ -1,5 +1,5 @@
 {
-  "order": 13,
+  "order": 14,
   "title": "portfolio.tape",
   "summary": {
     "tr": "Şu anda gezdiğin site: projelerimi kasetler olarak sunan etkileşimli bir oda.",
@@ -28,5 +28,23 @@
   "links": {
     "github": "https://github.com/erol-celik/bmo-portfolio"
   },
-  "color": "#7fc8c0"
+  "color": "#7fc8c0",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/portfolio-tape/room.png",
+        "alt": {
+          "tr": "Oda: masa, televizyon, pano ve kaset yığını",
+          "en": "The room with the desk, the TV, the board and the pile of tapes"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/portfolio-tape/tv.png",
+        "alt": {
+          "tr": "Televizyonda oynayan bir kaset",
+          "en": "A tape playing on the TV"
+        }
+      }
+    ]
+  }
 }

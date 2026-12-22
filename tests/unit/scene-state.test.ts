@@ -26,6 +26,7 @@ const cases: [SceneState, SceneEvent, SceneState][] = [
   [{ mode: 'boardItem', item: 'todo' }, { type: 'close' }, { mode: 'board' }],
   [{ mode: 'idle' }, { type: 'openDrawer', drawer: 'certificates' }, { mode: 'drawer', drawer: 'certificates' }],
   [{ mode: 'idle' }, { type: 'openDrawer', drawer: 'internships' }, { mode: 'drawer', drawer: 'internships' }],
+  [{ mode: 'idle' }, { type: 'openDrawer', drawer: 'tapes' }, { mode: 'drawer', drawer: 'tapes' }],
   [
     { mode: 'drawer', drawer: 'certificates' },
     { type: 'openDrawerItem', id: 'makine-ogrenmesi' },

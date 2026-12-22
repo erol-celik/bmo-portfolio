@@ -34,6 +34,8 @@ export function makeCassetteSchema<I extends ZodTypeAny>(img: I) {
       color: z.string().regex(/^#[0-9a-f]{6}$/i, 'color must be #rrggbb'),
       highlight: localized.optional(),
       noResults: z.boolean().optional(),
+      /** kept in the crate under the radio instead of on the rug */
+      boxed: z.boolean().optional(),
       media: z
         .object({
           playable: z.object({ src: z.string().min(1), desktopOnly: z.boolean() }).optional(),

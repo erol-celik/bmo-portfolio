@@ -39,6 +39,9 @@ export const ui = {
   /** handwritten tags on the dresser drawers */
   certificatesTag: { tr: 'sertifikalar', en: 'certificates' },
   internshipsTag: { tr: 'stajlar', en: 'internships' },
+  /** the crate of tapes that are not on the rug, and its handwritten label */
+  moreTapes: { tr: 'Diğer kasetler', en: 'More tapes' },
+  moreTapesTag: { tr: 'kasetler', en: 'more tapes' },
   relatedTapes: { tr: 'İlgili kasetler', en: 'Related tapes' },
   todo: { tr: 'Yapılacaklar', en: 'To do' },
   language: { tr: 'Dil / Language', en: 'Language / Dil' },

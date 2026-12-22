@@ -1,5 +1,5 @@
 {
-  "order": 7,
+  "order": 8,
   "title": "plaka",
   "summary": {
     "tr": "Raspberry Pi üzerinde canlı kamera görüntüsünden Türk plakalarını bulup okuyan gerçek zamanlı bir sistem.",
@@ -23,5 +23,17 @@
   },
   "date": "2026-09",
   "status": "done",
-  "color": "#4f9d69"
+  "color": "#4f9d69",
+  "boxed": true,
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/plaka/detect.png",
+        "alt": {
+          "tr": "Çizim bir araçta uydurma plaka: bulunan plaka ve karakter alanı çerçevelenmiş",
+          "en": "A made-up plate on a drawn car, with the plate and its characters framed"
+        }
+      }
+    ]
+  }
 }

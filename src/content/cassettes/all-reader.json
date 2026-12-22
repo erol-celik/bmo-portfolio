@@ -1,5 +1,5 @@
 {
-  "order": 4,
+  "order": 5,
   "title": "my_all-reader",
   "summary": {
     "tr": "PDF'leri, e-kitapları ve Office belgelerini tek uygulamada açan, hiçbir dosyayı cihazdan çıkarmayan çevrimdışı bir Android okuyucu.",
@@ -26,5 +26,30 @@
   "links": {
     "github": "https://github.com/erol-celik/all-reader"
   },
-  "color": "#6a8caf"
+  "color": "#6a8caf",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/all-reader/pdf.jpg",
+        "alt": {
+          "tr": "Bir PDF belge okuyucuda, örnek metinle",
+          "en": "A PDF document in the reader, with sample text"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/all-reader/night.jpg",
+        "alt": {
+          "tr": "Aynı belge gece modunda, renkler ters çevrilmiş",
+          "en": "The same document in night mode, with inverted colours"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/all-reader/markdown.jpg",
+        "alt": {
+          "tr": "Markdown dosyası başlıkları ve listeleriyle akışkan metin olarak",
+          "en": "A Markdown file shown as reflowable text with headings and lists"
+        }
+      }
+    ]
+  }
 }

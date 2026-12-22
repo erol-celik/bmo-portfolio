@@ -1,5 +1,5 @@
 export type BoardItem = 'photo' | 'about' | 'contact' | 'cv' | 'todo';
-export type DrawerId = 'certificates' | 'internships';
+export type DrawerId = 'certificates' | 'internships' | 'tapes';
 
 export type SceneState =
   | { mode: 'intro' }

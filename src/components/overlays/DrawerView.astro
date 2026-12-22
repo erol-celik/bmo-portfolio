@@ -9,7 +9,9 @@ import { formatDay, formatPeriod } from '../../lib/dates';
 
 const certs = (await getCollection('certificates')).sort((a, b) => a.data.order - b.data.order);
 const pages = (await getCollection('logbook')).sort((a, b) => a.data.order - b.data.order);
-const tapes = new Map((await getCollection('cassettes')).map((t) => [t.id, t.data.title]));
+const cassettes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
+const tapes = new Map(cassettes.map((t) => [t.id, t.data.title]));
+const boxed = cassettes.filter((t) => t.data.boxed);
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <div id="drawer-view" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-heading-certificates">
@@ -60,6 +62,20 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         )}
       </section>
     ))}
+  </div>
+
+  <div class="drawer-sheet crate" data-panel="tapes" hidden>
+    <h2 id="drawer-heading-tapes"><T v={ui.moreTapes} /></h2>
+    <ul class="crate-tapes">
+      {boxed.map((t) => (
+        <li>
+          <a href={`${base}?tape=${t.id}`} data-tape={t.id} style={`--tape:${t.data.color}`}>
+            <strong>{t.data.title}</strong>
+            <span><T v={t.data.summary} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 
   <div class="drawer-buttons">

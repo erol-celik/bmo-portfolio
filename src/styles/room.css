@@ -31,6 +31,7 @@ html[data-lang='tr'] [data-lang-label='tr'],
 html[data-lang='en'] [data-lang-label='en'] { opacity: 1; }
 
 /* interactive objects */
+[data-boxed] { visibility: hidden; }
 .cassette, #corkboard, #radio, #lang-switch, .drawer { cursor: pointer; outline: none; }
 /* a tape lifts a little off the rug under the pointer or keyboard focus */
 /* only the tape rises; its hollow and the rug pile stay on the floor, so it pulls out of the rug */

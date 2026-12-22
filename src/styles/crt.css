@@ -383,6 +383,14 @@ html[data-lang='tr'] .cv-row a[hreflang='tr'], html[data-lang='en'] .cv-row a[hr
 .nb-tapes { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; line-height: 30px; font-size: 15px; }
 .nb-tapes a { color: #2c5d8a; }
 
+/* wooden crate with the tapes that are not on the rug, seen as a stack of spines */
+.crate { margin-top: 26px; padding: 24px 26px 26px; background: #a9744a; border: 4px solid #5b412e; }
+.crate h2 { color: #fbeed0; }
+.crate-tapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.crate-tapes a { display: grid; gap: 4px; padding: 10px 14px 11px; color: var(--ink); text-decoration: none; background: #f6ead2; border: 2px solid #5b412e; border-left: 16px solid var(--tape); }
+.crate-tapes a:hover, .crate-tapes a:focus-visible { background: #fffaf0; outline: 3px solid #f2c14e; outline-offset: 1px; }
+.crate-tapes span { font-size: 14px; line-height: 1.45; }
+
 @media (max-width: 640px) {
   .folder { padding: 20px 16px 22px; }
   .notebook { padding: 20px 14px 20px 38px; }

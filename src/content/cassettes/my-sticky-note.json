@@ -1,5 +1,5 @@
 {
-  "order": 9,
+  "order": 10,
   "title": "my_sticky_note",
   "summary": {
     "tr": "Tek kısayolla açılan, her zaman üstte duran ve hiçbir notu kaybetmemek üzerine kurulu bir Windows not uygulaması.",
@@ -26,5 +26,16 @@
   "links": {
     "github": "https://github.com/erol-celik/my_sticky_note"
   },
-  "color": "#d4a373"
+  "color": "#d4a373",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/my-sticky-note/note.png",
+        "alt": {
+          "tr": "Örnek yapılacaklar listesiyle not penceresi",
+          "en": "The note window with a sample to-do list"
+        }
+      }
+    ]
+  }
 }

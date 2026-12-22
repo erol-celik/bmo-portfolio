@@ -1,5 +1,5 @@
 {
-  "order": 10,
+  "order": 11,
   "title": "dream-catcher",
   "summary": {
     "tr": "Rüyaları uyanır uyanmaz birkaç dokunuşla kaydettiren ve tekrar eden temaları haftalık özetleyen bir Android rüya günlüğü.",
@@ -32,5 +32,30 @@
   "links": {
     "github": "https://github.com/erol-celik/dream-catcher"
   },
-  "color": "#3d5a80"
+  "color": "#3d5a80",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/dream-catcher/home.png",
+        "alt": {
+          "tr": "Ana ekran: seri sayacı, haftanın günleri ve günün rüyası",
+          "en": "Home screen with the streak counter, the week and today's dream"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/dream-catcher/entry.png",
+        "alt": {
+          "tr": "Yeni rüya yazma ekranı, altta his seçimi",
+          "en": "Writing a new dream, with the mood picker below"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/dream-catcher/journal.png",
+        "alt": {
+          "tr": "Rüya günlüğü: arama, his süzgeci ve eşitlenmiş kayıtlar",
+          "en": "The dream journal with search, mood filter and synced entries"
+        }
+      }
+    ]
+  }
 }

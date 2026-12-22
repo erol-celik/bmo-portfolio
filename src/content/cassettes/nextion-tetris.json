@@ -1,5 +1,5 @@
 {
-  "order": 8,
+  "order": 9,
   "title": "nextion-tetris",
   "summary": {
     "tr": "Donanım stajımda görevler ve kuyruklarla kurulan bir FreeRTOS yapısını denemek için yazdığım dokunmatik ekranlı bir Tetris.",

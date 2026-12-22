@@ -1,0 +1,49 @@
+{
+  "order": 3,
+  "title": "maintkg",
+  "summary": {
+    "tr": "Teknisyenlerin kısa bakım notlarını bilgi grafına çeviren ve yeni bir notu geçmiş onarımlarla eşleştiren bir veri madenciliği projesi.",
+    "en": "A data mining project that turns technicians' short repair notes into a knowledge graph and matches a new note with past repairs."
+  },
+  "description": {
+    "tr": "Bakım teknisyenleri işlerini kısa notlarla kaydeder: \"yükleyicide hidrolik hortum patladı, değiştirildi\" gibi. Bu notlar birikir ama kimse onlara soru soramaz. MaintKG notlardaki ekipmanı, arızayı ve yapılan işi bulup aralarındaki bağları bir bilgi grafına yerleştiriyor.\n\nHaritaya yeni bir not yazınca ilgili parçaya yaklaşıyor ve aynı arızanın daha önce kaç kez görüldüğünü, en sık ne yapıldığını söylüyor. Veri, uzmanların etiketlediği gerçek maden ekipmanı kayıtları.\n\nAsıl soru hangi yöntemin daha iyi çalıştığıydı. Sözlük ve kuralları, lojistik regresyonu ve bilgisayarda çalışan bir dil modelini aynı test kayıtlarında karşılaştırdık. Ek veriyle eğitilen klasik model, ilişkileri bulmada dil modelini geçti. Bir veri madenciliği dersinin grup projesiydi.",
+    "en": "Maintenance technicians log their work in short notes such as \"hydraulic hose blown on loader, replaced\". The notes pile up, but nobody can ask them a question. MaintKG finds the equipment, the fault and the repair in each note and places them, with their links, in a knowledge graph.\n\nType a new note on the map and it zooms in on the part, then tells you how often that fault was seen before and what was usually done. The data is real mining equipment records labelled by experts.\n\nThe main question was which method works best. We compared a dictionary with rules, logistic regression and a language model running on the computer, all on the same test records. The classic model, trained with extra data, beat the language model at finding relations. It was a group project for a data mining course."
+  },
+  "tech": [
+    "Python",
+    "scikit-learn",
+    "NetworkX",
+    "Ollama",
+    "Qwen3",
+    "JavaScript",
+    "Canvas"
+  ],
+  "role": {
+    "tr": "Grup projesi",
+    "en": "Group project"
+  },
+  "date": "2026-12",
+  "status": "done",
+  "links": {
+    "github": "https://github.com/erol-celik/maintkg"
+  },
+  "color": "#7a4b2a",
+  "media": {
+    "gallery": [
+      {
+        "image": "../../assets/cassettes/maintkg/map.png",
+        "alt": {
+          "tr": "Bakım notlarından kurulan ekipman haritası",
+          "en": "The equipment map built from maintenance notes"
+        }
+      },
+      {
+        "image": "../../assets/cassettes/maintkg/note.png",
+        "alt": {
+          "tr": "Haritaya eklenen bir not ve geçmişte ne yapıldığı",
+          "en": "A note added to the map, with what was done before"
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "order": 5,
+  "order": 6,
   "title": "uab-chatbot",
   "summary": {
     "tr": "Karayolu taşımacılığı mevzuatıyla ilgili soruları yalnızca kaynak metne dayanarak yanıtlayan, tamamen yerelde çalışan bir RAG asistanı.",

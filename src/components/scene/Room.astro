@@ -4,7 +4,7 @@
 // interactive / animated object exists once inside a `[data-place]` group
 // whose transform the inline script sets for the current layout.
 import { getCollection } from 'astro:content';
-import { AREA_DESKTOP as AREA_D, AREA_MOBILE as AREA_M, assignColors, CASSETTE_W, LAYOUT_SEED, NEIGHBOUR, RUG_MOBILE as RUG_M, SCALE_DESKTOP as SCALE_D, SCALE_MOBILE as SCALE_M, scatterCassettes } from '../../lib/layout';
+import { AREA_DESKTOP as AREA_D, AREA_MOBILE as AREA_M, assignColors, CASSETTE_W, LAYOUT_SEED, MAX_ON_RUG, NEIGHBOUR, RUG_MOBILE as RUG_M, SCALE_DESKTOP as SCALE_D, SCALE_MOBILE as SCALE_M, scatterCassettes } from '../../lib/layout';
 import { mulberry32 } from '../../lib/rng';
 import Bmo from './Bmo.astro';
 import Tv from './Tv.astro';
@@ -13,8 +13,12 @@ import Radio from './Radio.astro';
 import TapeHint from './TapeHint.astro';
 import LangSwitch from './LangSwitch.astro';
 import Cassette from './Cassette.astro';
+import TapeBox from './TapeBox.astro';
 
-const tapes = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('cassettes')).sort((a, b) => a.data.order - b.data.order);
+const tapes = all.filter((t) => !t.data.boxed);
+const boxed = all.filter((t) => t.data.boxed);
+if (tapes.length > MAX_ON_RUG) throw new Error(`${tapes.length} tapes on the rug, at most ${MAX_ON_RUG} fit: set "boxed": true on some`);
 
 // Tapes lie scattered on the rug: desktop on the strip right of the console, mobile on the rug
 // around it. Look-alike colours never land next to each other (assignColors). A tape keeps one
@@ -30,6 +34,10 @@ const turn = tapes.map((_, i) => slotOf(tapeAtD, slotsD, i).rot);
 const drawOrder = tapes.map((t, i) => ({ t, i })).sort((a, b) => slotOf(tapeAtD, slotsD, a.i).y - slotOf(tapeAtD, slotsD, b.i).y);
 const tapePlace = (s: { x: number; y: number }, scale: number) => `translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) scale(${scale})`;
 
+// where the crate stands, and the point in it that its tapes fly from and back to
+const BOX_D = { x: 1148, y: 582, scale: 1 }, BOX_M = { x: 124, y: 896, scale: 1 };
+const inBox = (b: typeof BOX_D) => Object.fromEntries(boxed.map((t) => [`tape:${t.id}`, tapePlace({ x: b.x + 62 * b.scale, y: b.y + 26 * b.scale }, 0.55 * b.scale)]));
+
 const layouts = {
   desktop: {
     viewBox: '170 90 1260 740',
@@ -38,6 +46,8 @@ const layouts = {
       lang: 'translate(1336 100)',
       tv: 'translate(690 228)',
       radio: 'translate(1146 456)',
+      box: `translate(${BOX_D.x} ${BOX_D.y}) scale(${BOX_D.scale})`,
+      ...inBox(BOX_D),
       bmo: 'translate(250 455) scale(1.6)',
       hint: 'translate(620 598)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(slotOf(tapeAtD, slotsD, i), SCALE_D)])),
@@ -50,6 +60,8 @@ const layouts = {
       lang: 'translate(404 208)',
       tv: 'translate(480 608)',
       radio: 'translate(118 768)',
+      box: `translate(${BOX_M.x} ${BOX_M.y}) scale(${BOX_M.scale})`,
+      ...inBox(BOX_M),
       bmo: 'translate(90 1000) scale(1.6)',
       hint: 'translate(640 1030)',
       ...Object.fromEntries(tapes.map((t, i) => [`tape:${t.id}`, tapePlace(slotOf(tapeAtM, slotsM, i), SCALE_M)])),
@@ -331,6 +343,7 @@ const P = layouts.desktop.places;
     <g data-place="board" transform={P.board}><Corkboard /></g>
     <g data-place="tv" transform={P.tv}><Tv /></g>
     <g data-place="radio" transform={P.radio}><Radio /></g>
+    {boxed.length > 0 && <g data-place="box" transform={P.box}><TapeBox tapes={boxed.map((t) => t.data)} /></g>}
     <g data-place="lang" transform={P.lang}><LangSwitch /></g>
 
     <!-- tapes lie on the floor under the cable and the console; a flying tape is drawn on top (timelines) -->
@@ -338,6 +351,11 @@ const P = layouts.desktop.places;
       {drawOrder.map(({ t, i }) => (
         <g data-place={`tape:${t.id}`} transform={P[`tape:${t.id}` as keyof typeof P]}>
           <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} rot={turn[i]} />
+        </g>
+      ))}
+      {boxed.map((t) => (
+        <g data-place={`tape:${t.id}`} data-boxed transform={P[`tape:${t.id}` as keyof typeof P]}>
+          <Cassette slug={t.id} title={t.data.title} color={t.data.color} inProgress={t.data.status === 'in-progress'} rot={0} />
         </g>
       ))}
     </g>

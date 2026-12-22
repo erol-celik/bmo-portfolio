@@ -19,12 +19,12 @@ test.describe('input during animations', () => {
   });
 
   test('reselecting a tape right after closing its hologram keeps it open', async ({ page }) => {
-    const tape = page.locator('.cassette[data-slug="plaka"]');
+    const tape = page.locator('.cassette[data-slug="bookhub"]');
     await tape.click();
     await expect(page.locator('#hologram')).toBeVisible();
     await page.evaluate(() => {
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-      setTimeout(() => (document.querySelector('.cassette[data-slug="plaka"]') as HTMLElement).dispatchEvent(new MouseEvent('click', { bubbles: true })), 60);
+      setTimeout(() => (document.querySelector('.cassette[data-slug="bookhub"]') as HTMLElement).dispatchEvent(new MouseEvent('click', { bubbles: true })), 60);
     });
     await page.waitForTimeout(600);
     await expect(page.locator('html')).toHaveAttribute('data-scene', 'preview');
@@ -32,7 +32,7 @@ test.describe('input during animations', () => {
   });
 
   test('a double Escape never leaves the site', async ({ page }) => {
-    await page.locator('.cassette[data-slug="plaka"]').click();
+    await page.locator('.cassette[data-slug="bookhub"]').click();
     await expect(page.locator('#hologram')).toBeVisible();
     await page.evaluate(() => {
       for (let i = 0; i < 2; i++) document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
