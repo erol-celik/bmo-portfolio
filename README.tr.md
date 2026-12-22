@@ -76,4 +76,4 @@ sayıda kaseti kendisi diziyor; sahne koduna dokunmak gerekmiyor. Alanlar
 
 Hayran yapımıdır, Cartoon Network ile bağlantısı yoktur. Bu repodaki bütün çizimler ve sesler özgündür.
 
-Kod MIT lisanslıdır. Proje metinleri ve CV Erol Çelik'e aittir.
+`public/games/portgame/` içindeki oyun dışında kod MIT lisanslıdır. Oyun, proje metinleri ve CV Erol Çelik'e aittir; tüm hakları saklıdır.

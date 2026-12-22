@@ -74,4 +74,4 @@ its own and never needs scene code changes. The fields are defined in
 
 Fan-made, not affiliated with Cartoon Network. Every drawing and sound in this repo is original.
 
-Code is MIT licensed. Project texts and the CV belong to Erol Çelik.
+Code is MIT licensed, except the game in `public/games/portgame/`. The game, the project texts and the CV belong to Erol Çelik; all rights reserved.
