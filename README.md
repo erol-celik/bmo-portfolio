@@ -53,7 +53,7 @@ tests/                              unit and end-to-end tests
 
 ## Run it locally
 
-You need Node.js 22.12 or newer.
+You need Node.js 22.23.4 or newer.
 
 ```bash
 git clone https://github.com/erol-celik/bmo-portfolio.git

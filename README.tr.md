@@ -54,7 +54,7 @@ tests/                              birim ve uçtan uca testler
 
 ## Yerelde çalıştırma
 
-Node.js 22.12 ya da daha yenisi gerekir.
+Node.js 22.23.4 ya da daha yenisi gerekir.
 
 ```bash
 git clone https://github.com/erol-celik/bmo-portfolio.git
