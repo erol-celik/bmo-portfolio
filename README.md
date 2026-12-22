@@ -25,6 +25,7 @@ dresser under the TV has two drawers: one with my certificates, one with an inte
 
 - **Two languages.** Turkish and English, picked from the browser and switchable from the wall.
 - **Drawers.** Certificates in a folder and a stitched internship logbook with tabs, photos and links to the related tapes.
+- **Tape crate.** The rug holds at most twelve tapes; the rest wait in the crate under the radio and play from there.
 - **Playable tape.** The PortGame tape runs the actual game inside the TV on desktop.
 - **Phone layout.** The same room re-arranged in portrait; the phone's back button steps back one layer.
 - **Quiet by default.** Every sound is synthesised with Web Audio and nothing plays until you say yes on the radio.
@@ -61,7 +62,9 @@ npm run test:e2e   # build + browser tests (first time: npx playwright install c
 
 ## Adding a project
 
-A new project is one JSON file in `src/content/cassettes/`.
+A new project is a new JSON file in `src/content/cassettes/`; the room lays out any number of tapes on
+its own and never needs scene code changes. The fields are defined in
+[`src/content/schema.ts`](src/content/schema.ts), and `tests/unit/content-rules.test.ts` checks the content rules.
 
 ## Credits
 

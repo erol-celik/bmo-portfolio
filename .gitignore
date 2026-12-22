@@ -11,7 +11,6 @@ playwright-report/
 blob-report/
 coverage/
 
-
 # Gizli bilgiler
 .env
 .env.*
@@ -24,4 +23,3 @@ desktop.ini
 .vscode/
 .idea/
 *.log
-

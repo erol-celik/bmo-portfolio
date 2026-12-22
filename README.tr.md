@@ -26,6 +26,7 @@ sertifikalarım, diğerinde staj defterim duruyor.
 
 - **İki dil.** Türkçe ve İngilizce; tarayıcıya göre seçiliyor, duvardaki düğmeden değişiyor.
 - **Çekmeceler.** Bir dosyada sertifikalar; sekmeli, fotoğraflı ve ilgili kasetlere bağlantılı, dikişli bir staj defteri.
+- **Kaset kutusu.** Halıya en çok on iki kaset sığıyor; gerisi radyonun altındaki kutuda duruyor ve oradan oynatılıyor.
 - **Oynanabilir kaset.** PortGame kaseti masaüstünde oyunun kendisini TV'nin içinde çalıştırıyor.
 - **Telefon düzeni.** Aynı oda dikey düzende; telefonun geri tuşu bir katman geri gidiyor.
 - **Varsayılan olarak sessiz.** Bütün sesler Web Audio ile üretiliyor ve radyoda "evet" demeden hiçbiri çalmıyor.
@@ -62,7 +63,10 @@ npm run test:e2e   # build + tarayıcı testleri (ilk sefer: npx playwright inst
 
 ## Proje eklemek
 
-Yeni bir proje, `src/content/cassettes/` altında tek bir JSON dosyası.
+Yeni bir proje, `src/content/cassettes/` altına eklenen yeni bir JSON dosyası demek. Oda istenen
+sayıda kaseti kendisi diziyor; sahne koduna dokunmak gerekmiyor. Alanlar
+[`src/content/schema.ts`](src/content/schema.ts) dosyasında tanımlı; içerik kurallarını
+`tests/unit/content-rules.test.ts` denetliyor.
 
 ## Notlar
 
