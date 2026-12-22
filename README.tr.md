@@ -16,7 +16,7 @@ Kartlardan oluşan bir sayfa yerine küçük, etkileşimli bir sahne olarak kurd
 Halıdan bir kaset seçince bir hologram tek cümlelik özetini gösteriyor. **PLAY**'e basınca küçük
 konsol karakteri ayağa kalkıyor, kaseti yuvasına takıyor ve kamera TV'ye yaklaşıyor. Projenin
 tamamı orada oynuyor: ne yaptığı, nasıl yaptığım, kullandığım teknolojiler, rolüm ve linkler.
-Duvardaki mantar panoda fotoğrafım, hakkımda notu, iletişim bilgileri, kısa bir yapılacaklar listesi
+Duvardaki mantar panoda fotoğrafım, hakkımda notu, iletişim bilgileri
 ve CV'lerim (akademik ve genel, iki dilde) asılı. TV'nin altındaki dolabın iki çekmecesi var: birinde
 sertifikalarım, diğerinde staj defterim duruyor.
 
@@ -29,7 +29,7 @@ sertifikalarım, diğerinde staj defterim duruyor.
 - **Kaset kutusu.** Halıya en çok on iki kaset sığıyor; gerisi radyonun altındaki kutuda duruyor ve oradan oynatılıyor.
 - **Oynanabilir kaset.** PortGame kaseti masaüstünde oyunun kendisini TV'nin içinde çalıştırıyor.
 - **Telefon düzeni.** Aynı oda dikey düzende; telefonun geri tuşu bir katman geri gidiyor.
-- **Varsayılan olarak sessiz.** Bütün sesler Web Audio ile üretiliyor ve radyoda "evet" demeden hiçbiri çalmıyor.
+- **Varsayılan olarak sessiz.** Odanın sesleri Web Audio ile üretiliyor ve radyoda "evet" demeden hiçbiri çalmıyor.
 - **Erişilebilir.** Klavye ve ekran okuyucuyla kullanılabiliyor, "hareketi azalt" ayarına uyuyor.
 
 ## Nasıl yapıldı?
@@ -40,7 +40,7 @@ sertifikalarım, diğerinde staj defterim duruyor.
 | Çizim | Elle yazılmış satır içi SVG: tek sahne, iki düzen (yatay ve dikey) |
 | Hareket | Yalnızca transform ve opacity oynatan GSAP zaman çizelgeleri; tarayıcı geçmişi ve `?tape=` linkleriyle çalışan küçük bir sahne durum makinesi |
 | İçerik | Her kaset, sertifika ve defter sayfası için tek bir JSON dosyası, Zod şemalarıyla denetleniyor; eksik bir çeviri build'i durduruyor |
-| Ses | Web Audio sentezi, ses dosyası yok |
+| Ses | Web Audio sentezi; yalnız gömülü oyun ses dosyası kullanıyor |
 | Testler | Vitest (şema, durum makinesi, yerleşim, içerik kuralları) ve masaüstü ile telefon profilinde Playwright |
 | CI | GitHub Actions: her push'ta testler, tip denetimi, build ve tarayıcı testleri, ardından yayın |
 
@@ -54,7 +54,11 @@ tests/                              birim ve uçtan uca testler
 
 ## Yerelde çalıştırma
 
+Node.js 22.12 ya da daha yenisi gerekir.
+
 ```bash
+git clone https://github.com/erol-celik/bmo-portfolio.git
+cd bmo-portfolio
 npm ci
 npm run dev        # http://localhost:4321/bmo-portfolio/
 npm test           # birim testleri

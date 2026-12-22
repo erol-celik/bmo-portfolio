@@ -16,7 +16,7 @@ My portfolio, built as a small interactive scene instead of a page of cards. Pic
 rug and a hologram shows a one-line summary. Press **PLAY** and the little console character stands
 up, slots the tape in and the camera zooms into the TV, where the full project plays: what it
 does, how I built it, the stack, my role and the links. The cork board on the wall holds my photo, an
-about note, contacts, a short to-do list and the CVs (academic and general, in both languages). The
+about note, contacts and the CVs (academic and general, in both languages). The
 dresser under the TV has two drawers: one with my certificates, one with an internship logbook.
 
 | Pick a tape | Watch it on the TV | On a phone |
@@ -28,7 +28,7 @@ dresser under the TV has two drawers: one with my certificates, one with an inte
 - **Tape crate.** The rug holds at most twelve tapes; the rest wait in the crate under the radio and play from there.
 - **Playable tape.** The PortGame tape runs the actual game inside the TV on desktop.
 - **Phone layout.** The same room re-arranged in portrait; the phone's back button steps back one layer.
-- **Quiet by default.** Every sound is synthesised with Web Audio and nothing plays until you say yes on the radio.
+- **Quiet by default.** The room's sounds are synthesised with Web Audio and nothing plays until you say yes on the radio.
 - **Accessible.** Keyboard and screen-reader friendly, and it respects reduced-motion settings.
 
 ## How it's built
@@ -39,7 +39,7 @@ dresser under the TV has two drawers: one with my certificates, one with an inte
 | Art | Hand-written inline SVG: one scene, two layouts (landscape and portrait) |
 | Motion | GSAP timelines that only move transform and opacity, plus a small scene state machine with browser history and `?tape=` deep links |
 | Content | One JSON file per tape, certificate and logbook page, validated by Zod schemas; a missing translation fails the build |
-| Sound | Web Audio synthesis, no audio files |
+| Sound | Web Audio synthesis; only the embedded game uses audio files |
 | Tests | Vitest (schema, state machine, layout, content rules) and Playwright on desktop and a phone profile |
 | CI | GitHub Actions: tests, type check, build and browser tests on every push, then deploy |
 
@@ -53,7 +53,11 @@ tests/                              unit and end-to-end tests
 
 ## Run it locally
 
+You need Node.js 22.12 or newer.
+
 ```bash
+git clone https://github.com/erol-celik/bmo-portfolio.git
+cd bmo-portfolio
 npm ci
 npm run dev        # http://localhost:4321/bmo-portfolio/
 npm test           # unit tests
