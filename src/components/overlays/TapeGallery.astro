@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import T from '../T.astro';
+import { ui } from '../../i18n/ui';
+import { isPhoneSet } from '../../lib/gallery';
+
+interface Props {
+  gallery: { image: ImageMetadata; alt: { tr: string; en: string } }[];
+}
+const { gallery } = Astro.props;
+const phones = isPhoneSet(gallery.map((g) => g.image));
+const full = await Promise.all(
+  gallery.map(async (g) => (await getImage({ src: g.image, width: Math.min(1920, g.image.width), format: 'webp' })).src),
+);
+const alts = (g: Props['gallery'][number]) => ({ alt: g.alt.en, 'data-alt-tr': g.alt.tr, 'data-alt-en': g.alt.en });
+---
+{phones ? (
+  <div class="tv-gallery phones" data-gallery>
+    {gallery.map((g, i) => (
+      <button class="phone" type="button" data-shot data-full={full[i]}>
+        <span class="phone-glass"><Image src={g.image} {...alts(g)} widths={[320, 600]} sizes="260px" loading="lazy" /></span>
+      </button>
+    ))}
+  </div>
+) : (
+  <div class="tv-gallery slides" data-gallery>
+    <div class="slide-stage">
+      <div class="slide-track" data-track>
+        {gallery.map((g, i) => (
+          <button class="slide" type="button" data-shot data-full={full[i]}>
+            <Image src={g.image} {...alts(g)} widths={[640, 1280]} sizes="(max-width: 700px) 90vw, 860px" loading="lazy" />
+          </button>
+        ))}
+      </div>
+      <div class="slide-static" aria-hidden="true"></div>
+    </div>
+    <div class="slide-bar">
+      {gallery.length > 1 && <button class="slide-step" type="button" data-step="-1" aria-label="Önceki / Previous">◄</button>}
+      <div class="slide-captions">
+        {gallery.map((g, i) => (
+          <p data-caption hidden={i > 0}>
+            {gallery.length > 1 && <span class="slide-count"><T v={ui.frame} />{` ${i + 1}/${gallery.length}`}</span>} <T v={g.alt} />
+          </p>
+        ))}
+      </div>
+      {gallery.length > 1 && <button class="slide-step" type="button" data-step="1" aria-label="Sonraki / Next">►</button>}
+    </div>
+    {gallery.length > 1 && (
+      <div class="film" aria-hidden="true">
+        {gallery.map((g, i) => (
+          <button class="film-frame" type="button" tabindex="-1" data-go={i} data-on={String(i === 0)}>
+            <Image src={g.image} alt="" width={160} loading="lazy" />
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+)}

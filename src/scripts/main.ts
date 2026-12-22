@@ -6,6 +6,7 @@ import { createNpc } from './npc';
 import { createGsapAnimator } from './timelines';
 import { setupRadio } from './audio';
 import { setupPlayables } from './playable';
+import { setupGallery } from './gallery';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -108,6 +109,7 @@ document.addEventListener('keydown', (ev) => {
 
 setupRadio();
 setupPlayables();
+setupGallery();
 scene.start();
 
 // The "pick a tape" hint goes away for good once any tape has been opened.

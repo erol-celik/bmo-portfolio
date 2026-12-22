@@ -7,6 +7,7 @@ export const ui = {
   pickTape: { tr: 'bir kaset seç', en: 'pick a tape' },
   play: same('▶ PLAY'),
   close: { tr: 'Kapat', en: 'Close' },
+  frame: { tr: 'KARE', en: 'FRAME' },
   musicPrompt: { tr: 'müzik?', en: 'music?' },
   yes: { tr: 'evet', en: 'yes' },
   no: { tr: 'hayır', en: 'no' },

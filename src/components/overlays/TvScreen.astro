@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import T from '../T.astro';
+import TapeGallery from './TapeGallery.astro';
 import { ui } from '../../i18n/ui';
 const tapes = await getCollection('cassettes');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -15,6 +16,12 @@ for (const t of tapes) {
   <div class="crt-bezel">
     <div class="crt-screen">
       <div id="tv-body" class="crt-scroll" tabindex="0"></div>
+      <div id="photo-zoom" hidden role="dialog" aria-modal="true" aria-label="Fotoğraf / Photo">
+        <img alt="" />
+        <button class="slide-step" type="button" data-zoom-step="-1" aria-label="Önceki / Previous">◄</button>
+        <button class="slide-step" type="button" data-zoom-step="1" aria-label="Sonraki / Next">►</button>
+        <button class="slide-step" type="button" data-zoom-close aria-label="Fotoğrafı kapat / Close photo">✕</button>
+      </div>
       <div class="crt-lines" aria-hidden="true"></div>
       <div class="crt-static" aria-hidden="true"></div>
     </div>
@@ -41,17 +48,13 @@ for (const t of tapes) {
           <p class="tv-play-note"><T v={ui.playOnDesktop} /></p>
         </div>
       )}
+      {c.media?.gallery && <TapeGallery gallery={c.media.gallery} />}
       <div class="tv-desc">{c.description.tr.split('\n\n').map((p) => <p class="l-tr" lang="tr">{p}</p>)}{c.description.en.split('\n\n').map((p) => <p class="l-en" lang="en">{p}</p>)}</div>
       <dl class="tv-meta">
         <dt><T v={ui.role} /></dt><dd><T v={c.role} /></dd>
         <dt><T v={ui.date} /></dt><dd>{c.date.replace('/', ' – ')}</dd>
         <dt><T v={ui.tech} /></dt><dd><ul class="tv-tech">{c.tech.map((x) => <li>{x}</li>)}</ul></dd>
       </dl>
-      {c.media?.gallery && (
-        <div class="tv-gallery">
-          {c.media.gallery.map((g) => <Image src={g.image} alt={g.alt.en} data-alt-tr={g.alt.tr} data-alt-en={g.alt.en} widths={[480, 960]} sizes="(max-width: 700px) 90vw, 480px" loading="lazy" />)}
-        </div>
-      )}
       {c.media?.diagram && <Image class="tv-diagram" src={c.media.diagram.image} alt={c.media.diagram.alt.en} data-alt-tr={c.media.diagram.alt.tr} data-alt-en={c.media.diagram.alt.en} loading="lazy" />}
       {c.media?.video && <video class="tv-video" src={base + c.media.video.src} poster={posters.get(t.id)} controls preload="none" playsinline />}
       {c.media?.learned && <section class="tv-learned"><h3><T v={ui.learned} /></h3><p><T v={c.media.learned} /></p></section>}
